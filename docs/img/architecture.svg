@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
+  <title id="t">Quntur architecture</title>
+  <desc id="d">The exe launcher starts the WPF interface; the interface runs the engine guardian.ps1 as an elevated child process; the engine changes Windows. The catalog tweaks.psd1 and the lang files are read by the interface and the engine. A scheduled task also runs the engine. The engine writes the state files config.json, estado.json, revision.json, registro.jsonl and progreso.json.</desc>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#E0A94A"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#2FBFCC"/></marker>
+  </defs>
+  <rect width="1200" height="640" rx="20" fill="#0F1319"/>
+  <rect x="350" y="40" width="450" height="84" rx="12" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <text x="370" y="72" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Launcher</text>
+  <text x="370" y="98" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Quntur-setup.exe and Quntur-portable.exe: one C#</text>
+  <text x="370" y="120" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">source, the app files embedded as a zip.</text>
+  <rect x="350" y="164" width="450" height="122" rx="12" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <text x="370" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Interface (WPF, PowerShell 5.1)</text>
+  <text x="370" y="222" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">ui/ui.ps1</text>
+  <text x="490" y="222" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">main window</text>
+  <text x="370" y="244" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">ui/setup.ps1</text>
+  <text x="490" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">installer and uninstaller window</text>
+  <text x="370" y="266" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Never changes Windows itself: it starts the engine.</text>
+  <rect x="350" y="324" width="450" height="126" rx="12" fill="#171D26" stroke="#E0A94A" stroke-width="2.5"/>
+  <text x="370" y="356" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Engine</text>
+  <text x="370" y="382" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">guardian.ps1</text>
+  <text x="370" y="404" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Check, fix and undo, one tweak at a time.</text>
+  <text x="370" y="426" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Handlers: Reg, Service, Task, Appx and a few custom ones.</text>
+  <rect x="350" y="490" width="450" height="84" rx="12" fill="#171D26" stroke="#2C3441" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="370" y="522" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Windows</text>
+  <text x="370" y="548" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Registry, services, scheduled tasks and Appx packages.</text>
+  <text x="370" y="570" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Never WinSxS, Windows Update, Defender, UAC or WebView2.</text>
+  <path d="M575 126 L575 162" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M575 288 L575 322" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="587" y="311" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#B4BCC8">elevated child process</text>
+  <path d="M575 452 L575 488" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <rect x="40" y="164" width="270" height="122" rx="12" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <text x="60" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Languages</text>
+  <text x="60" y="222" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">lang/*.psd1</text>
+  <text x="60" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">en, es, de, fr, it, pt and qu (beta).</text>
+  <text x="60" y="266" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">All visible text, one file per language.</text>
+  <rect x="40" y="324" width="270" height="126" rx="12" fill="#171D26" stroke="#2FBFCC" stroke-width="1.5"/>
+  <text x="60" y="356" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Catalog</text>
+  <text x="60" y="382" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">tweaks.psd1</text>
+  <text x="60" y="404" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">190 tweaks: ids, risk, profiles</text>
+  <text x="60" y="426" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">and the actions of each one.</text>
+  <path d="M312 225 L348 225" fill="none" stroke="#2FBFCC" stroke-width="2" marker-end="url(#at)"/>
+  <path d="M312 387 L348 387" fill="none" stroke="#2FBFCC" stroke-width="2" marker-end="url(#at)"/>
+  <rect x="840" y="150" width="320" height="150" rx="12" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <text x="860" y="182" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">Scheduled tasks</text>
+  <text x="860" y="208" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">Quntur</text>
+  <text x="992" y="208" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">engine, hidden</text>
+  <text x="860" y="230" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">at sign-in (+2 min) and after each</text>
+  <text x="860" y="252" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">Windows update (+5 min)</text>
+  <text x="860" y="274" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">Quntur bandeja</text>
+  <text x="992" y="274" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">tray icon at sign-in</text>
+  <path d="M838 225 L820 225 L820 355 L804 355" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <rect x="840" y="324" width="320" height="196" rx="12" fill="#171D26" stroke="#2FBFCC" stroke-width="1.5"/>
+  <text x="860" y="356" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#F2F4F7" font-weight="600">State files</text>
+  <text x="860" y="382" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">config.json</text>
+  <text x="992" y="382" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">settings</text>
+  <text x="860" y="404" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">estado.json</text>
+  <text x="992" y="404" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">previous state, for undo</text>
+  <text x="860" y="426" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">revision.json</text>
+  <text x="992" y="426" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">last check</text>
+  <text x="860" y="448" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">registro.jsonl</text>
+  <text x="992" y="448" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">run journal</text>
+  <text x="860" y="470" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">progreso.json</text>
+  <text x="992" y="470" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">live progress</text>
+  <text x="860" y="492" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13" fill="#2FBFCC">guardian.log</text>
+  <text x="992" y="492" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">text log</text>
+  <path d="M802 420 L838 420" fill="none" stroke="#2FBFCC" stroke-width="2" marker-end="url(#at)"/>
+  <text x="804" y="408" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#2FBFCC">writes</text>
+  <text x="40" y="610" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8">The interface reads the catalog, the languages and the state files; it changes the system only through the engine.</text>
+</svg>

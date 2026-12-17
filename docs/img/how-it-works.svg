@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1222 430" width="1222" height="430" role="img" aria-labelledby="t d">
+  <title id="t">How Quntur works</title>
+  <desc id="d">A loop of four steps. Check reads the system. Apply saves the previous state and then changes what is out of place. A scheduled task checks again at sign-in and after Windows updates and reapplies what Windows reset. Undo restores the saved state of any tweak.</desc>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#E0A94A"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#2FBFCC"/></marker>
+  </defs>
+  <rect width="1222" height="430" rx="20" fill="#0F1319"/>
+  <text x="48" y="52" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#E0A94A" font-weight="600" letter-spacing="2">CHECK, APPLY, GUARD, UNDO</text>
+  <rect x="48" y="150" width="232" height="220" rx="14" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <circle cx="84" cy="190" r="17" fill="none" stroke="#E0A94A" stroke-width="2"/>
+  <text x="84" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#E0A94A" font-weight="700" text-anchor="middle">1</text>
+  <text x="112" y="197" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" fill="#F2F4F7" font-weight="600">Check</text>
+  <text x="70" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">Reads the system and</text>
+  <text x="70" y="267" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">compares it with the</text>
+  <text x="70" y="290" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">catalog. Changes nothing.</text>
+  <line x1="70" y1="318" x2="258" y2="318" stroke="#2C3441"/>
+  <text x="70" y="348" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#2FBFCC">revision.json</text>
+  <rect x="346" y="150" width="232" height="220" rx="14" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <circle cx="382" cy="190" r="17" fill="none" stroke="#E0A94A" stroke-width="2"/>
+  <text x="382" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#E0A94A" font-weight="700" text-anchor="middle">2</text>
+  <text x="410" y="197" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" fill="#F2F4F7" font-weight="600">Apply</text>
+  <text x="368" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">Saves the previous state</text>
+  <text x="368" y="267" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">first, then fixes only</text>
+  <text x="368" y="290" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">what is out of place.</text>
+  <line x1="368" y1="318" x2="556" y2="318" stroke="#2C3441"/>
+  <text x="368" y="348" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#2FBFCC">estado.json</text>
+  <rect x="644" y="150" width="232" height="220" rx="14" fill="#171D26" stroke="#2C3441" stroke-width="1.5"/>
+  <circle cx="680" cy="190" r="17" fill="none" stroke="#E0A94A" stroke-width="2"/>
+  <text x="680" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#E0A94A" font-weight="700" text-anchor="middle">3</text>
+  <text x="708" y="197" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" fill="#F2F4F7" font-weight="600">Guard</text>
+  <text x="666" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">Re-checks at sign-in and</text>
+  <text x="666" y="267" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">after Windows updates;</text>
+  <text x="666" y="290" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">reapplies what it reset.</text>
+  <line x1="666" y1="318" x2="854" y2="318" stroke="#2C3441"/>
+  <text x="666" y="348" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#2FBFCC">task: Quntur</text>
+  <rect x="942" y="150" width="232" height="220" rx="14" fill="#171D26" stroke="#2FBFCC" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <circle cx="978" cy="190" r="17" fill="none" stroke="#E0A94A" stroke-width="2"/>
+  <text x="978" y="196" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#E0A94A" font-weight="700" text-anchor="middle">4</text>
+  <text x="1006" y="197" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" fill="#F2F4F7" font-weight="600">Undo</text>
+  <text x="964" y="244" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">Restores the saved state</text>
+  <text x="964" y="267" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">of any tweak, one at a</text>
+  <text x="964" y="290" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">time, whenever you want.</text>
+  <line x1="964" y1="318" x2="1152" y2="318" stroke="#2C3441"/>
+  <text x="964" y="348" font-family="'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#2FBFCC">estado.json</text>
+  <path d="M286 190 L340 190" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M584 190 L638 190" fill="none" stroke="#E0A94A" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M882 190 L936 190" fill="none" stroke="#E0A94A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <path d="M760 142 L760 96 Q760 88 752 88 L172 88 Q164 88 164 96 L164 140" fill="none" stroke="#2FBFCC" stroke-width="2" marker-end="url(#at)"/>
+  <text x="462" y="76" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#2FBFCC" text-anchor="middle">sign-in and every Windows update: check again</text>
+  <text x="1058" y="136" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#B4BCC8" text-anchor="middle">any time</text>
+  <text x="48" y="404" font-family="'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#B4BCC8">Nothing is applied without your click. Nothing is changed without saving what was there first.</text>
+</svg>

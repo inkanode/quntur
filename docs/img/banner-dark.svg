@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Quntur</title>
+  <desc id="d">Quntur: Windows 11, quieter. Every change undoable. 190 tweaks, 3 profiles, undo per tweak, 7 languages.</desc>
+  <defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C46A"/><stop offset=".55" stop-color="#E0A94A"/><stop offset="1" stop-color="#B9822C"/></linearGradient></defs>
+  <rect width="1280" height="320" rx="20" fill="#0F1319"/>
+  <rect x=".5" y=".5" width="1279" height="319" rx="19.5" fill="none" stroke="#262D38"/>
+  <g transform="translate(88 88) scale(2.25)"><path d="M32 20 L62 13 L62 21 L57 21 L57 25 L51 25 L51 29 L42 29 L42 33 A33.8 33.8 0 0 1 32 57 A33.8 33.8 0 0 1 22 33 L22 29 L13 29 L13 25 L7 25 L7 21 L2 21 L2 13 Z" fill="url(#k)"/><path d="M35.344 7.989 Q38.8 10 40.2 14.6 L37.9 13.2 L35.816 13.385 A4.5 4.5 0 1 1 35.344 7.989 Z" fill="#2FBFCC"/></g>
+  <text x="268" y="166" font-family="'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="92" font-weight="600" letter-spacing="-1" fill="#F2F4F7">Quntur</text>
+  <text x="272" y="212" font-family="'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="30" fill="#B4BCC8">Windows 11, quieter. Every change undoable.</text>
+  <path d="M272 300 L312 300 L312 292 L360 292 L360 284 L432 284 L432 276 L1184 276" fill="none" stroke="#E0A94A" stroke-width="3" stroke-linejoin="miter"/>
+  <circle cx="1184" cy="276" r="7" fill="#2FBFCC"/>
+  <text x="272" y="262" font-family="'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="19" letter-spacing="1.2" fill="#E0A94A">190 TWEAKS  ·  3 PROFILES  ·  UNDO PER TWEAK  ·  7 LANGUAGES</text>
+</svg>
