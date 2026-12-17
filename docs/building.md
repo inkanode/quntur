@@ -87,10 +87,12 @@ msedge --headless=new --screenshot=social-preview.png --window-size=1280,640 soc
 
 ## Releasing
 
-1. Set the version in `VERSION` and add the entry to `CHANGELOG.md`.
-2. Run the checks and `dev\build-exe.ps1`.
-3. Open `dist\SHA256SUMS.txt` and make sure it lists both exes.
-4. Publish a GitHub release whose tag is the version (`v0.1.0`) and attach `Quntur-setup.exe`, `Quntur-portable.exe` and `SHA256SUMS.txt`. The [updater](updating.md) looks for exactly those names.
+Releases are built by GitHub Actions, never by hand.
+
+1. The first commit of a new version is `chore: bump version to X.Y.Z`, which changes `VERSION`; add its section to `CHANGELOG.md`. The paragraph under the version heading is the release summary, so write it for users.
+2. Push to `main`. [CI](../.github/workflows/ci.yml) runs the checks and tests, confirms `docs/catalog.md` is regenerated, and builds both exes.
+3. When CI passes, [Release](../.github/workflows/release.yml) builds again, writes the notes with `dev\release-notes.ps1` (the version's `CHANGELOG.md` section, then the downloads with their SHA256) and publishes the release `vX.Y.Z` with `Quntur-setup.exe`, `Quntur-portable.exe` and `SHA256SUMS.txt`. The [updater](updating.md) looks for exactly those names.
+4. Later pushes with the same `VERSION` republish that release, so it always holds every commit since the bump.
 
 ## Conventions
 
