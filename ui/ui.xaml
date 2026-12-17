@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quntur: ventana principal. Colores, radios y espacios llegan como recursos dinamicos desde ui.ps1 (tokens claro/oscuro). -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        x:Name="Win" Title="Quntur" Width="1180" Height="780" MinWidth="900" MinHeight="600"
+        WindowStyle="None" ResizeMode="CanResize" Background="Transparent" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" FontSize="14"
+        FontFamily="Segoe UI Variable Text, Segoe UI" Foreground="{DynamicResource Text}">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="-1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <!--@THEME@-->
+
+    <!-- Fila de categoria en Inicio -->
+    <DataTemplate x:Key="CatRow">
+      <Border x:Name="Card" Style="{StaticResource CardBox}">
+        <Grid MinHeight="68">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Button x:Name="go" Tag="{Binding [Id]}" Style="{StaticResource RowBtn}" Padding="16,12" AutomationProperties.Name="{Binding [Name]}">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="{Binding [Icon]}"/>
+              <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                <TextBlock Text="{Binding [Name]}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding [Desc]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Grid>
+          </Button>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0" IsHitTestVisible="False">
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource StatusPill}" IsTabStop="False" VerticalAlignment="Center"/>
+            <TextBlock Style="{StaticResource Ico}" Text="&#xE76C;" FontSize="12" Foreground="{DynamicResource Text2}" Margin="12,0,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <DataTemplate.Triggers>
+        <Trigger SourceName="Card" Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="Background" Value="{DynamicResource CardHover}"/></Trigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Opcion del grupo Xbox -->
+    <DataTemplate x:Key="XboxOpt">
+      <RadioButton x:Name="rad" Tag="{Binding [Id]}" GroupName="xbox" Style="{StaticResource RadioOpt}" IsChecked="{Binding [Checked], Mode=OneWay}" IsEnabled="{Binding [Idle]}">
+        <StackPanel>
+          <TextBlock Text="{Binding [Name]}"/>
+          <TextBlock Text="{Binding [Desc]}" Style="{StaticResource TxtSmall}"/>
+        </StackPanel>
+      </RadioButton>
+    </DataTemplate>
+
+    <!-- Elementos de la pantalla de detalle y del dialogo -->
+    <DataTemplate x:Key="ActRow">
+      <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1" CornerRadius="{DynamicResource RControl}" Padding="10,8" Margin="0,0,0,4">
+        <StackPanel>
+          <TextBlock Text="{Binding [Label]}" FontFamily="{StaticResource FontSmall}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" Visibility="{Binding [LabelVis]}"/>
+          <TextBlock Text="{Binding [Text]}" FontFamily="{StaticResource FontMono}" FontSize="12" LineHeight="16" Foreground="{DynamicResource Text2}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="AppRow">
+      <CheckBox Tag="{Binding [Pkg]}" Style="{StaticResource AppCheck}" IsChecked="{Binding [Checked], Mode=OneWay}" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [Name]}">
+        <StackPanel Opacity="{Binding [Dim]}">
+          <TextBlock Text="{Binding [Name]}" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding [Sub]}" Style="{StaticResource TxtSmall}" TextTrimming="CharacterEllipsis" Visibility="{Binding [SubVis]}"/>
+        </StackPanel>
+      </CheckBox>
+    </DataTemplate>
+    <DataTemplate x:Key="NoteRow">
+      <TextBlock Text="{Binding}" FontFamily="{StaticResource FontMono}" FontSize="12" LineHeight="16" Foreground="{DynamicResource Text2}" TextWrapping="Wrap" Margin="0,2,0,2"/>
+    </DataTemplate>
+    <DataTemplate x:Key="DlgItem">
+      <Grid Margin="0,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Ico}" Text="{Binding [Icon]}" Foreground="{DynamicResource Text2}" Margin="0,0,10,0"/>
+        <TextBlock Grid.Column="1" Text="{Binding [Name]}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <ContentControl Grid.Column="2" Content="{Binding}" ContentTemplate="{StaticResource RiskPill}" IsTabStop="False" Margin="10,0,0,0" VerticalAlignment="Center"/>
+      </Grid>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid x:Name="Root" Background="{DynamicResource WinBg}">
+    <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+    <!-- Barra de titulo -->
+    <Grid Grid.Row="0">
+      <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+        <Image Source="{StaticResource LogoImg}" Width="16" Height="16"/>
+        <TextBlock Text="Quntur" FontFamily="{StaticResource FontSmall}" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding [t.app.sub]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding [t.app.admin]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding [AdminVis]}"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="BtnMin" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="{Binding [t.win.min]}" AutomationProperties.Name="{Binding [t.win.min]}"/>
+        <Button x:Name="BtnMax" Style="{StaticResource Caption}" Content="{Binding [MaxGlyph]}" ToolTip="{Binding [t.win.max]}" AutomationProperties.Name="{Binding [t.win.max]}"/>
+        <Button x:Name="BtnClose" Style="{StaticResource CaptionClose}" Content="&#xE8BB;" ToolTip="{Binding [t.win.close]}" AutomationProperties.Name="{Binding [t.win.close]}"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Cuerpo -->
+    <Grid x:Name="Body" Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition x:Name="NavCol" Width="288"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+      <!-- Panel de navegacion -->
+      <Grid Grid.Column="0" Margin="16,0,8,8" AutomationProperties.Name="{Binding [t.nav.aria]}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="4,8,4,20" Visibility="{Binding [NavFull]}">
+          <Border Width="56" Height="56" CornerRadius="28" Background="{DynamicResource Card}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1">
+            <Image Source="{StaticResource LogoImg}" Width="32" Height="32"/>
+          </Border>
+          <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding [DevName]}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding [DevOs]}" Style="{StaticResource TxtSmall}"/>
+            <TextBlock Text="{Binding [DevBuild]}" Style="{StaticResource TxtSmall}"/>
+          </StackPanel>
+        </StackPanel>
+        <TextBox x:Name="Search" Grid.Row="1" Style="{StaticResource SearchBox}" Margin="0,0,4,12" Tag="{Binding [t.search.ph]}" AutomationProperties.Name="{Binding [t.search.ph]}" Visibility="{Binding [NavFull]}"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <Grid x:Name="NavHost">
+            <ItemsControl x:Name="NavList" Focusable="False" Margin="0,0,4,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <RadioButton x:Name="nav" Tag="{Binding [Id]}" Style="{StaticResource NavItem}" Foreground="{DynamicResource Text}" IsChecked="{Binding [Current], Mode=OneWay}" Visibility="{Binding [ItemVis]}" ToolTip="{Binding [Name]}" AutomationProperties.Name="{Binding [Name]}" Focusable="True"/>
+                    <Border Height="1" Margin="4,8" Background="{DynamicResource Divider}" Visibility="{Binding [SepVis]}"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border x:Name="NavInd" Width="3" Height="16" CornerRadius="2" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Opacity="0">
+              <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+            </Border>
+          </Grid>
+        </ScrollViewer>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="12,10,0,0" Visibility="{Binding [NavFull]}">
+          <ContentControl Style="{StaticResource InkMark}" Width="14" Height="14"/>
+          <TextBlock Text="Powered by InkaNode" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Contenido -->
+      <Grid x:Name="Content" Grid.Column="1">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="DetailCol" Width="320"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+        <ScrollViewer x:Name="PageScroll" Grid.Row="0" Grid.Column="0" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <Grid x:Name="PageHost" Margin="{DynamicResource PadPage}">
+
+            <!-- Inicio -->
+            <StackPanel x:Name="PageHome" Visibility="{Binding [VisHome]}">
+              <TextBlock Style="{StaticResource TxtH1}" Text="{Binding [t.nav.home]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <DockPanel Margin="20">
+                  <Grid DockPanel.Dock="Left" Width="64" Height="64" Margin="0,0,20,0" VerticalAlignment="Center">
+                    <Ellipse x:Name="HeroBg" Fill="{DynamicResource SuccessBg}"/>
+                    <TextBlock x:Name="HeroIc" Style="{StaticResource Ico}" FontSize="30" Text="{Binding [HeroIcon]}" HorizontalAlignment="Center" Foreground="{DynamicResource Success}"/>
+                  </Grid>
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <Button x:Name="BtnCheck" Style="{StaticResource BtnStd}" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [t.act.check]}">
+                      <Grid>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding [CheckIdleVis]}">
+                          <TextBlock Style="{StaticResource Ico}" FontSize="14" Text="&#xE72C;" Margin="0,0,8,0"/>
+                          <TextBlock Text="{Binding [t.act.check]}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="Hidden">
+                          <Ellipse Style="{StaticResource Ring}" Margin="0,0,8,0"/>
+                          <TextBlock Text="{Binding [CheckSizer]}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding [CheckBusyVis]}">
+                          <Ellipse Style="{StaticResource Ring}" Stroke="{DynamicResource Text}" Margin="0,0,8,0"><Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform></Ellipse>
+                          <TextBlock Text="{Binding [CheckText]}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                      </Grid>
+                    </Button>
+                    <Button x:Name="BtnFix" Style="{StaticResource BtnAccent}" Margin="8,0,0,0" Content="{Binding [FixText]}" Visibility="{Binding [FixVis]}" IsEnabled="{Binding [Idle]}"/>
+                  </StackPanel>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [HeroTitle]}" FontFamily="{StaticResource FontDisplay}" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding [HeroDesc]}" Foreground="{DynamicResource Text2}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.home.profile]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                  <Grid Margin="16,12" MinHeight="44">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE8B8;"/>
+                    <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding [t.home.prof.t]}"/>
+                      <TextBlock Text="{Binding [ProfApplied]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="2" Background="{DynamicResource SubtlePress}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1" CornerRadius="{DynamicResource RControl}" Padding="2" VerticalAlignment="Center">
+                      <Grid x:Name="SegHost">
+                        <Border x:Name="SegInd" HorizontalAlignment="Left" Width="0" CornerRadius="3" Background="{DynamicResource Control}" BorderBrush="{DynamicResource ControlStroke}" BorderThickness="1" Opacity="0">
+                          <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" AutomationProperties.Name="{Binding [t.prof.aria]}">
+                          <RadioButton x:Name="SegSeguro" Tag="Seguro" GroupName="prof" Style="{StaticResource SegItem}" Content="{Binding [t.prof.Seguro]}" IsChecked="{Binding [IsSeguro], Mode=OneWay}" IsEnabled="{Binding [Idle]}"/>
+                          <RadioButton x:Name="SegEquilibrado" Tag="Equilibrado" GroupName="prof" Style="{StaticResource SegItem}" Content="{Binding [t.prof.Equilibrado]}" IsChecked="{Binding [IsEquilibrado], Mode=OneWay}" IsEnabled="{Binding [Idle]}"/>
+                          <RadioButton x:Name="SegAgresivo" Tag="Agresivo" GroupName="prof" Style="{StaticResource SegItem}" Content="{Binding [t.prof.Agresivo]}" IsChecked="{Binding [IsAgresivo], Mode=OneWay}" IsEnabled="{Binding [Idle]}"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </Grid>
+                  <TextBlock Text="{Binding [ProfNote]}" Style="{StaticResource TxtSmall}" Margin="16,0,16,16" LineHeight="16"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.home.cats]}"/>
+              <ItemsControl x:Name="CatList" ItemTemplate="{StaticResource CatRow}" Focusable="False"/>
+            </StackPanel>
+
+            <!-- Categoria o resultados de busqueda -->
+            <StackPanel x:Name="PageList" Visibility="{Binding [VisList]}">
+              <TextBlock Style="{StaticResource TxtH1}" Text="{Binding [ListTitle]}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding [ListLead]}" Foreground="{DynamicResource Text2}" Margin="0,-16,0,20" TextWrapping="Wrap" Visibility="{Binding [LeadVis]}"/>
+              <StackPanel Visibility="{Binding [XboxVis]}">
+                <TextBlock Style="{StaticResource TxtH2}" Margin="0,0,0,8" Text="{Binding [t.xbox.mode]}"/>
+                <Border Style="{StaticResource CardBox}">
+                  <StackPanel>
+                    <Grid Margin="16,12" MinHeight="44">
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE7FC;"/>
+                      <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding [t.xbox.what]}"/>
+                        <TextBlock Text="{Binding [t.xbox.svc]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                      </StackPanel>
+                      <ContentControl Grid.Column="2" Content="{Binding [XboxStatus]}" ContentTemplate="{StaticResource StatusPill}" VerticalAlignment="Center" IsTabStop="False"/>
+                    </Grid>
+                    <ItemsControl x:Name="XboxList" ItemTemplate="{StaticResource XboxOpt}" Focusable="False" Margin="0,0,0,6" AutomationProperties.Name="{Binding [t.xbox.mode]}"/>
+                  </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.xbox.apps]}"/>
+              </StackPanel>
+              <ItemsControl x:Name="RowList" ItemTemplate="{StaticResource TweakRow}" Focusable="False"/>
+              <Border Style="{StaticResource CardBox}" Visibility="{Binding [NoneVis]}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE721;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                    <TextBlock Text="{Binding [t.res.none.t]}"/>
+                    <TextBlock Text="{Binding [t.res.none.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </StackPanel>
+
+            <!-- Configuracion -->
+            <StackPanel x:Name="PageSettings" Visibility="{Binding [VisSettings]}">
+              <TextBlock Style="{StaticResource TxtH1}" Text="{Binding [t.nav.settings]}"/>
+              <TextBlock Style="{StaticResource TxtH2}" Margin="0,0,0,8" Text="{Binding [t.set.lang]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE774;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.set.lang.t]}"/>
+                    <TextBlock Text="{Binding [t.set.lang.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                  <ComboBox x:Name="LangBox" Grid.Column="2" Style="{StaticResource Combo}" VerticalAlignment="Center" AutomationProperties.Name="{Binding [t.set.lang.t]}">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding [Name]}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+              </Border>
+
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.set.auto]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE895;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.opt.task.t]}"/>
+                    <TextBlock Text="{Binding [t.opt.task.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [t.opt.edition.note]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" Visibility="{Binding [NoteTaskVis]}" AutomationProperties.Name="{Binding [t.opt.edition.note]}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [OptTaskText]}" Width="76" TextAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="TogTask" Style="{StaticResource Switch}" IsChecked="{Binding [OptTask], Mode=OneWay}" IsEnabled="{Binding [OptTaskEn]}" AutomationProperties.Name="{Binding [t.opt.task.t]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE7F4;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.opt.tray.t]}"/>
+                    <TextBlock Text="{Binding [t.opt.tray.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [t.opt.edition.note]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" Visibility="{Binding [NoteTrayVis]}" AutomationProperties.Name="{Binding [t.opt.edition.note]}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [OptTrayText]}" Width="76" TextAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="TogTray" Style="{StaticResource Switch}" IsChecked="{Binding [OptTray], Mode=OneWay}" IsEnabled="{Binding [OptTrayEn]}" AutomationProperties.Name="{Binding [t.opt.tray.t]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE8FC;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.opt.start.t]}"/>
+                    <TextBlock Text="{Binding [t.opt.start.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [t.opt.edition.note]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" Visibility="{Binding [NoteStartVis]}" AutomationProperties.Name="{Binding [t.opt.edition.note]}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [OptStartText]}" Width="76" TextAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="TogStart" Style="{StaticResource Switch}" IsChecked="{Binding [OptStart], Mode=OneWay}" IsEnabled="{Binding [OptStartEn]}" AutomationProperties.Name="{Binding [t.opt.start.t]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.upd.h]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE777;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [UpdVerText]}"/>
+                    <TextBlock Text="{Binding [UpdStatus]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnUpdApply" Style="{StaticResource BtnAccent}" Content="{Binding [UpdApplyText]}" Visibility="{Binding [UpdApplyVis]}" IsEnabled="{Binding [UpdApplyEn]}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnUpdCheck" Style="{StaticResource BtnStd}" Content="{Binding [UpdCheckText]}" IsEnabled="{Binding [UpdCheckEn]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE753;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.upd.src.t]}"/>
+                    <TextBlock Text="{Binding [t.upd.src.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <ComboBox x:Name="UpdSrcBox" Grid.Column="2" Style="{StaticResource Combo}" VerticalAlignment="Center" IsEnabled="{Binding [UpdSrcEn]}" AutomationProperties.Name="{Binding [t.upd.src.t]}">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding [Name]}"/></DataTemplate></ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}" Visibility="{Binding [UpdLocalVis]}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE8B7;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.upd.src.local]}"/>
+                    <TextBlock Text="{Binding [UpdPathText]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnUpdFile" Style="{StaticResource BtnStd}" Content="{Binding [t.upd.browse]}" IsEnabled="{Binding [UpdSrcEn]}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnUpdDir" Style="{StaticResource BtnStd}" Content="{Binding [t.upd.folder]}" IsEnabled="{Binding [UpdSrcEn]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE823;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.upd.auto.t]}"/>
+                    <TextBlock Text="{Binding [t.upd.auto.d]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [UpdAutoText]}" Width="76" TextAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="TogUpdAuto" Style="{StaticResource Switch}" IsChecked="{Binding [UpdAuto], Mode=OneWay}" IsEnabled="{Binding [UpdAutoEn]}" AutomationProperties.Name="{Binding [t.upd.auto.t]}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.set.files]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE838;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.f.backup]}"/>
+                    <TextBlock Text="{Binding [FolderPath]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                  <Button x:Name="BtnOpenDir" Grid.Column="2" Style="{StaticResource BtnStd}" VerticalAlignment="Center" AutomationProperties.Name="{Binding [t.f.backup]}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Ico}" FontSize="14" Text="&#xE8A7;" Margin="0,0,8,0"/><TextBlock Text="{Binding [t.act.open]}"/></StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE81C;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.log.title]}"/>
+                    <TextBlock Text="guardian.log" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                  <Button x:Name="BtnOpenLog" Grid.Column="2" Style="{StaticResource BtnStd}" VerticalAlignment="Center" AutomationProperties.Name="{Binding [t.log.title]}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Ico}" FontSize="14" Text="&#xE8A7;" Margin="0,0,8,0"/><TextBlock Text="{Binding [t.act.open]}"/></StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+
+              <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.set.about]}"/>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Image Source="{StaticResource LogoImg}" Width="40" Height="40" VerticalAlignment="Top"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Quntur" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding [t.app.sub]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [AboutVer]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [t.about.safe]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource CardBox}">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <ContentControl Style="{StaticResource InkMark}" Foreground="{DynamicResource BrandGold}" Width="28" Height="28" HorizontalAlignment="Left"/>
+                  <TextBlock Grid.Column="1" Text="Powered by InkaNode" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <Button x:Name="BtnWeb" Grid.Column="2" Style="{StaticResource BtnLink}" Content="inkanode.net" VerticalAlignment="Center" AutomationProperties.Name="inkanode.net"/>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+
+        <!-- Detalle del ajuste -->
+        <Border x:Name="Detail" Grid.Row="0" Grid.Column="1" Background="{DynamicResource Layer}" BorderBrush="{DynamicResource Divider}" BorderThickness="1,1,0,0" CornerRadius="{DynamicResource RDetail}"
+                Visibility="{Binding [DetailVis]}" AutomationProperties.Name="{Binding [t.detail.aria]}">
+          <ScrollViewer x:Name="DetailScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <Grid Margin="24">
+              <StackPanel Visibility="{Binding [DEmptyVis]}" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                <TextBlock Style="{StaticResource Ico}" FontSize="32" Text="&#xE946;" Foreground="{DynamicResource Text3}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding [t.det.empty]}" Foreground="{DynamicResource Text2}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+              </StackPanel>
+              <StackPanel Visibility="{Binding [DFullVis]}">
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Border Width="40" Height="40" CornerRadius="{DynamicResource RControl}" Background="{DynamicResource Card}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1">
+                    <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="{Binding [DIcon]}" HorizontalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding [DName]}" FontFamily="{StaticResource FontDisplay}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Text="{Binding [DDesc]}" Foreground="{DynamicResource Text2}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                <Border Style="{StaticResource InfoCaution}" Margin="0,0,0,16" Visibility="{Binding [DOutVis]}">
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Ico}" Text="&#xE7BA;" Foreground="{DynamicResource Caution}" VerticalAlignment="Top" Margin="0,2,12,0"/>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Text="{Binding [t.det.out]}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                      <ItemsControl ItemsSource="{Binding [DNotes]}" ItemTemplate="{StaticResource NoteRow}" Focusable="False"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Grid Margin="0,0,0,20">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                  <TextBlock Grid.Row="0" Text="{Binding [t.det.state]}" Foreground="{DynamicResource Text2}" FontSize="13" Margin="0,0,16,8"/>
+                  <ContentControl Grid.Row="0" Grid.Column="1" Content="{Binding [DRow]}" ContentTemplate="{StaticResource StatusPill}" Margin="0,0,0,8" IsTabStop="False"/>
+                  <TextBlock Grid.Row="1" Text="{Binding [t.det.risk]}" Foreground="{DynamicResource Text2}" FontSize="13" Margin="0,0,16,8"/>
+                  <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding [DRow]}" ContentTemplate="{StaticResource RiskPill}" Margin="0,0,0,8" IsTabStop="False"/>
+                  <TextBlock Grid.Row="2" Text="{Binding [t.det.origin]}" Foreground="{DynamicResource Text2}" FontSize="13" Margin="0,0,16,8"/>
+                  <TextBlock Grid.Row="2" Grid.Column="1" Text="Quntur" FontSize="13" Margin="0,0,0,8"/>
+                  <TextBlock Grid.Row="3" Text="{Binding [t.det.undo]}" Foreground="{DynamicResource Text2}" FontSize="13" Margin="0,0,16,8"/>
+                  <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding [DUndo]}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                  <TextBlock Grid.Row="4" Text="{Binding [t.det.restart]}" Foreground="{DynamicResource Text2}" FontSize="13" Margin="0,0,16,0"/>
+                  <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding [DRestart]}" FontSize="13" TextWrapping="Wrap"/>
+                </Grid>
+                <StackPanel Visibility="{Binding [DAppsVis]}" Margin="0,0,0,20">
+                  <TextBlock Text="{Binding [DAppsHead]}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,2"/>
+                  <TextBlock Text="{Binding [t.det.apps.hint]}" Style="{StaticResource TxtSmall}" Margin="0,0,0,8"/>
+                  <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1" CornerRadius="{DynamicResource RControl}" Padding="2">
+                    <ItemsControl x:Name="AppList" ItemsSource="{Binding [DApps]}" ItemTemplate="{StaticResource AppRow}" Focusable="False" AutomationProperties.Name="{Binding [DAppsHead]}"/>
+                  </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding [t.det.what]}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <ItemsControl ItemsSource="{Binding [DActs]}" ItemTemplate="{StaticResource ActRow}" Focusable="False" Margin="0,0,0,16"/>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="BtnFixOne" Style="{StaticResource BtnAccent}" Content="{Binding [t.det.fixnow]}" Visibility="{Binding [DOutVis]}" IsEnabled="{Binding [Idle]}"/>
+                  <Button x:Name="BtnDetClose" Style="{StaticResource BtnStd}" Content="{Binding [t.det.close]}" Margin="8,0,0,0" Visibility="{Binding [DCloseVis]}"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </ScrollViewer>
+        </Border>
+
+        <!-- Barra de pendientes / progreso -->
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Bottom">
+        <!-- Update notice -->
+        <Border Style="{StaticResource InfoBar}" Margin="16,8,16,0" Background="{DynamicResource Flyout}" BorderBrush="{DynamicResource FlyoutStroke}" Visibility="{Binding [UpdBarVis]}">
+          <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.2" Direction="270"/></Border.Effect>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource Ico}" Text="&#xE777;" Foreground="{DynamicResource Accent}" Margin="0,0,12,0"/>
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap"><Run FontWeight="SemiBold" Text="{Binding [UpdBarTitle], Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding [t.upd.bar.d], Mode=OneWay}"/></TextBlock>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12,0,0,0">
+              <Button x:Name="BtnUpdBar" Style="{StaticResource BtnAccent}" Content="{Binding [t.upd.bar.btn]}" IsEnabled="{Binding [UpdApplyEn]}" AutomationProperties.Name="{Binding [UpdApplyText]}"/>
+              <Button x:Name="BtnUpdDismiss" Style="{StaticResource BtnIcon}" Width="32" Margin="8,0,0,0" ToolTip="{Binding [t.toast.close]}" AutomationProperties.Name="{Binding [t.toast.close]}">
+                <TextBlock Style="{StaticResource Ico}" FontSize="10" Text="&#xE8BB;"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Style="{StaticResource InfoBar}" Margin="16,8,16,8" Background="{DynamicResource Flyout}" BorderBrush="{DynamicResource FlyoutStroke}" Visibility="{Binding [PendVis]}">
+          <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.2" Direction="270"/></Border.Effect>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource Ico}" Text="&#xE946;" Foreground="{DynamicResource Accent}" Margin="0,0,12,0" Visibility="{Binding [PendIdleVis]}"/>
+            <Ellipse Style="{StaticResource Ring}" Stroke="{DynamicResource Accent}" Margin="0,0,12,0" Visibility="{Binding [PendBusyVis]}"><Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform></Ellipse>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Visibility="{Binding [PendIdleVis]}">
+              <TextBlock TextWrapping="Wrap"><Run FontWeight="SemiBold" Text="{Binding [PendTitle], Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding [PendDetail], Mode=OneWay}"/></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Visibility="{Binding [PendBusyVis]}">
+              <TextBlock Text="{Binding [PgText]}" FontWeight="SemiBold"/>
+              <ProgressBar Height="3" Margin="0,6,0,0" Minimum="0" Maximum="1" Value="{Binding [PgValue], Mode=OneWay}" Foreground="{DynamicResource Accent}" Background="{DynamicResource Divider}" BorderThickness="0" AutomationProperties.Name="{Binding [t.pg.aria]}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12,0,0,0" Visibility="{Binding [PendIdleVis]}">
+              <Button x:Name="BtnDiscard" Style="{StaticResource BtnStd}" Content="{Binding [t.pend.discard]}"/>
+              <Button x:Name="BtnReview" Style="{StaticResource BtnAccent}" Content="{Binding [t.pend.review]}" Margin="8,0,0,0"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        </StackPanel>
+
+        <!-- Registro -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0">
+          <StackPanel>
+            <Button x:Name="BtnLog" Height="36" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding [t.log.title]}">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Background" Value="Transparent"/>
+                  <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                  <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVis}"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center"/></Border>
+                        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource SubtleHover}"/></Trigger></ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </Button.Style>
+              <Grid Margin="28,0,20,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Ico}" Text="&#xE81C;" Margin="0,0,12,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding [t.log.title]}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="guardian.log" FontSize="12" Foreground="{DynamicResource Text3}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Grid.Column="3" Style="{StaticResource Ico}" FontSize="10" Text="{Binding [LogChev]}"/>
+              </Grid>
+            </Button>
+            <TextBox x:Name="LogBox" Style="{StaticResource LogBox}" Height="150" Text="{Binding [LogText], Mode=OneWay}" Visibility="{Binding [LogVis]}" AutomationProperties.Name="{Binding [t.log.aria]}"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- Aviso -->
+    <Border x:Name="Toast" Grid.Row="1" Width="364" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,12,12" Padding="12,12,16,16" CornerRadius="{DynamicResource ROverlay}"
+            Background="{DynamicResource Flyout}" BorderBrush="{DynamicResource FlyoutStroke}" BorderThickness="1" Visibility="{Binding [ToastVis]}" Panel.ZIndex="5">
+      <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="8" Opacity="0.37" Direction="270"/></Border.Effect>
+      <StackPanel>
+        <Grid Margin="0,0,0,10">
+          <StackPanel Orientation="Horizontal">
+            <Image Source="{StaticResource LogoImg}" Width="16" Height="16"/>
+            <TextBlock Text="Quntur" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text2}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button x:Name="BtnToastClose" Style="{StaticResource BtnIcon}" HorizontalAlignment="Right" Width="24" ToolTip="{Binding [t.toast.close]}" AutomationProperties.Name="{Binding [t.toast.close]}">
+            <TextBlock Style="{StaticResource Ico}" FontSize="10" Text="&#xE8BB;"/>
+          </Button>
+        </Grid>
+        <TextBlock Text="{Binding [ToastTitle]}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding [ToastText]}" Foreground="{DynamicResource Text2}" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Dialogo modal de confirmacion -->
+    <Grid x:Name="DlgOverlay" Grid.RowSpan="2" Background="{DynamicResource Smoke}" Visibility="{Binding [DlgVis]}" Panel.ZIndex="10">
+      <Border x:Name="DlgCard" Width="520" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24" CornerRadius="{DynamicResource ROverlay}" Background="{DynamicResource Dialog}"
+              BorderBrush="{DynamicResource FlyoutStroke}" BorderThickness="1" AutomationProperties.Name="{Binding [DlgTitle]}">
+        <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="12" Opacity="0.37" Direction="270"/></Border.Effect>
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <ScrollViewer x:Name="DlgScroll" VerticalScrollBarVisibility="Auto" MaxHeight="440" Focusable="False">
+            <StackPanel Margin="{DynamicResource PadDlg}">
+              <TextBlock Text="{Binding [DlgTitle]}" FontFamily="{StaticResource FontDisplay}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <TextBlock Text="{Binding [DlgIntro]}" Style="{StaticResource TxtSmall}" Margin="0,0,0,4" Visibility="{Binding [DlgIntroVis]}"/>
+              <TextBlock Text="{Binding [t.st.add]}" FontWeight="SemiBold" Margin="0,16,0,6" Visibility="{Binding [DlgAddHead]}"/>
+              <ItemsControl x:Name="DlgAdd" ItemTemplate="{StaticResource DlgItem}" Focusable="False" Margin="0,0,0,0"/>
+              <TextBlock Text="{Binding [t.st.del]}" FontWeight="SemiBold" Margin="0,16,0,6" Visibility="{Binding [DlgDelHead]}"/>
+              <ItemsControl x:Name="DlgDel" ItemTemplate="{StaticResource DlgItem}" Focusable="False"/>
+              <Border x:Name="DlgHardBar" Style="{StaticResource InfoCaution}" Margin="0,16,0,0" Visibility="{Binding [DlgHardVis]}">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <TextBlock x:Name="DlgHardIc" Style="{StaticResource Ico}" Text="&#xE7BA;" VerticalAlignment="Top" Margin="0,2,12,0" Foreground="{Binding [DlgHardBrush]}"/>
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding [t.dlg.hard]}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding [DlgHardText]}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <TextBlock Text="{Binding [DlgNote]}" Style="{StaticResource TxtSmall}" Margin="0,16,0,0" LineHeight="16"/>
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Row="1" Background="{DynamicResource DialogFoot}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8" Padding="24">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button x:Name="BtnDlgOk" Style="{StaticResource BtnAccent}" Content="{Binding [DlgOkText]}"/>
+              <Button x:Name="BtnDlgCancel" Grid.Column="2" Style="{StaticResource BtnStd}" Content="{Binding [t.dlg.cancel]}"/>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
