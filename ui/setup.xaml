@@ -22,7 +22,7 @@
     <!-- Barra de titulo -->
     <Grid Grid.Row="0">
       <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-        <Image Source="{StaticResource LogoImg}" Width="16" Height="16"/>
+        <Image Source="{DynamicResource LogoImg}" Width="16" Height="16"/>
         <TextBlock Text="Quntur" FontFamily="{StaticResource FontSmall}" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <TextBlock Text="{Binding [t.app.sub]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <TextBlock Text="{Binding [t.app.admin]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding [AdminVis]}"/>
@@ -37,7 +37,7 @@
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
       <StackPanel Margin="36,8,36,24">
         <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-          <Image Source="{StaticResource LogoImg}" Width="40" Height="40" VerticalAlignment="Top" Margin="0,4,0,0"/>
+          <Image Source="{DynamicResource LogoImg}" Width="40" Height="40" VerticalAlignment="Top" Margin="0,4,0,0"/>
           <StackPanel Margin="16,0,0,0" MaxWidth="480">
             <TextBlock x:Name="TxtTitle" Text="{Binding [Title]}" Style="{StaticResource TxtH1}" Margin="0,0,0,6" TextWrapping="Wrap"/>
             <TextBlock x:Name="TxtLead" Text="{Binding [Lead]}" Style="{StaticResource TxtSmall}" LineHeight="18"/>

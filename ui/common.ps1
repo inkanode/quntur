@@ -268,6 +268,8 @@ function Set-ThemeResources($win, [bool]$dark, [bool]$mica) {
   $bg = if ($mica) { [Windows.Media.Brushes]::Transparent } else { $b = New-Object Windows.Media.SolidColorBrush (ConvertTo-Color $tk.MicaSolid); $b.Freeze(); $b }
   $bg = $bg.PSObject.BaseObject
   foreach ($d in $dicts) { $d['WinBg'] = $bg }
+  $logo = $win.Resources[$(if ($dark) { 'LogoDark' } else { 'LogoLight' })]
+  if ($logo) { foreach ($d in $dicts) { $d['LogoImg'] = $logo } }
   $h = (New-Object Windows.Interop.WindowInteropHelper $win).Handle
   if ($mica -and $h -ne [IntPtr]::Zero) { [void][Quntur.Native]::Mica($h, $dark) }
   elseif ($h -ne [IntPtr]::Zero) { [Quntur.Native]::Dark($h, $dark) }

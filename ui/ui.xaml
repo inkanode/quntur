@@ -86,7 +86,7 @@
     <!-- Barra de titulo -->
     <Grid Grid.Row="0">
       <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-        <Image Source="{StaticResource LogoImg}" Width="16" Height="16"/>
+        <Image Source="{DynamicResource LogoImg}" Width="16" Height="16"/>
         <TextBlock Text="Quntur" FontFamily="{StaticResource FontSmall}" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <TextBlock Text="{Binding [t.app.sub]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <TextBlock Text="{Binding [t.app.admin]}" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text3}" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding [AdminVis]}"/>
@@ -107,7 +107,7 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Margin="4,8,4,20" Visibility="{Binding [NavFull]}">
           <Border Width="56" Height="56" CornerRadius="28" Background="{DynamicResource Card}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1">
-            <Image Source="{StaticResource LogoImg}" Width="32" Height="32"/>
+            <Image Source="{DynamicResource LogoImg}" Width="32" Height="32"/>
           </Border>
           <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
             <TextBlock Text="{Binding [DevName]}" FontWeight="SemiBold"/>
@@ -400,7 +400,7 @@
               <Border Style="{StaticResource CardBox}">
                 <Grid Margin="16,12" MinHeight="44">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Image Source="{StaticResource LogoImg}" Width="40" Height="40" VerticalAlignment="Top"/>
+                  <Image Source="{DynamicResource LogoImg}" Width="40" Height="40" VerticalAlignment="Top"/>
                   <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="Quntur" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding [t.app.sub]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0"/>
@@ -559,7 +559,7 @@
       <StackPanel>
         <Grid Margin="0,0,0,10">
           <StackPanel Orientation="Horizontal">
-            <Image Source="{StaticResource LogoImg}" Width="16" Height="16"/>
+            <Image Source="{DynamicResource LogoImg}" Width="16" Height="16"/>
             <TextBlock Text="Quntur" FontFamily="{StaticResource FontSmall}" FontSize="12" Foreground="{DynamicResource Text2}" Margin="8,0,0,0" VerticalAlignment="Center"/>
           </StackPanel>
           <Button x:Name="BtnToastClose" Style="{StaticResource BtnIcon}" HorizontalAlignment="Right" Width="24" ToolTip="{Binding [t.toast.close]}" AutomationProperties.Name="{Binding [t.toast.close]}">
