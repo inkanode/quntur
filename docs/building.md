@@ -76,7 +76,7 @@ It rewrites `docs\catalog.md` from the two files and does nothing else. Commit t
 
 ## Brand and graphics
 
-- `brand\build_logo.py` generates `quntur.svg`, `quntur-mono.svg`, `quntur-reverse.svg` and the construction sheet `quntur-construction.svg` from a few parameters, and asserts the geometry (tangencies, spacing at 16 px). Run it with `python brand\build_logo.py`. `brand\samples.html` shows the logo on dark and light backgrounds and at small sizes.
+- `brand\build_logo.py` generates `quntur.svg` (for light backgrounds), `quntur-dark.svg`, `quntur-mono.svg`, `quntur-reverse.svg`, the app tile `quntur-tile.svg`, the construction sheet `quntur-construction.svg`, `samples.html` and the `LogoLight` and `LogoDark` images in `ui\theme.xaml`, from a few parameters, and asserts the geometry (ring cuts parallel to the feathers, the gap, spacing at 16 px, centering). Run it with `python brand\build_logo.py`. `python brand\build_logo.py --png <path to chrome.exe>` also renders `quntur-<size>.png` and `quntur.ico` from the app tile (needs Pillow).
 - The pictures in `docs\img\` are hand-written SVGs that use the logo as it is. `social-preview.png` (1280 by 640, for the repository's social card in GitHub settings) is rendered from `social-preview.svg` with headless Chrome or Edge (use the full path to `msedge.exe` or `chrome.exe` if it is not on your `PATH`):
 
 ```powershell
