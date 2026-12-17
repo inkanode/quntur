@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/PowerShell-5.1-2FBFCC?labelColor=0F1319" alt="PowerShell 5.1">
 </p>
 
-> *Quntur* is the Quechua word for condor. The logo is a condor whose wings make a shield.
+> *Quntur* is a variant of *kuntur*, the Quechua word for condor, spelled with a Q for the brand. The logo is a condor whose wings make a shield.
 > Quntur watches over the settings of your Windows and puts back the ones Windows changes.
 
 <p align="center">

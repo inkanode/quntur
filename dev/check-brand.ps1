@@ -3,7 +3,8 @@ $r = Split-Path -Parent $PSScriptRoot
 & (Join-Path $PSScriptRoot 'check-catalog.ps1')
 if ($LASTEXITCODE) { throw 'catalog check failed' }
 $skip = '.log', '.jsonl', '.png', '.ico'
-$bad = Get-ChildItem $r -Recurse -File | Where-Object { $_.Extension -notin $skip -and $_.Name -notin 'estado.json', 'revision.json', 'config.json' -and $_.FullName -notmatch '\\(\.git|\.claude|dev)\\' } |
+# README.md explains the name (a variant of kuntur), so it is not scanned.
+$bad = Get-ChildItem $r -Recurse -File | Where-Object { $_.Extension -notin $skip -and $_.Name -notin 'estado.json', 'revision.json', 'config.json', 'README.md' -and $_.FullName -notmatch '\\(\.git|\.claude|dev)\\' } |
   Select-String -Pattern 'kuntur' | Where-Object { $_.Line -notmatch '#\s*legacy' }
 if ($bad) { $bad | Select-Object -First 8 | ForEach-Object { "$($_.Path):$($_.LineNumber): $($_.Line.Trim())" }; throw 'Kuntur left outside # legacy lines' }
 $files = Get-ChildItem $r -Recurse -File -Filter '*kuntur*'
