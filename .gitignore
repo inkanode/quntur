@@ -1,0 +1,10 @@
+dist/
+# runtime state written next to guardian.ps1
+config.json
+estado.json
+guardian.log
+registro.jsonl
+revision.json
+progreso.json
+# local previews
+preview.html
