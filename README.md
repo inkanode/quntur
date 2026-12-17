@@ -193,4 +193,4 @@ Quntur is free software under the [GNU Affero General Public License v3.0](LICEN
 
 ---
 
-<p align="center">Powered by <a href="https://inkanode.net">InkaNode</a></p>
+<p align="center">Powered by <a href="https://inkanode.com">InkaNode</a></p>

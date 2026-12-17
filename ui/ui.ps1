@@ -1111,7 +1111,7 @@ Wire 'BtnLog' {
   Update-Log }
 Wire 'BtnOpenDir' { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Root) }
 Wire 'BtnOpenLog' { if (Test-Path $LogFile) { Start-Process -FilePath $LogFile } else { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Root) } }
-Wire 'BtnWeb' { Start-Process 'https://inkanode.net' }
+Wire 'BtnWeb' { Start-Process 'https://inkanode.com' }
 Wire 'BtnUpdCheck' { Start-UpdateCheck }
 Wire 'BtnUpdApply' { Start-UpdateApply }
 Wire 'BtnUpdBar' { Start-UpdateApply }

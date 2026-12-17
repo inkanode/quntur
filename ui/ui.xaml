@@ -414,7 +414,7 @@
                   <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <ContentControl Style="{StaticResource InkMark}" Foreground="{DynamicResource BrandGold}" Width="28" Height="28" HorizontalAlignment="Left"/>
                   <TextBlock Grid.Column="1" Text="Powered by InkaNode" Margin="16,0,0,0" VerticalAlignment="Center"/>
-                  <Button x:Name="BtnWeb" Grid.Column="2" Style="{StaticResource BtnLink}" Content="inkanode.net" VerticalAlignment="Center" AutomationProperties.Name="inkanode.net"/>
+                  <Button x:Name="BtnWeb" Grid.Column="2" Style="{StaticResource BtnLink}" Content="inkanode.com" VerticalAlignment="Center" AutomationProperties.Name="inkanode.com"/>
                 </Grid>
               </Border>
             </StackPanel>
