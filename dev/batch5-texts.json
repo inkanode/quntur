@@ -1,0 +1,929 @@
+{
+  "privacidad.telemetria-cv": {
+    "es": ["Telemetría de Windows al mínimo", "Pone la recolección de diagnósticos en el nivel más bajo y oculta los avisos de opinión. Microsoft recibe menos datos de uso."],
+    "en": ["Minimal Windows telemetry", "Sets diagnostic data collection to the lowest level and hides feedback prompts. Microsoft receives less usage data."],
+    "pt": ["Telemetria do Windows no mínimo", "Define a coleta de diagnósticos no nível mais baixo e oculta os pedidos de opinião. A Microsoft recebe menos dados de uso."],
+    "qu": ["Windowspa willakuyninta pisiyachiy", "Diagnóstico huñuyta aswan uraman churan, opinión mañakuykunatapas pakan. Microsoftqa pisi willakuyta chaskin."],
+    "fr": ["Télémétrie Windows minimale", "Règle la collecte de diagnostics au niveau le plus bas et masque les demandes d’avis. Microsoft reçoit moins de données d’utilisation."],
+    "de": ["Windows-Telemetrie minimal", "Stellt die Diagnosedatenerfassung auf die niedrigste Stufe und blendet Feedback-Abfragen aus. Microsoft erhält weniger Nutzungsdaten."],
+    "it": ["Telemetria di Windows al minimo", "Imposta la raccolta di diagnostica al livello più basso e nasconde le richieste di feedback. Microsoft riceve meno dati di utilizzo."]
+  },
+  "privacidad.ubicacion-acceso": {
+    "es": ["Bloquear ubicación a las apps", "Niega la ubicación a todas las apps y apaga el servicio de ubicación. También deja de funcionar la zona horaria automática y Encontrar mi dispositivo."],
+    "en": ["Block location for apps", "Denies location to all apps and turns off the location service. Automatic time zone and Find my device also stop working."],
+    "pt": ["Bloquear localização para apps", "Nega a localização a todos os apps e desliga o serviço de localização. O fuso horário automático e o Localizar meu dispositivo também param de funcionar."],
+    "qu": ["Appkunaman maypi kasqaykita hark’ay", "Llapa appkunaman maypi kasqaykita manan qunchu, ubicación servicioytapas wañuchin. Automático hora zonapas Encontrar mi dispositivopas manaña llamkanchu."],
+    "fr": ["Bloquer la localisation des applis", "Refuse la localisation à toutes les applis et arrête le service de localisation. Le fuseau horaire automatique et Localiser mon appareil cessent aussi de fonctionner."],
+    "de": ["Standort für Apps sperren", "Verweigert allen Apps den Standort und schaltet den Standortdienst ab. Auch die automatische Zeitzone und „Mein Gerät suchen“ funktionieren nicht mehr."],
+    "it": ["Blocca la posizione per le app", "Nega la posizione a tutte le app e disattiva il servizio di localizzazione. Anche il fuso orario automatico e Trova il mio dispositivo smettono di funzionare."]
+  },
+  "privacidad.apps-segundo-plano": {
+    "es": ["Sin apps en segundo plano", "Impide que las apps se ejecuten solas en segundo plano. Ahorra batería y memoria, pero algunas dejarán de avisarte hasta que las abras."],
+    "en": ["No background apps", "Stops apps from running on their own in the background. Saves battery and memory, but some will stop alerting you until you open them."],
+    "pt": ["Sem apps em segundo plano", "Impede que os apps rodem sozinhos em segundo plano. Economiza bateria e memória, mas alguns deixarão de avisar até você abri-los."],
+    "qu": ["Mana appkuna qhipapi llamkanankupaq", "Appkuna kikinkumanta qhipapi llamkanankutan hark’an. Bateríata memoriatawan waqaychan, wakintaq mana willanqakuchu kichanaykikama."],
+    "fr": ["Pas d’applis en arrière-plan", "Empêche les applis de s’exécuter seules en arrière-plan. Économise batterie et mémoire, mais certaines ne vous préviendront plus avant ouverture."],
+    "de": ["Keine Hintergrund-Apps", "Verhindert, dass Apps von selbst im Hintergrund laufen. Spart Akku und Speicher, aber manche melden sich erst wieder, wenn Sie sie öffnen."],
+    "it": ["Nessuna app in background", "Impedisce alle app di avviarsi da sole in background. Risparmia batteria e memoria, ma alcune non ti avviseranno finché non le apri."]
+  },
+  "privacidad.mfu": {
+    "es": ["Sin apps frecuentes ni recientes", "Oculta en Inicio las apps más usadas y las recientes, y deja de registrarlas. Inicio queda más limpio, sin sugerencias basadas en tu uso."],
+    "en": ["No frequent or recent apps", "Hides most-used and recent apps in Start and stops tracking them. Start looks cleaner, with no suggestions based on your usage."],
+    "pt": ["Sem apps frequentes nem recentes", "Oculta no Iniciar os apps mais usados e os recentes e para de registrá-los. O Iniciar fica mais limpo, sem sugestões baseadas no seu uso."],
+    "qu": ["Mana sapa kuti nitaq musuq appkuna", "Iniciopi aswan llamkachisqa appkunata musuqtapas pakan, mana yupaytapas munanchu. Inicioqa llimpi, mana llamk’asqaykiman hina yuyaychaykunawan."],
+    "fr": ["Pas d’applis fréquentes ni récentes", "Masque dans Démarrer les applis les plus utilisées et récentes et cesse de les suivre. Démarrer est plus propre, sans suggestions basées sur votre usage."],
+    "de": ["Keine häufigen oder zuletzt genutzten Apps", "Blendet im Startmenü die meistgenutzten und zuletzt verwendeten Apps aus und erfasst sie nicht mehr. Start wirkt aufgeräumter, ohne Vorschläge nach Ihrer Nutzung."],
+    "it": ["Niente app frequenti o recenti", "Nasconde in Start le app più usate e recenti e smette di tracciarle. Start è più pulito, senza suggerimenti basati sul tuo uso."]
+  },
+  "privacidad.sincronizacion-extra": {
+    "es": ["Sincronización de ajustes apagada", "Apaga todas las sincronizaciones de ajustes, temas, contraseñas e Inicio entre tus equipos. Cada PC conserva su propia configuración."],
+    "en": ["Settings sync off", "Turns off every sync of settings, themes, passwords and Start between your devices. Each PC keeps its own configuration."],
+    "pt": ["Sincronização de configurações desligada", "Desliga todas as sincronizações de configurações, temas, senhas e Iniciar entre seus dispositivos. Cada PC mantém sua própria configuração."],
+    "qu": ["Ajustes sincronización wañuchisqa", "Tukuy ajustes, temas, contraseñas, Inicio sincronizacionkunata wañuchin PCniykikuna ukhupi. Sapa PCmi kikin configuracionta waqaychan."],
+    "fr": ["Synchronisation des paramètres désactivée", "Désactive toutes les synchronisations de paramètres, thèmes, mots de passe et Démarrer entre vos appareils. Chaque PC garde sa propre configuration."],
+    "de": ["Einstellungssynchronisierung aus", "Schaltet alle Synchronisierungen von Einstellungen, Designs, Kennwörtern und Start zwischen Ihren Geräten ab. Jeder PC behält seine eigene Konfiguration."],
+    "it": ["Sincronizzazione impostazioni disattivata", "Disattiva tutte le sincronizzazioni di impostazioni, temi, password e Start tra i tuoi dispositivi. Ogni PC mantiene la propria configurazione."]
+  },
+  "privacidad.experiencias-compartidas": {
+    "es": ["Sin experiencias compartidas", "Desactiva compartir con dispositivos cercanos y reanudar actividades en otro equipo. Dejas de recibir y enviar tareas entre tus dispositivos."],
+    "en": ["No shared experiences", "Turns off sharing with nearby devices and resuming activities on another PC. You stop passing tasks between your devices."],
+    "pt": ["Sem experiências compartilhadas", "Desativa o compartilhamento com dispositivos próximos e a retomada de atividades em outro PC. Você deixa de passar tarefas entre seus dispositivos."],
+    "qu": ["Mana rakisqa experienciakuna", "Qaylla kaq dispositivokunawan rakiyta, huk PCpi ruraykunata qatipayta wañuchin. Dispositivokuna ukhupi ruraykunata manaña apaykunkichu."],
+    "fr": ["Sans expériences partagées", "Désactive le partage avec les appareils proches et la reprise d’activités sur un autre PC. Vous ne passez plus de tâches d’un appareil à l’autre."],
+    "de": ["Keine geteilten Erfahrungen", "Deaktiviert das Teilen mit Geräten in der Nähe und das Fortsetzen von Aktivitäten auf einem anderen PC. Aufgaben werden nicht mehr zwischen Geräten übergeben."],
+    "it": ["Nessuna esperienza condivisa", "Disattiva la condivisione con dispositivi vicini e la ripresa delle attività su un altro PC. Non passi più attività da un dispositivo all’altro."]
+  },
+  "privacidad.consejos-en-linea": {
+    "es": ["Sin consejos en línea del Explorador", "Evita que el Explorador de archivos descargue consejos y sugerencias de internet. Solo pierdes esos avisos."],
+    "en": ["No online tips in Explorer", "Stops File Explorer from downloading tips and suggestions from the internet. You only lose those hints."],
+    "pt": ["Sem dicas online no Explorador", "Impede que o Explorador de Arquivos baixe dicas e sugestões da internet. Você só perde esses avisos."],
+    "qu": ["Explorador mana internetmanta yuyaychaykunawan", "Explorador de archivoqa internetmanta yuyaychaykunata manaña uraychinchu. Chay willaykunallatam chinkachinki."],
+    "fr": ["Pas de conseils en ligne dans l’Explorateur", "Empêche l’Explorateur de fichiers de télécharger conseils et suggestions depuis Internet. Vous ne perdez que ces astuces."],
+    "de": ["Keine Online-Tipps im Explorer", "Verhindert, dass der Datei-Explorer Tipps und Vorschläge aus dem Internet lädt. Sie verlieren nur diese Hinweise."],
+    "it": ["Niente suggerimenti online in Esplora file", "Impedisce a Esplora file di scaricare suggerimenti e consigli da Internet. Perdi solo quei messaggi."]
+  },
+  "privacidad.mrt-informes": {
+    "es": ["Sin informes de la herramienta antimalware", "Impide que la herramienta de eliminación de malware envíe a Microsoft datos de infecciones. La herramienta sigue funcionando igual."],
+    "en": ["No malware tool reports", "Stops the malware removal tool from sending infection data to Microsoft. The tool keeps working as before."],
+    "pt": ["Sem relatórios da ferramenta antimalware", "Impede que a ferramenta de remoção de malware envie dados de infecções à Microsoft. A ferramenta continua funcionando igual."],
+    "qu": ["Malware qichuna mana willakuyninta kachanqachu", "Malware qichuna llamkanaqa Microsoftman infección willakuykunata manaña kachanqachu. Llamkayninqa kikillanmi."],
+    "fr": ["Pas de rapports de l’outil anti-malware", "Empêche l’outil de suppression de logiciels malveillants d’envoyer à Microsoft des données d’infection. L’outil fonctionne comme avant."],
+    "de": ["Keine Berichte des Malware-Entfernungstools", "Verhindert, dass das Tool zum Entfernen bösartiger Software Infektionsdaten an Microsoft sendet. Das Tool arbeitet weiter wie bisher."],
+    "it": ["Niente report dello strumento antimalware", "Impedisce allo strumento di rimozione malware di inviare a Microsoft i dati sulle infezioni. Lo strumento funziona come prima."]
+  },
+  "privacidad.compat-motor": {
+    "es": ["Apagar el motor de compatibilidad", "Desactiva el motor que adapta programas antiguos y su pestaña de compatibilidad. Los programas viejos pueden necesitar modo de compatibilidad manual. Requiere reinicio."],
+    "en": ["Turn off the compatibility engine", "Disables the engine that adapts old programs, plus its compatibility tab. Old programs may need compatibility mode set by hand. Needs a restart."],
+    "pt": ["Desligar o mecanismo de compatibilidade", "Desativa o mecanismo que adapta programas antigos e a aba de compatibilidade. Programas antigos podem precisar do modo de compatibilidade manual. Exige reinício."],
+    "qu": ["Compatibilidad motorta wañuchiy", "Ñawpaq programakunata allichaq motorta, compatibilidad pestañatapas wañuchin. Ñawpaq programakunaqa makiwan compatibilidad modota munanmanmi. Musuqmanta qallariy kanan."],
+    "fr": ["Désactiver le moteur de compatibilité", "Désactive le moteur qui adapte les anciens programmes et son onglet de compatibilité. Les vieux programmes peuvent exiger un mode de compatibilité manuel. Redémarrage requis."],
+    "de": ["Kompatibilitätsmodul abschalten", "Deaktiviert das Modul, das alte Programme anpasst, samt Kompatibilitäts-Registerkarte. Alte Programme brauchen evtl. den Kompatibilitätsmodus von Hand. Neustart nötig."],
+    "it": ["Disattiva il motore di compatibilità", "Disattiva il motore che adatta i vecchi programmi e la sua scheda di compatibilità. I vecchi programmi potrebbero richiedere la modalità compatibilità manuale. Serve riavvio."]
+  },
+  "privacidad.licencia-ticket": {
+    "es": ["Sin ticket de licencia genuina", "Deja de enviar a Microsoft el ticket de activación de Windows. La licencia no cambia, pero Microsoft ya no recibe esa comprobación."],
+    "en": ["No genuine license ticket", "Stops sending the Windows activation ticket to Microsoft. Your license does not change, but Microsoft no longer receives that check."],
+    "pt": ["Sem tíquete de licença genuína", "Deixa de enviar à Microsoft o tíquete de ativação do Windows. A licença não muda, mas a Microsoft não recebe mais essa verificação."],
+    "qu": ["Mana licencia ticket", "Windowspa activación ticketta Microsoftman manaña kachanchu. Licenciayqa mana tikrakunchu, Microsoftqa chay chaninchayta manaña chaskinchu."],
+    "fr": ["Sans ticket de licence authentique", "Cesse d’envoyer à Microsoft le ticket d’activation de Windows. Votre licence ne change pas, mais Microsoft ne reçoit plus cette vérification."],
+    "de": ["Kein Echtheits-Lizenzticket", "Sendet das Windows-Aktivierungsticket nicht mehr an Microsoft. Ihre Lizenz bleibt unverändert, Microsoft erhält aber diese Prüfung nicht mehr."],
+    "it": ["Niente ticket di licenza genuina", "Smette di inviare a Microsoft il ticket di attivazione di Windows. La licenza non cambia, ma Microsoft non riceve più quel controllo."]
+  },
+  "privacidad.dev-telemetria": {
+    "es": ["Sin telemetría de Visual Studio y .NET", "Apaga el envío de datos de uso de Visual Studio y de la herramienta .NET, y sus ventanas de opinión. Solo afecta a quien programa."],
+    "en": ["No Visual Studio or .NET telemetry", "Turns off usage data from Visual Studio and the .NET tool, plus their feedback dialogs. Only matters if you write code."],
+    "pt": ["Sem telemetria do Visual Studio e .NET", "Desliga o envio de dados de uso do Visual Studio e da ferramenta .NET, e suas janelas de opinião. Só afeta quem programa."],
+    "qu": ["Visual Studio .NET willakuyta mana kachay", "Visual Studiopa .NETpa llamk’ay willakuyninta kachayta wañuchin, opinión ventanakunatapas. Programaqkunallatam tupan."],
+    "fr": ["Sans télémétrie Visual Studio et .NET", "Désactive l’envoi de données d’usage de Visual Studio et de l’outil .NET, ainsi que leurs fenêtres d’avis. Ne concerne que les développeurs."],
+    "de": ["Keine Visual-Studio- und .NET-Telemetrie", "Schaltet die Übermittlung von Nutzungsdaten von Visual Studio und dem .NET-Tool sowie deren Feedbackdialoge ab. Betrifft nur Entwickler."],
+    "it": ["Niente telemetria di Visual Studio e .NET", "Disattiva l’invio dei dati di utilizzo di Visual Studio e dello strumento .NET, con le relative finestre di feedback. Riguarda solo chi programma."]
+  },
+  "privacidad.insider": {
+    "es": ["Sin página de Windows Insider", "Oculta la página de Windows Insider en Configuración y detiene su servicio. No afecta al uso normal de Windows."],
+    "en": ["No Windows Insider page", "Hides the Windows Insider page in Settings and stops its service. Normal use of Windows is not affected."],
+    "pt": ["Sem página do Windows Insider", "Oculta a página do Windows Insider em Configurações e para o serviço dela. O uso normal do Windows não é afetado."],
+    "qu": ["Windows Insider p’anqa mana", "Windows Insider p’anqata Configuraciónpi pakan, serviciontapas sayachin. Windowspa sapa p’unchaw llamk’aynin mana tikrakunchu."],
+    "fr": ["Sans page Programme Windows Insider", "Masque la page Windows Insider dans Paramètres et arrête son service. L’usage normal de Windows n’est pas affecté."],
+    "de": ["Keine Windows-Insider-Seite", "Blendet die Windows-Insider-Seite in den Einstellungen aus und beendet den zugehörigen Dienst. Die normale Nutzung von Windows bleibt unberührt."],
+    "it": ["Nessuna pagina Windows Insider", "Nasconde la pagina Windows Insider nelle Impostazioni e ferma il relativo servizio. L’uso normale di Windows non cambia."]
+  },
+  "privacidad.oobe": {
+    "es": ["Sin pantallas de privacidad al estrenar", "Omite la pantalla de privacidad y la configuración de voz que Windows muestra al iniciar por primera vez. Útil al preparar equipos nuevos."],
+    "en": ["No first-run privacy screens", "Skips the privacy screen and voice setup that Windows shows on first start. Handy when preparing new PCs."],
+    "pt": ["Sem telas de privacidade na primeira vez", "Pula a tela de privacidade e a configuração de voz que o Windows mostra no primeiro início. Útil ao preparar PCs novos."],
+    "qu": ["Qallariypi mana privacidad pantallakuna", "Windows ñawpaq kuti qallarispa privacidad pantallata voz configuraciontawan pasan. Musuq PCkunata allichaypaq allinmi."],
+    "fr": ["Sans écrans de confidentialité au premier démarrage", "Ignore l’écran de confidentialité et la configuration vocale affichés au premier démarrage. Pratique pour préparer des PC neufs."],
+    "de": ["Keine Datenschutzseiten beim Ersteinrichten", "Überspringt den Datenschutzbildschirm und die Sprach-Einrichtung beim ersten Start von Windows. Praktisch beim Einrichten neuer PCs."],
+    "it": ["Niente schermate privacy al primo avvio", "Salta la schermata sulla privacy e la configurazione vocale mostrate al primo avvio di Windows. Utile per preparare PC nuovi."]
+  },
+  "privacidad.explorer-web": {
+    "es": ["Explorador sin servicios web", "Quita del Explorador las opciones que usan internet: buscar programa en la Store, pedir copias en línea y publicar en la web. Todo lo demás sigue igual."],
+    "en": ["Explorer without web services", "Removes Explorer options that use the internet: finding a program in the Store, ordering prints online and publishing to the web. Everything else stays the same."],
+    "pt": ["Explorador sem serviços web", "Remove do Explorador as opções que usam a internet: procurar programa na Store, pedir cópias online e publicar na web. O resto continua igual."],
+    "qu": ["Explorador mana web serviciokunawan", "Explorador ukhumanta internetta llamk’achiq akllanakunata qichun: Storepi programa maskay, internetpi kopiakuna mañay, webpi willachiy. Wakinqa kikillanmi."],
+    "fr": ["Explorateur sans services web", "Retire de l’Explorateur les options qui utilisent Internet : chercher un programme dans le Store, commander des tirages en ligne, publier sur le web. Le reste ne change pas."],
+    "de": ["Explorer ohne Webdienste", "Entfernt Explorer-Optionen, die das Internet nutzen: Programmsuche im Store, Online-Abzüge bestellen, im Web veröffentlichen. Alles andere bleibt gleich."],
+    "it": ["Esplora file senza servizi web", "Rimuove da Esplora file le opzioni che usano Internet: cercare un programma nello Store, ordinare stampe online, pubblicare sul web. Il resto resta invariato."]
+  },
+  "privacidad.asistencia-remota": {
+    "es": ["Sin Asistencia remota", "Impide que alguien pida o dé ayuda controlando tu PC con Asistencia remota. Cierra una vía de acceso que casi nadie usa."],
+    "en": ["No Remote Assistance", "Stops anyone from requesting or giving help by controlling your PC with Remote Assistance. Closes an access route almost nobody uses."],
+    "pt": ["Sem Assistência Remota", "Impede que alguém peça ou dê ajuda controlando seu PC com a Assistência Remota. Fecha uma via de acesso que quase ninguém usa."],
+    "qu": ["Mana karu yanapay", "Mana pipas PCniykita karu yanapaywan kamachinanta munan manam. Mana ñawpaqmanta llamk’aq ñanta wichqan."],
+    "fr": ["Sans Assistance à distance", "Empêche de demander ou de fournir de l’aide en prenant le contrôle de votre PC via l’Assistance à distance. Ferme une voie d’accès que presque personne n’utilise."],
+    "de": ["Keine Remoteunterstützung", "Verhindert, dass jemand per Remoteunterstützung Hilfe anfordert oder leistet und Ihren PC steuert. Schließt einen Zugang, den kaum jemand nutzt."],
+    "it": ["Niente Assistenza remota", "Impedisce di chiedere o dare aiuto controllando il tuo PC con Assistenza remota. Chiude un accesso che quasi nessuno usa."]
+  },
+  "privacidad.tareas-ceip-extra": {
+    "es": ["Tareas de diagnóstico restantes", "Apaga las tareas programadas de recolección de datos de Windows que quedaban activas. Windows deja de enviar esos informes en segundo plano."],
+    "en": ["Remaining diagnostic tasks", "Turns off the leftover scheduled Windows data-collection tasks. Windows stops sending those reports in the background."],
+    "pt": ["Tarefas de diagnóstico restantes", "Desliga as tarefas agendadas de coleta de dados do Windows que ainda estavam ativas. O Windows deixa de enviar esses relatórios em segundo plano."],
+    "qu": ["Puchuq diagnóstico ruraykuna", "Windowspa willakuy huñuq qhipapi ruraykunata wañuchin. Windowsqa chay willakuykunata manaña kachanqachu."],
+    "fr": ["Tâches de diagnostic restantes", "Désactive les tâches planifiées de collecte de données Windows encore actives. Windows cesse d’envoyer ces rapports en arrière-plan."],
+    "de": ["Übrige Diagnoseaufgaben", "Schaltet die noch aktiven geplanten Datensammel-Aufgaben von Windows ab. Windows sendet diese Berichte nicht mehr im Hintergrund."],
+    "it": ["Attività di diagnostica rimanenti", "Disattiva le attività pianificate di raccolta dati di Windows ancora attive. Windows smette di inviare quei report in background."]
+  },
+  "privacidad.tareas-office": {
+    "es": ["Telemetría de Office (tareas)", "Apaga las tareas programadas que envían datos de uso de Office a Microsoft. Office funciona igual."],
+    "en": ["Office telemetry (tasks)", "Turns off the scheduled tasks that send Office usage data to Microsoft. Office works the same."],
+    "pt": ["Telemetria do Office (tarefas)", "Desliga as tarefas agendadas que enviam dados de uso do Office à Microsoft. O Office funciona igual."],
+    "qu": ["Office willakuy (ruraykuna)", "Officepa llamk’ay willakuyninta Microsoftman apaq ruraykunata wañuchin. Officeqa kikillanmi llamkan."],
+    "fr": ["Télémétrie Office (tâches)", "Désactive les tâches planifiées qui envoient à Microsoft les données d’usage d’Office. Office fonctionne comme avant."],
+    "de": ["Office-Telemetrie (Aufgaben)", "Schaltet die geplanten Aufgaben ab, die Office-Nutzungsdaten an Microsoft senden. Office funktioniert wie zuvor."],
+    "it": ["Telemetria di Office (attività)", "Disattiva le attività pianificate che inviano a Microsoft i dati di utilizzo di Office. Office funziona come prima."]
+  },
+  "privacidad.servicios-diag": {
+    "es": ["Servicio de ejecución de diagnósticos", "Detiene el servicio que ejecuta diagnósticos automáticos de Windows. Los solucionadores de problemas guiados pueden dejar de arrancar."],
+    "en": ["Diagnostics execution service", "Stops the service that runs Windows automatic diagnostics. Guided troubleshooters may stop starting."],
+    "pt": ["Serviço de execução de diagnósticos", "Para o serviço que executa os diagnósticos automáticos do Windows. Os solucionadores de problemas guiados podem deixar de iniciar."],
+    "qu": ["Diagnóstico ruraq servicio", "Windowspa kikinmanta diagnósticokunata ruraq servicioqata sayachin. Allichaq yanapaqkunaqa manaña qallarinmanchu."],
+    "fr": ["Service d’exécution des diagnostics", "Arrête le service qui lance les diagnostics automatiques de Windows. Les utilitaires de résolution guidée peuvent ne plus démarrer."],
+    "de": ["Diagnoseausführungsdienst", "Beendet den Dienst, der die automatische Windows-Diagnose ausführt. Die geführten Problembehandlungen starten eventuell nicht mehr."],
+    "it": ["Servizio di esecuzione diagnostica", "Ferma il servizio che esegue la diagnostica automatica di Windows. Gli strumenti di risoluzione guidata potrebbero non avviarsi più."]
+  },
+  "privacidad.errores-microsoft": {
+    "es": ["Sin informes de errores a Microsoft", "Apaga el envío de informes cuando una app falla y su registro. Microsoft no recibe datos de tus fallos."],
+    "en": ["No error reports to Microsoft", "Turns off sending crash reports when an app fails, and their logging. Microsoft receives no data about your crashes."],
+    "pt": ["Sem relatórios de erros à Microsoft", "Desliga o envio de relatórios quando um app falha e o respectivo registro. A Microsoft não recebe dados das suas falhas."],
+    "qu": ["Microsoftman mana pantay willakuy", "App pantaspa willakuyta kachayta wañuchin, qillqayninta ima. Microsoftqa pantayniykikunamanta willakuyta manaña chaskinchu."],
+    "fr": ["Pas de rapports d’erreurs à Microsoft", "Désactive l’envoi de rapports quand une appli plante, ainsi que leur journalisation. Microsoft ne reçoit aucune donnée sur vos plantages."],
+    "de": ["Keine Fehlerberichte an Microsoft", "Schaltet das Senden von Absturzberichten und deren Protokollierung ab. Microsoft erhält keine Daten zu Ihren Abstürzen."],
+    "it": ["Nessun report di errori a Microsoft", "Disattiva l’invio dei report quando un’app si blocca e la relativa registrazione. Microsoft non riceve dati sui tuoi arresti anomali."]
+  },
+  "privacidad.portapapeles-historial": {
+    "es": ["Sin historial del portapapeles", "Apaga el historial del portapapeles y su subida a la nube. El historial de Win+V deja de funcionar; solo se copia el último elemento."],
+    "en": ["No clipboard history", "Turns off clipboard history and its cloud upload. The Win+V history stops working; only the last item is kept."],
+    "pt": ["Sem histórico da área de transferência", "Desliga o histórico da área de transferência e o envio dele para a nuvem. O histórico do Win+V deixa de funcionar; só o último item é mantido."],
+    "qu": ["Portapapeles mana yuyarisqa", "Portapapeles yuyarisqantapas phuyuman apayta wañuchin. Win+V yuyarisqaqa manaña llamkanchu; qhipa kaqllam kachkan."],
+    "fr": ["Sans historique du presse-papiers", "Désactive l’historique du presse-papiers et son envoi vers le cloud. L’historique Win+V ne fonctionne plus ; seul le dernier élément est conservé."],
+    "de": ["Kein Zwischenablageverlauf", "Schaltet den Verlauf der Zwischenablage und das Hochladen in die Cloud ab. Der Win+V-Verlauf funktioniert nicht mehr; nur das letzte Element bleibt."],
+    "it": ["Niente cronologia degli appunti", "Disattiva la cronologia degli appunti e il suo invio al cloud. La cronologia Win+V non funziona più; resta solo l’ultimo elemento."]
+  },
+  "privacidad.voz-activacion": {
+    "es": ["Sin activación por voz", "Desactiva que las apps y el equipo respondan a una palabra de activación, también con la pantalla bloqueada. El micrófono deja de estar a la escucha."],
+    "en": ["No voice activation", "Stops apps and the PC from responding to a wake word, even on the lock screen. The microphone stops listening."],
+    "pt": ["Sem ativação por voz", "Impede que apps e o PC respondam a uma palavra de ativação, mesmo com a tela bloqueada. O microfone deixa de ficar à escuta."],
+    "qu": ["Mana rimaywan qallarichiy", "Appkuna PCpas rimay simiman kutichinanta wañuchin, pantalla wichqasqapipas. Micrófonoqa manaña uyarinchu."],
+    "fr": ["Sans activation vocale", "Empêche les applis et le PC de répondre à un mot d’activation, même écran verrouillé. Le microphone n’est plus à l’écoute."],
+    "de": ["Keine Sprachaktivierung", "Verhindert, dass Apps und PC auf ein Aktivierungswort reagieren, auch bei gesperrtem Bildschirm. Das Mikrofon hört nicht mehr mit."],
+    "it": ["Niente attivazione vocale", "Impedisce ad app e PC di rispondere a una parola di attivazione, anche a schermo bloccato. Il microfono non resta più in ascolto."]
+  },
+  "privacidad.ubicacion-politicas": {
+    "es": ["Ubicación: scripts, proveedor y sensores", "Bloquea que los scripts pidan ubicación y apaga el proveedor de ubicación de Windows. Las apps no podrán saber dónde estás."],
+    "en": ["Location: scripts and provider", "Blocks scripts from asking for location and turns off the Windows location provider. Apps will not be able to tell where you are."],
+    "pt": ["Localização: scripts e provedor", "Bloqueia scripts que pedem localização e desliga o provedor de localização do Windows. Os apps não poderão saber onde você está."],
+    "qu": ["Maypi kay: scriptkuna, proveedor", "Scriptkuna maypi kasqaykita mañayta hark’an, Windowspa ubicación proveedortapas wañuchin. Appkunaqa mana yachanqakuchu maypi kasqaykita."],
+    "fr": ["Localisation : scripts et fournisseur", "Empêche les scripts de demander la localisation et désactive le fournisseur de localisation de Windows. Les applis ne sauront plus où vous êtes."],
+    "de": ["Standort: Skripte und Anbieter", "Verhindert, dass Skripte den Standort abfragen, und schaltet den Windows-Standortanbieter ab. Apps können nicht mehr feststellen, wo Sie sind."],
+    "it": ["Posizione: script e provider", "Impedisce agli script di richiedere la posizione e disattiva il provider di posizione di Windows. Le app non potranno sapere dove ti trovi."]
+  },
+  "privacidad.recientes-al-salir": {
+    "es": ["Borrar recientes al cerrar sesión", "Vacía la lista de documentos recientes cada vez que cierras sesión. Pierdes los accesos rápidos a archivos usados hace poco."],
+    "en": ["Clear recents on sign-out", "Empties the recent documents list every time you sign out. You lose quick access to recently used files."],
+    "pt": ["Limpar recentes ao sair", "Esvazia a lista de documentos recentes toda vez que você encerra a sessão. Você perde os acessos rápidos a arquivos usados há pouco."],
+    "qu": ["Lluqsispa qhipa kaqkuna chinkachiy", "Sesionta wichqaspa qhipa documentokuna listata ch’usaqyachin. Ñaqha llamk’achisqa willaykunaman utqay ñankunata chinkachinki."],
+    "fr": ["Effacer les récents à la fermeture de session", "Vide la liste des documents récents à chaque fermeture de session. Vous perdez les accès rapides aux fichiers utilisés récemment."],
+    "de": ["Zuletzt verwendete beim Abmelden löschen", "Leert bei jeder Abmeldung die Liste der zuletzt verwendeten Dokumente. Der Schnellzugriff auf kürzlich genutzte Dateien geht verloren."],
+    "it": ["Cancella i recenti all’uscita", "Svuota l’elenco dei documenti recenti a ogni disconnessione. Perdi gli accessi rapidi ai file usati da poco."]
+  },
+  "privacidad.medios-metadatos": {
+    "es": ["Reproductor sin metadatos ni seguimiento", "Windows Media Player deja de buscar datos de discos y música en internet y de medir tu uso. Las carátulas y nombres no se completan solos."],
+    "en": ["Media player without metadata or tracking", "Windows Media Player stops looking up disc and music info online and measuring your usage. Covers and titles are not filled in automatically."],
+    "pt": ["Player sem metadados nem rastreamento", "O Windows Media Player deixa de buscar dados de discos e músicas na internet e de medir seu uso. Capas e nomes não são preenchidos sozinhos."],
+    "qu": ["Reproductor mana metadatawan qatipaywan", "Windows Media Playerqa internetpi discokunamanta takikunamanta willakuyta maskayta, llamk’asqaykita tupuytapas wañuchin. Qillqakuna sutikunapas mana kikinmanta huntachisqachu."],
+    "fr": ["Lecteur sans métadonnées ni suivi", "Windows Media Player cesse de chercher les infos de disques et de musique en ligne et de mesurer votre usage. Pochettes et titres ne se complètent plus seuls."],
+    "de": ["Player ohne Metadaten und Tracking", "Der Windows Media Player ruft keine Medieninfos zu CDs und Musik mehr online ab und erfasst Ihre Nutzung nicht. Cover und Titel werden nicht automatisch ergänzt."],
+    "it": ["Lettore senza metadati né tracciamento", "Windows Media Player smette di cercare online le info su dischi e musica e di misurare il tuo uso. Copertine e titoli non si completano più da soli."]
+  },
+  "privacidad.consentimiento-capacidades": {
+    "es": ["Apps sin acceso a más capacidades", "Niega a las apps el acceso a contactos, calendario, llamadas, mensajes, correo y actividad. Las apps que los necesiten dejarán de funcionar bien."],
+    "en": ["Apps without extra access", "Denies apps access to contacts, calendar, calls, messages, email and activity. Apps that need them will stop working properly."],
+    "pt": ["Apps sem acesso a mais recursos", "Nega aos apps o acesso a contatos, calendário, chamadas, mensagens, e-mail e atividade. Apps que precisem deles deixarão de funcionar bem."],
+    "qu": ["Appkunaman aswan permisokuna mana", "Appkunaman contactos, calendario, waqaykuna, willakuykuna, correo, ruraykuna permisotan manan qunchu. Chaykunata munaq appkunaqa mana allinchu llamkanqa."],
+    "fr": ["Applis sans accès aux autres capacités", "Refuse aux applis l’accès aux contacts, au calendrier, aux appels, aux messages, au courrier et à l’activité. Les applis qui en ont besoin fonctionneront mal."],
+    "de": ["Apps ohne Zugriff auf weitere Funktionen", "Verweigert Apps den Zugriff auf Kontakte, Kalender, Anrufe, Nachrichten, E-Mail und Aktivitäten. Apps, die diese brauchen, funktionieren nicht mehr richtig."],
+    "it": ["App senza accesso ad altre funzioni", "Nega alle app l’accesso a contatti, calendario, chiamate, messaggi, posta e attività. Le app che ne hanno bisogno non funzioneranno bene."]
+  },
+  "privacidad.tareas-familia": {
+    "es": ["Seguridad infantil (tareas)", "Apaga las tareas en segundo plano de Seguridad infantil de Microsoft. Si usas control parental, dejará de actualizarse."],
+    "en": ["Family Safety (tasks)", "Turns off Microsoft Family Safety background tasks. If you use parental controls, they will stop updating."],
+    "pt": ["Segurança infantil (tarefas)", "Desliga as tarefas em segundo plano da Segurança da Família da Microsoft. Se você usa controle dos pais, ele deixará de atualizar."],
+    "qu": ["Wawakunata waqaychay (ruraykuna)", "Microsoftpa wawakunata waqaychay qhipa ruraykunata wañuchin. Wawakunata kamachinaykipaq llamkachichkaspaqa mana musuqyanqachu."],
+    "fr": ["Sécurité des enfants (tâches)", "Désactive les tâches de fond de Microsoft Family Safety. Si vous utilisez le contrôle parental, il ne se mettra plus à jour."],
+    "de": ["Kindersicherung (Aufgaben)", "Schaltet die Hintergrundaufgaben der Microsoft-Kindersicherung ab. Wer die Jugendschutzfunktion nutzt, bekommt keine Aktualisierungen mehr."],
+    "it": ["Sicurezza bambini (attività)", "Disattiva le attività in background di Microsoft Family Safety. Se usi il controllo genitori, non si aggiornerà più."]
+  },
+  "privacidad.ceip-sqm-ruta": {
+    "es": ["Programa de mejora de la experiencia apagado", "Apaga el Programa para la mejora de la experiencia del usuario desde su ajuste interno. Refuerza el bloqueo de ese envío de datos."],
+    "en": ["Customer experience program off", "Turns off the Customer Experience Improvement Program from its internal setting. Reinforces blocking that data upload."],
+    "pt": ["Programa de experiência do cliente desligado", "Desliga o Programa de Aprimoramento da Experiência do Usuário pelo ajuste interno dele. Reforça o bloqueio desse envio de dados."],
+    "qu": ["Experiencia allichay programa wañusqa", "Usuariopa experienciata allichay programata ukhu ajusteywan wañuchin. Chay willakuy kachayta aswan allinta hark’an."],
+    "fr": ["Programme d’amélioration de l’expérience désactivé", "Désactive le Programme d’amélioration de l’expérience utilisateur via son réglage interne. Renforce le blocage de cet envoi de données."],
+    "de": ["Programm zur Verbesserung der Benutzerfreundlichkeit aus", "Schaltet das Programm zur Verbesserung der Benutzerfreundlichkeit über seine interne Einstellung ab. Verstärkt die Sperre dieser Datenübermittlung."],
+    "it": ["Programma di miglioramento dell’esperienza disattivato", "Disattiva il Programma per il miglioramento dell’esperienza utente dalla sua impostazione interna. Rafforza il blocco di quell’invio di dati."]
+  },
+  "busqueda.bing-extra": {
+    "es": ["Bing fuera de la búsqueda de Inicio", "Quita los resultados y sugerencias web de Bing al buscar en Inicio. Solo verás tus apps, archivos y ajustes."],
+    "en": ["Bing out of Start search", "Removes Bing web results and suggestions when searching from Start. You only see your apps, files and settings."],
+    "pt": ["Bing fora da pesquisa do Iniciar", "Remove os resultados e sugestões da web do Bing ao pesquisar no Iniciar. Você só verá seus apps, arquivos e configurações."],
+    "qu": ["Bing Inicio maskaymanta lluqsiy", "Iniciopi maskaspa Bingpa web rurusqankunata yuyaychaykunatapas qichun. Appniykikunata, willaykunata, ajustekunatam qawanki."],
+    "fr": ["Bing hors de la recherche Démarrer", "Supprime les résultats et suggestions web de Bing dans la recherche Démarrer. Vous ne voyez que vos applis, fichiers et paramètres."],
+    "de": ["Bing aus der Startsuche", "Entfernt Bing-Webergebnisse und -Vorschläge bei der Suche im Startmenü. Sie sehen nur Ihre Apps, Dateien und Einstellungen."],
+    "it": ["Bing fuori dalla ricerca di Start", "Rimuove i risultati e i suggerimenti web di Bing nella ricerca da Start. Vedi solo app, file e impostazioni."]
+  },
+  "busqueda.nube": {
+    "es": ["Sin búsqueda en la nube", "Impide que la búsqueda de Windows consulte tus cuentas de Microsoft y de trabajo en la nube. La búsqueda queda limitada a este equipo."],
+    "en": ["No cloud search", "Stops Windows search from querying your Microsoft and work accounts in the cloud. Search stays limited to this PC."],
+    "pt": ["Sem pesquisa na nuvem", "Impede que a pesquisa do Windows consulte suas contas Microsoft e de trabalho na nuvem. A pesquisa fica limitada a este PC."],
+    "qu": ["Mana phuyupi maskay", "Windows maskayqa Microsoft llamk’ay cuentaykikunatapas phuyupi manaña maskanchu. Maskayqa kay PCllapim kanqa."],
+    "fr": ["Pas de recherche dans le cloud", "Empêche la recherche Windows d’interroger vos comptes Microsoft et professionnels dans le cloud. La recherche reste limitée à ce PC."],
+    "de": ["Keine Cloudsuche", "Verhindert, dass die Windows-Suche Ihre Microsoft- und Geschäftskonten in der Cloud abfragt. Die Suche bleibt auf diesen PC beschränkt."],
+    "it": ["Nessuna ricerca nel cloud", "Impedisce alla ricerca di Windows di interrogare nel cloud i tuoi account Microsoft e aziendali. La ricerca resta limitata a questo PC."]
+  },
+  "busqueda.destacados": {
+    "es": ["Sin Search Highlights", "Quita los dibujos y efemérides del cuadro de búsqueda de la barra. El cuadro queda limpio, sin contenido cambiante."],
+    "en": ["No Search Highlights", "Removes the illustrations and daily topics from the taskbar search box. The box stays clean, with no changing content."],
+    "pt": ["Sem Search Highlights", "Remove os desenhos e as efemérides da caixa de pesquisa da barra. A caixa fica limpa, sem conteúdo que muda."],
+    "qu": ["Mana Search Highlights", "Barra maskay kancha ukhumanta siq’ikunata p’unchawpa willakuykunatapas qichun. Kanchaqa llimpim, mana tikrakuq willaywan."],
+    "fr": ["Sans Search Highlights", "Retire les illustrations et sujets du jour de la zone de recherche de la barre. La zone reste propre, sans contenu changeant."],
+    "de": ["Keine Search Highlights", "Entfernt die Illustrationen und Tagesthemen aus dem Suchfeld der Taskleiste. Das Feld bleibt sauber, ohne wechselnde Inhalte."],
+    "it": ["Niente Search Highlights", "Rimuove le illustrazioni e gli argomenti del giorno dalla casella di ricerca della barra. La casella resta pulita, senza contenuti variabili."]
+  },
+  "busqueda.historial": {
+    "es": ["Sin historial de búsqueda del equipo", "Apaga el historial de lo que buscas en este equipo y en el Explorador. Las búsquedas anteriores ya no se sugieren."],
+    "en": ["No device search history", "Turns off the history of what you search on this PC and in Explorer. Earlier searches are no longer suggested."],
+    "pt": ["Sem histórico de pesquisa do dispositivo", "Desliga o histórico do que você pesquisa neste PC e no Explorador. As pesquisas anteriores não são mais sugeridas."],
+    "qu": ["Mana PCpi maskasqakuna yuyarisqa", "Kay PCpi Exploradorpipas maskasqaykikunata yuyarisqata wañuchin. Ñawpaq maskaykunaqa manaña yuyaychasqachu."],
+    "fr": ["Sans historique de recherche de l’appareil", "Désactive l’historique de ce que vous cherchez sur ce PC et dans l’Explorateur. Les recherches précédentes ne sont plus suggérées."],
+    "de": ["Kein Suchverlauf des Geräts", "Schaltet den Verlauf Ihrer Suchanfragen auf diesem PC und im Explorer ab. Frühere Suchen werden nicht mehr vorgeschlagen."],
+    "it": ["Niente cronologia di ricerca del dispositivo", "Disattiva la cronologia di ciò che cerchi su questo PC e in Esplora file. Le ricerche precedenti non vengono più suggerite."]
+  },
+  "busqueda.cortana": {
+    "es": ["Restos de Cortana apagados", "Desactiva los ajustes que quedaban de Cortana, también con la pantalla bloqueada. Cortana no vuelve a aparecer por sí sola."],
+    "en": ["Cortana leftovers off", "Turns off the Cortana settings left behind, even on the lock screen. Cortana does not come back on its own."],
+    "pt": ["Restos da Cortana desligados", "Desativa os ajustes que sobraram da Cortana, inclusive com a tela bloqueada. A Cortana não volta a aparecer sozinha."],
+    "qu": ["Cortana puchukuna wañusqa", "Cortanamanta puchuq ajustekunata wañuchin, pantalla wichqasqapipas. Cortanaqa kikinmanta manaña kutimunchu."],
+    "fr": ["Restes de Cortana désactivés", "Désactive les réglages restants de Cortana, y compris sur l’écran verrouillé. Cortana ne réapparaît plus d’elle-même."],
+    "de": ["Cortana-Reste deaktiviert", "Deaktiviert die übrig gebliebenen Cortana-Einstellungen, auch auf dem Sperrbildschirm. Cortana taucht nicht von selbst wieder auf."],
+    "it": ["Resti di Cortana disattivati", "Disattiva le impostazioni rimaste di Cortana, anche a schermo bloccato. Cortana non ricompare da sola."]
+  },
+  "busqueda.remoto": {
+    "es": ["Sin consultas remotas del buscador", "Impide que la búsqueda de Windows envíe consultas a servicios remotos. Lo que buscas se queda en tu equipo."],
+    "en": ["No remote search queries", "Stops Windows search from sending queries to remote services. What you search for stays on your PC."],
+    "pt": ["Sem consultas remotas da pesquisa", "Impede que a pesquisa do Windows envie consultas a serviços remotos. O que você pesquisa fica no seu PC."],
+    "qu": ["Mana karu maskay tapukuykuna", "Windows maskayqa karu serviciokunaman tapukuykunata manaña kachanchu. Maskasqaykiqa PCniykipim qhipan."],
+    "fr": ["Sans requêtes distantes du moteur de recherche", "Empêche la recherche Windows d’envoyer des requêtes à des services distants. Ce que vous cherchez reste sur votre PC."],
+    "de": ["Keine Remote-Suchanfragen", "Verhindert, dass die Windows-Suche Anfragen an Remotedienste sendet. Was Sie suchen, bleibt auf Ihrem PC."],
+    "it": ["Niente query remote del motore di ricerca", "Impedisce alla ricerca di Windows di inviare query a servizi remoti. Ciò che cerchi resta sul tuo PC."]
+  },
+  "ia.copilot-barra": {
+    "es": ["Sin botón ni avisos de Copilot", "Quita el botón de Copilot de la barra y sus avisos y accesos fijados. Copilot deja de insistir en el escritorio."],
+    "en": ["No Copilot button or nudges", "Removes the Copilot button from the taskbar along with its prompts and pinned shortcuts. Copilot stops pushing itself on your desktop."],
+    "pt": ["Sem botão nem avisos do Copilot", "Remove da barra o botão do Copilot, seus avisos e atalhos fixados. O Copilot deixa de insistir na sua área de trabalho."],
+    "qu": ["Mana Copilot botón nitaq willaykuna", "Barrapi Copilot botonta, willaykunata, churasqa ñankunatapas qichun. Copilotqa escritorioykipi manaña ñak’arichinchu."],
+    "fr": ["Sans bouton ni notifications Copilot", "Retire de la barre le bouton Copilot, ses invites et ses raccourcis épinglés. Copilot cesse d’insister sur votre bureau."],
+    "de": ["Kein Copilot-Button und keine Hinweise", "Entfernt den Copilot-Button aus der Taskleiste samt Hinweisen und angehefteten Verknüpfungen. Copilot drängt sich nicht mehr auf dem Desktop auf."],
+    "it": ["Niente pulsante né avvisi di Copilot", "Rimuove dalla barra il pulsante di Copilot, i suoi avvisi e i collegamenti bloccati. Copilot smette di insistere sul desktop."]
+  },
+  "ia.consentimiento-ia": {
+    "es": ["Apps sin acceso a IA generativa", "Niega a las apps el uso de funciones de IA generativa y quita el agente de IA de Configuración. Las funciones de IA de esas apps dejarán de funcionar."],
+    "en": ["Apps without generative AI access", "Denies apps the use of generative AI features and removes the AI agent from Settings. The AI features of those apps will stop working."],
+    "pt": ["Apps sem acesso à IA generativa", "Nega aos apps o uso de recursos de IA generativa e remove o agente de IA das Configurações. Os recursos de IA desses apps deixarão de funcionar."],
+    "qu": ["Appkunaman mana IA generativa", "Appkunaman IA generativa ruraykunata manan qunchu, Configuracionmanta IA agentetapas qichun. Chay appkunapa IA ruraykunanqa mana llamkanqachu."],
+    "fr": ["Applis sans accès à l’IA générative", "Refuse aux applis l’usage des fonctions d’IA générative et retire l’agent IA des Paramètres. Les fonctions d’IA de ces applis cesseront de marcher."],
+    "de": ["Apps ohne Zugriff auf generative KI", "Verweigert Apps die Nutzung generativer KI-Funktionen und entfernt den KI-Agenten aus den Einstellungen. Die KI-Funktionen dieser Apps funktionieren nicht mehr."],
+    "it": ["App senza accesso all’IA generativa", "Nega alle app l’uso delle funzioni di IA generativa e rimuove l’agente IA dalle Impostazioni. Le funzioni IA di quelle app smetteranno di funzionare."]
+  },
+  "publicidad.contenido-suscrito": {
+    "es": ["Sin contenido sugerido en Inicio", "Detiene el contenido que Windows instala o sugiere en Inicio sin que lo pidas. Inicio muestra solo lo tuyo."],
+    "en": ["No suggested content in Start", "Stops the content Windows installs or suggests in Start without being asked. Start shows only your own things."],
+    "pt": ["Sem conteúdo sugerido no Iniciar", "Impede o conteúdo que o Windows instala ou sugere no Iniciar sem você pedir. O Iniciar mostra apenas o que é seu."],
+    "qu": ["Mana Inicio yuyaychasqa contenido", "Windows mana mañasqaykiwan Iniciopi churasqan yuyaychasqantapas sayachin. Inicioqa qanpa kaqllatam rikuchin."],
+    "fr": ["Sans contenu suggéré dans Démarrer", "Arrête le contenu que Windows installe ou suggère dans Démarrer sans que vous l’ayez demandé. Démarrer n’affiche que vos éléments."],
+    "de": ["Keine vorgeschlagenen Inhalte im Startmenü", "Stoppt Inhalte, die Windows ungefragt im Startmenü installiert oder vorschlägt. Start zeigt nur noch Ihre eigenen Sachen."],
+    "it": ["Nessun contenuto suggerito in Start", "Ferma i contenuti che Windows installa o suggerisce in Start senza che tu li chieda. Start mostra solo le tue cose."]
+  },
+  "publicidad.inicio-recomendado-hklm": {
+    "es": ["Inicio sin Recomendados (todo el equipo)", "Oculta la sección Recomendados de Inicio para todos los usuarios del equipo. El menú queda más corto, sin archivos ni apps sugeridos."],
+    "en": ["Start without Recommended (whole PC)", "Hides the Recommended section of Start for every user on the PC. The menu gets shorter, with no suggested files or apps."],
+    "pt": ["Iniciar sem Recomendados (todo o PC)", "Oculta a seção Recomendados do Iniciar para todos os usuários do PC. O menu fica mais curto, sem arquivos nem apps sugeridos."],
+    "qu": ["Inicio mana Recomendados (llapan PC)", "Iniciopi Recomendados rakita PCpi llapa ruraqkunapaq pakan. Menúqa pisi, mana willaykuna nitaq appkuna yuyaychasqa."],
+    "fr": ["Démarrer sans Recommandé (tout le PC)", "Masque la section Recommandé de Démarrer pour tous les utilisateurs du PC. Le menu est plus court, sans fichiers ni applis suggérés."],
+    "de": ["Start ohne Empfohlen (ganzer PC)", "Blendet den Bereich „Empfohlen“ im Startmenü für alle Benutzer des PCs aus. Das Menü wird kürzer, ohne vorgeschlagene Dateien und Apps."],
+    "it": ["Start senza Consigliati (tutto il PC)", "Nasconde la sezione Consigliati di Start per tutti gli utenti del PC. Il menu è più corto, senza file né app suggeriti."]
+  },
+  "publicidad.notificaciones-off": {
+    "es": ["Todas las notificaciones emergentes apagadas", "Apaga todos los avisos emergentes de Windows y de las apps. Nada te interrumpe, pero te perderás notificaciones importantes."],
+    "en": ["All pop-up notifications off", "Turns off every pop-up alert from Windows and apps. Nothing interrupts you, but you will miss notifications that matter."],
+    "pt": ["Todas as notificações pop-up desligadas", "Desliga todos os avisos pop-up do Windows e dos apps. Nada te interrompe, mas você perderá notificações importantes."],
+    "qu": ["Llapa llusiq willaykuna wañusqa", "Windowspa appkunapa llapa llusiq willaykunata wañuchin. Mana imapas harkasunkichu, ichaqa chaniyuq willaykunata chinkachinki."],
+    "fr": ["Toutes les notifications contextuelles désactivées", "Désactive toutes les alertes contextuelles de Windows et des applis. Plus d’interruptions, mais vous manquerez des notifications importantes."],
+    "de": ["Alle Popup-Benachrichtigungen aus", "Schaltet alle Popup-Hinweise von Windows und Apps ab. Nichts stört Sie mehr, aber Sie verpassen wichtige Benachrichtigungen."],
+    "it": ["Tutte le notifiche popup disattivate", "Disattiva tutti gli avvisi popup di Windows e delle app. Nulla ti interrompe, ma perderai notifiche importanti."]
+  },
+  "publicidad.centro-notificaciones": {
+    "es": ["Sin centro de notificaciones", "Quita el centro de notificaciones y el calendario emergente de la barra. No podrás releer avisos pasados: te perderás notificaciones. Requiere reinicio."],
+    "en": ["No notification center", "Removes the notification center and the calendar flyout from the taskbar. You cannot reread past alerts: you will miss notifications. Needs a restart."],
+    "pt": ["Sem central de notificações", "Remove da barra a central de notificações e o calendário suspenso. Você não poderá reler avisos passados: perderá notificações. Exige reinício."],
+    "qu": ["Mana willaykuna kancha", "Barramanta willaykuna kanchata calendario llusiqtapas qichun. Ñawpaq willaykunata mana kutipayta atinkichu: willaykunata chinkachinki. Musuqmanta qallariy kanan."],
+    "fr": ["Sans centre de notifications", "Retire de la barre le centre de notifications et le calendrier volant. Impossible de relire les alertes passées : vous manquerez des notifications. Redémarrage requis."],
+    "de": ["Kein Benachrichtigungscenter", "Entfernt das Benachrichtigungscenter und den Kalender-Flyout aus der Taskleiste. Frühere Hinweise lassen sich nicht nachlesen: Sie verpassen Benachrichtigungen. Neustart nötig."],
+    "it": ["Nessun centro notifiche", "Rimuove dalla barra il centro notifiche e il calendario a comparsa. Non potrai rileggere gli avvisi passati: perderai notifiche. Serve riavvio."]
+  },
+  "publicidad.spotlight-equipo": {
+    "es": ["Spotlight y sugerencias (todo el equipo)", "Desactiva Spotlight, las sugerencias de terceros y los consejos de bienvenida para todos los usuarios. Sin publicidad disfrazada en Windows."],
+    "en": ["Spotlight and suggestions (whole PC)", "Turns off Spotlight, third-party suggestions and welcome tips for every user. No disguised advertising in Windows."],
+    "pt": ["Spotlight e sugestões (todo o PC)", "Desativa o Spotlight, as sugestões de terceiros e as dicas de boas-vindas para todos os usuários. Sem publicidade disfarçada no Windows."],
+    "qu": ["Spotlight yuyaychaykuna (llapan PC)", "Spotlightta, hukkunapa yuyaychaykunatapas, allin hamusqayki willaykunatapas llapa ruraqkunapaq wañuchin. Windowspi mana pakasqa propagandayuq."],
+    "fr": ["Spotlight et suggestions (tout le PC)", "Désactive Spotlight, les suggestions tierces et les conseils de bienvenue pour tous les utilisateurs. Plus de publicité déguisée dans Windows."],
+    "de": ["Spotlight und Vorschläge (ganzer PC)", "Deaktiviert Spotlight, Vorschläge von Drittanbietern und Willkommenstipps für alle Benutzer. Keine versteckte Werbung mehr in Windows."],
+    "it": ["Spotlight e suggerimenti (tutto il PC)", "Disattiva Spotlight, i suggerimenti di terzi e i consigli di benvenuto per tutti gli utenti. Niente pubblicità mascherata in Windows."]
+  },
+  "publicidad.bloqueo-sugerencias": {
+    "es": ["Pantalla de bloqueo sin sugerencias", "Quita datos curiosos, consejos y avisos de apps de la pantalla de bloqueo. Solo queda tu fondo y la hora."],
+    "en": ["Lock screen without suggestions", "Removes fun facts, tips and app alerts from the lock screen. Only your wallpaper and the time remain."],
+    "pt": ["Tela de bloqueio sem sugestões", "Remove curiosidades, dicas e avisos de apps da tela de bloqueio. Só ficam seu plano de fundo e a hora."],
+    "qu": ["Wichqasqa pantalla mana yuyaychaykunawan", "Wichqasqa pantallamanta musuq willaykunata, yuyaychaykunata, app willaykunatapas qichun. Fondoykiwan horallam qhipan."],
+    "fr": ["Écran de verrouillage sans suggestions", "Retire les anecdotes, conseils et alertes d’applis de l’écran de verrouillage. Il ne reste que votre fond d’écran et l’heure."],
+    "de": ["Sperrbildschirm ohne Vorschläge", "Entfernt Wissenswertes, Tipps und App-Hinweise vom Sperrbildschirm. Es bleiben nur Ihr Hintergrund und die Uhrzeit."],
+    "it": ["Schermata di blocco senza suggerimenti", "Rimuove curiosità, consigli e avvisi delle app dalla schermata di blocco. Restano solo lo sfondo e l’ora."]
+  },
+  "publicidad.experiencias-personalizadas": {
+    "es": ["Sin experiencias a medida por diagnósticos", "Windows deja de usar tus datos de diagnóstico para personalizar consejos y anuncios. Los consejos se vuelven genéricos."],
+    "en": ["No tailored experiences from diagnostics", "Windows stops using your diagnostic data to personalize tips and ads. Tips become generic."],
+    "pt": ["Sem experiências personalizadas por diagnóstico", "O Windows deixa de usar seus dados de diagnóstico para personalizar dicas e anúncios. As dicas passam a ser genéricas."],
+    "qu": ["Mana diagnósticowan sapaqchasqa experiencia", "Windowsqa diagnóstico willakuykita yuyaychaykunata propagandakunatapas sapaqchanapaq manaña llamk’achinchu. Yuyaychaykunaqa tukuyllapaq kanqa."],
+    "fr": ["Sans expériences personnalisées par diagnostics", "Windows cesse d’utiliser vos données de diagnostic pour personnaliser conseils et publicités. Les conseils deviennent génériques."],
+    "de": ["Keine maßgeschneiderten Erfahrungen per Diagnose", "Windows nutzt Ihre Diagnosedaten nicht mehr, um Tipps und Werbung zu personalisieren. Die Tipps werden allgemein."],
+    "it": ["Niente esperienze su misura dalla diagnostica", "Windows smette di usare i tuoi dati di diagnostica per personalizzare consigli e annunci. I consigli diventano generici."]
+  },
+  "publicidad.id-equipo": {
+    "es": ["ID de publicidad apagado", "Apaga el identificador que usan las apps para mostrarte anuncios a tu medida. Verás anuncios igual, pero no seguirán tu perfil."],
+    "en": ["Advertising ID off", "Turns off the identifier apps use to show you tailored ads. You may still see ads, but they will not follow your profile."],
+    "pt": ["ID de publicidade desligado", "Desliga o identificador que os apps usam para mostrar anúncios personalizados. Você ainda pode ver anúncios, mas eles não seguem seu perfil."],
+    "qu": ["Propaganda ID wañusqa", "Appkuna sapaqchasqa propagandakunata rikuchinankupaq identificadorta wañuchin. Propagandakunataqa rikunkichá, ichaqa perfilniykitaqa manam qatipanqachu."],
+    "fr": ["Identifiant publicitaire désactivé", "Désactive l’identifiant que les applis utilisent pour afficher des publicités ciblées. Vous verrez peut-être des pubs, mais elles ne suivront plus votre profil."],
+    "de": ["Werbe-ID aus", "Schaltet die Kennung ab, mit der Apps maßgeschneiderte Werbung anzeigen. Werbung sehen Sie eventuell weiter, sie folgt aber nicht mehr Ihrem Profil."],
+    "it": ["ID pubblicitario disattivato", "Disattiva l’identificatore che le app usano per mostrarti annunci su misura. Potresti vedere comunque pubblicità, ma non seguirà più il tuo profilo."]
+  },
+  "publicidad.cdp-promo": {
+    "es": ["Sin apps promocionales al compartir", "Quita las apps promocionales que aparecen como opción en el panel Compartir. El panel muestra solo lo que ya tienes instalado."],
+    "en": ["No promoted apps in Share", "Removes promoted apps that show up as options in the Share panel. The panel lists only what you already have installed."],
+    "pt": ["Sem apps promocionais ao compartilhar", "Remove os apps promocionais que aparecem como opção no painel Compartilhar. O painel mostra só o que você já tem instalado."],
+    "qu": ["Rakiypi mana promoción appkuna", "Rakiy panelpi akllanapaq rikurimuq promoción appkunata qichun. Panelqa tiyachisqaykikunallatam rikuchin."],
+    "fr": ["Sans applis promotionnelles dans Partager", "Retire les applis promotionnelles proposées dans le volet Partager. Le volet n’affiche que ce que vous avez déjà installé."],
+    "de": ["Keine Werbe-Apps im Teilen-Dialog", "Entfernt beworbene Apps, die im Teilen-Fenster als Option erscheinen. Das Fenster zeigt nur, was Sie bereits installiert haben."],
+    "it": ["Niente app promozionali in Condividi", "Rimuove le app promozionali che compaiono come opzione nel pannello Condividi. Il pannello mostra solo ciò che hai già installato."]
+  },
+  "publicidad.widgets-boton": {
+    "es": ["Sin botón de Widgets", "Quita el botón de Widgets de la barra de tareas. Los widgets siguen disponibles con Win+W."],
+    "en": ["No Widgets button", "Removes the Widgets button from the taskbar. Widgets can still be opened with Win+W."],
+    "pt": ["Sem botão de Widgets", "Remove o botão de Widgets da barra de tarefas. Os widgets continuam disponíveis com Win+W."],
+    "qu": ["Mana Widgets botón", "Tareas barramanta Widgets botonta qichun. Widgetskunaqa Win+Wwanmi kichasqa kanqaku."],
+    "fr": ["Sans bouton Widgets", "Retire le bouton Widgets de la barre des tâches. Les widgets restent accessibles avec Win+W."],
+    "de": ["Kein Widgets-Button", "Entfernt die Widgets-Schaltfläche aus der Taskleiste. Widgets lassen sich weiterhin mit Win+W öffnen."],
+    "it": ["Niente pulsante Widget", "Rimuove il pulsante Widget dalla barra delle applicazioni. I widget restano disponibili con Win+W."]
+  },
+  "publicidad.widgets-politica": {
+    "es": ["Widgets bloqueados por política", "Bloquea el panel de Widgets y los widgets de la pantalla de bloqueo. No se pueden volver a activar desde Configuración."],
+    "en": ["Widgets blocked by policy", "Blocks the Widgets board and the lock screen widgets. They cannot be turned back on from Settings."],
+    "pt": ["Widgets bloqueados por política", "Bloqueia o painel de Widgets e os widgets da tela de bloqueio. Não dá para reativá-los pelas Configurações."],
+    "qu": ["Widgets kamachiywan hark’asqa", "Widgets tablerota wichqasqa pantallapi widgetskunatapas hark’an. Configuraciónmanta kutichiyta manam atichkanchu."],
+    "fr": ["Widgets bloqués par stratégie", "Bloque le tableau de Widgets et les widgets de l’écran de verrouillage. On ne peut plus les réactiver depuis Paramètres."],
+    "de": ["Widgets per Richtlinie gesperrt", "Sperrt das Widgets-Board und die Widgets auf dem Sperrbildschirm. Über die Einstellungen lassen sie sich nicht zurückholen."],
+    "it": ["Widget bloccati da criterio", "Blocca la bacheca Widget e i widget della schermata di blocco. Non si possono riattivare dalle Impostazioni."]
+  },
+  "apps.recortes": {
+    "es": ["Herramienta Recortes", "Quita Recortes, la herramienta de capturas de pantalla. Se reinstala desde la Store."],
+    "en": ["Snipping Tool", "Removes Snipping Tool, the screenshot tool. It can be reinstalled from the Store."],
+    "pt": ["Ferramenta de Captura", "Remove a Ferramenta de Captura, usada para capturas de tela. Pode ser reinstalada pela Store."],
+    "qu": ["Recortes llamk’ana", "Recortes pantalla siq’ichana llamk’anata qichun. Storemanta kutimpun."],
+    "fr": ["Outil Capture d’écran", "Supprime l’Outil Capture d’écran. Il se réinstalle depuis le Store."],
+    "de": ["Snipping Tool", "Entfernt das Snipping Tool zum Erstellen von Screenshots. Es lässt sich über den Store neu installieren."],
+    "it": ["Strumento di cattura", "Rimuove lo Strumento di cattura per gli screenshot. Si reinstalla dallo Store."]
+  },
+  "apps.groupme": {
+    "es": ["GroupMe", "Quita la app de mensajes de grupo GroupMe. Se reinstala desde la Store."],
+    "en": ["GroupMe", "Removes the GroupMe group messaging app. It can be reinstalled from the Store."],
+    "pt": ["GroupMe", "Remove o app de mensagens em grupo GroupMe. Pode ser reinstalado pela Store."],
+    "qu": ["GroupMe", "GroupMe huñusqa willakuy appta qichun. Storemanta kutimpun."],
+    "fr": ["GroupMe", "Supprime l’appli de messagerie de groupe GroupMe. Elle se réinstalle depuis le Store."],
+    "de": ["GroupMe", "Entfernt die Gruppen-Messaging-App GroupMe. Sie lässt sich über den Store neu installieren."],
+    "it": ["GroupMe", "Rimuove l’app di messaggi di gruppo GroupMe. Si reinstalla dallo Store."]
+  },
+  "apps.promo-terceros": {
+    "es": ["Apps promocionales de terceros", "Quita Drawboard PDF y Phototastic Collage, apps que algunos equipos traen preinstaladas. Se reinstalan desde la Store."],
+    "en": ["Third-party promo apps", "Removes Drawboard PDF and Phototastic Collage, apps some PCs come with preinstalled. They can be reinstalled from the Store."],
+    "pt": ["Apps promocionais de terceiros", "Remove o Drawboard PDF e o Phototastic Collage, apps que alguns PCs trazem pré-instalados. Podem ser reinstalados pela Store."],
+    "qu": ["Hukkunapa promoción appkuna", "Drawboard PDFta Phototastic Collagetawan qichun, wakin PCkunapi ñawpaqmanta tiyaq appkunata. Storemanta kutimpunku."],
+    "fr": ["Applis promotionnelles tierces", "Supprime Drawboard PDF et Phototastic Collage, applis préinstallées sur certains PC. Elles se réinstallent depuis le Store."],
+    "de": ["Beworbene Drittanbieter-Apps", "Entfernt Drawboard PDF und Phototastic Collage, Apps, die manche PCs vorinstalliert mitbringen. Sie lassen sich über den Store neu installieren."],
+    "it": ["App promozionali di terzi", "Rimuove Drawboard PDF e Phototastic Collage, app preinstallate su alcuni PC. Si reinstallano dallo Store."]
+  },
+  "apps.oem": {
+    "es": ["Apps de fabricantes", "Quita las apps preinstaladas de Dell, Lenovo y Samsung. Se reinstalan desde la Store, pero las funciones propias del fabricante dejan de estar."],
+    "en": ["Manufacturer apps", "Removes the preinstalled apps from Dell, Lenovo and Samsung. They can be reinstalled from the Store, but the maker’s own features go away."],
+    "pt": ["Apps de fabricantes", "Remove os apps pré-instalados da Dell, Lenovo e Samsung. Podem ser reinstalados pela Store, mas os recursos próprios do fabricante deixam de existir."],
+    "qu": ["Ruraqkunapa appkuna", "Dellpa, Lenovopa, Samsungpa ñawpaqmanta tiyaq appkunata qichun. Storemanta kutimpun, ichaqa ruraqpa kikin ruraykunanqa chinkan."],
+    "fr": ["Applis des fabricants", "Supprime les applis préinstallées de Dell, Lenovo et Samsung. Elles se réinstallent depuis le Store, mais les fonctions propres au constructeur disparaissent."],
+    "de": ["Hersteller-Apps", "Entfernt die vorinstallierten Apps von Dell, Lenovo und Samsung. Sie lassen sich über den Store neu installieren, aber die herstellereigenen Funktionen entfallen."],
+    "it": ["App dei produttori", "Rimuove le app preinstallate di Dell, Lenovo e Samsung. Si reinstallano dallo Store, ma le funzioni proprie del produttore vengono meno."]
+  },
+  "edge.errores-cartera": {
+    "es": ["Edge sin páginas de error ni donaciones", "Edge deja de proponer páginas alternativas cuando una web falla y apaga las donaciones de la Cartera. Menos servicios web en el navegador."],
+    "en": ["Edge without error pages or donations", "Edge stops offering alternate pages when a site fails and turns off Wallet donations. Fewer web services in the browser."],
+    "pt": ["Edge sem páginas de erro nem doações", "O Edge deixa de sugerir páginas alternativas quando um site falha e desliga as doações da Carteira. Menos serviços web no navegador."],
+    "qu": ["Edge mana pantay p’anqakuna nitaq qukuykuna", "Edgeqa web pantaptinqa huk p’anqakunata manaña qawachinchu, Carterapa qukuykunatapas wañuchin. Navegadorpi pisi web serviciokuna."],
+    "fr": ["Edge sans pages d’erreur ni dons", "Edge cesse de proposer des pages alternatives quand un site échoue et désactive les dons du Portefeuille. Moins de services web dans le navigateur."],
+    "de": ["Edge ohne Fehlerseiten und Spenden", "Edge bietet bei Webfehlern keine Ersatzseiten mehr an und schaltet die Spenden der Wallet ab. Weniger Webdienste im Browser."],
+    "it": ["Edge senza pagine di errore né donazioni", "Edge smette di proporre pagine alternative quando un sito non funziona e disattiva le donazioni del Portafoglio. Meno servizi web nel browser."]
+  },
+  "edge.telemetria-extra": {
+    "es": ["Telemetría adicional de Edge", "Apaga más envíos de datos de Edge a Microsoft y activa No rastrear. Edge funciona igual, con menos datos compartidos."],
+    "en": ["Extra Edge telemetry", "Turns off more data uploads from Edge to Microsoft and enables Do Not Track. Edge works the same, with less data shared."],
+    "pt": ["Telemetria adicional do Edge", "Desliga mais envios de dados do Edge à Microsoft e ativa o Não rastrear. O Edge funciona igual, com menos dados compartilhados."],
+    "qu": ["Edgepa hukniraq willakuyninkuna", "Edgemanta Microsoftman aswan willakuy kachaykunata wañuchin, Ama qatipaychu nisqatapas kichan. Edgeqa kikillanmi, pisi willakuywan."],
+    "fr": ["Télémétrie supplémentaire d’Edge", "Désactive d’autres envois de données d’Edge vers Microsoft et active Ne pas suivre. Edge fonctionne pareil, avec moins de données partagées."],
+    "de": ["Zusätzliche Edge-Telemetrie", "Schaltet weitere Datenübermittlungen von Edge an Microsoft ab und aktiviert „Do Not Track“. Edge funktioniert wie zuvor, mit weniger geteilten Daten."],
+    "it": ["Telemetria aggiuntiva di Edge", "Disattiva altri invii di dati da Edge a Microsoft e attiva Do Not Track. Edge funziona come prima, con meno dati condivisi."]
+  },
+  "edge.barra-lateral-extra": {
+    "es": ["Edge sin barra lateral extra ni Bing bar", "Quita de Edge la barra lateral de apps, la barra de Bing, los juegos y el seguimiento de sitios. El navegador queda más limpio."],
+    "en": ["Edge without extra sidebar or Bing bar", "Removes Edge’s app sidebar, Bing bar, games and site following. The browser looks cleaner."],
+    "pt": ["Edge sem barra lateral extra nem barra do Bing", "Remove do Edge a barra lateral de apps, a barra do Bing, os jogos e o acompanhamento de sites. O navegador fica mais limpo."],
+    "qu": ["Edge mana huk ladu barra nitaq Bing barra", "Edgemanta apps ladu barrata, Bing barrata, pukllaykunata, sitiokuna qatipayta qichun. Navegadorqa llimpim."],
+    "fr": ["Edge sans barre latérale ni barre Bing", "Retire d’Edge la barre latérale d’applis, la barre Bing, les jeux et le suivi de sites. Le navigateur est plus épuré."],
+    "de": ["Edge ohne zusätzliche Seitenleiste und Bing-Leiste", "Entfernt aus Edge die App-Seitenleiste, die Bing-Leiste, Spiele und das Verfolgen von Websites. Der Browser wirkt aufgeräumter."],
+    "it": ["Edge senza barra laterale extra né barra Bing", "Rimuove da Edge la barra laterale delle app, la barra Bing, i giochi e il follow dei siti. Il browser è più pulito."]
+  },
+  "edge.colecciones-insider": {
+    "es": ["Edge sin Colecciones ni promoción Insider", "Apaga las Colecciones de Edge y los anuncios de las versiones Insider. Pierdes la función de guardar páginas en colecciones."],
+    "en": ["Edge without Collections or Insider promo", "Turns off Edge Collections and the Insider version ads. You lose the feature of saving pages into collections."],
+    "pt": ["Edge sem Coleções nem promoção Insider", "Desliga as Coleções do Edge e os anúncios das versões Insider. Você perde o recurso de guardar páginas em coleções."],
+    "qu": ["Edge mana Colecciones nitaq Insider promoción", "Edgepa Coleccioneskunata Insider versionkunapa willaykunatapas wañuchin. P’anqakunata coleccionkunapi waqaychayta chinkachinki."],
+    "fr": ["Edge sans Collections ni promo Insider", "Désactive les Collections d’Edge et les annonces des versions Insider. Vous perdez la possibilité d’enregistrer des pages dans des collections."],
+    "de": ["Edge ohne Sammlungen und Insider-Werbung", "Schaltet die Edge-Sammlungen und die Werbung für Insider-Versionen ab. Das Speichern von Seiten in Sammlungen entfällt."],
+    "it": ["Edge senza Raccolte né promo Insider", "Disattiva le Raccolte di Edge e gli annunci delle versioni Insider. Perdi la funzione di salvare pagine nelle raccolte."]
+  },
+  "edge.pagina-nueva-extra": {
+    "es": ["Edge: pestaña nueva sin extras", "Deja la pestaña nueva de Edge sin noticias, accesos rápidos, invitaciones a iniciar sesión ni pestañas promocionales. Queda solo el buscador."],
+    "en": ["Edge: new tab without extras", "Leaves Edge’s new tab without news, quick links, sign-in prompts or promotional tabs. Only the search box remains."],
+    "pt": ["Edge: nova guia sem extras", "Deixa a nova guia do Edge sem notícias, atalhos, convites para entrar na conta nem guias promocionais. Só resta a pesquisa."],
+    "qu": ["Edge: musuq pestaña mana yapakuna", "Edgepa musuq pestañanta mana willakuykuna, utqay ñankuna, yaykuy mañakuykuna, promoción pestañakunawan saqin. Maskaqllam qhipan."],
+    "fr": ["Edge : nouvel onglet sans extras", "Laisse le nouvel onglet d’Edge sans actualités, accès rapides, invitations à se connecter ni onglets promotionnels. Seule la recherche reste."],
+    "de": ["Edge: neuer Tab ohne Extras", "Lässt den neuen Edge-Tab ohne News, Schnellzugriffe, Anmelde-Aufforderungen und Werbe-Tabs. Nur die Suche bleibt."],
+    "it": ["Edge: nuova scheda senza extra", "Lascia la nuova scheda di Edge senza notizie, collegamenti rapidi, inviti ad accedere né schede promozionali. Resta solo la ricerca."]
+  },
+  "edge.ia-extra": {
+    "es": ["IA adicional de Edge apagada", "Apaga funciones de IA de Edge como los temas generados, el contexto de Copilot en la página y los servicios de pestañas. Menos IA en el navegador."],
+    "en": ["Extra Edge AI off", "Turns off Edge AI features such as generated themes, Copilot page context and tab services. Less AI in the browser."],
+    "pt": ["IA adicional do Edge desligada", "Desliga recursos de IA do Edge, como temas gerados, contexto do Copilot na página e serviços de guias. Menos IA no navegador."],
+    "qu": ["Edgepa huk IAnin wañusqa", "Edgepa IA ruraykunata, hina ruwasqa temakunata, Copilot p’anqa yuyayninta, pestaña serviciokunatapas wañuchin. Navegadorpi pisi IA."],
+    "fr": ["IA supplémentaire d’Edge désactivée", "Désactive des fonctions d’IA d’Edge comme les thèmes générés, le contexte de page Copilot et les services d’onglets. Moins d’IA dans le navigateur."],
+    "de": ["Zusätzliche Edge-KI aus", "Schaltet KI-Funktionen von Edge ab, etwa generierte Designs, den Copilot-Seitenkontext und Tab-Dienste. Weniger KI im Browser."],
+    "it": ["IA aggiuntiva di Edge disattivata", "Disattiva funzioni IA di Edge come i temi generati, il contesto pagina di Copilot e i servizi delle schede. Meno IA nel browser."]
+  },
+  "edge.busqueda-bing": {
+    "es": ["Edge sin sugerencias de búsqueda web", "Apaga las sugerencias de búsqueda, Bing en la barra de direcciones y los servicios web de Edge. Escribir direcciones deja de sugerir resultados."],
+    "en": ["Edge without web search suggestions", "Turns off search suggestions, Bing in the address bar and Edge web services. Typing in the address bar no longer suggests results."],
+    "pt": ["Edge sem sugestões de pesquisa na web", "Desliga as sugestões de pesquisa, o Bing na barra de endereços e os serviços web do Edge. Digitar na barra deixa de sugerir resultados."],
+    "qu": ["Edge mana web maskay yuyaychaykuna", "Maskay yuyaychaykunata, Bing dirección barrapi, Edgepa web serviciokunatapas wañuchin. Dirección qillqaspa manaña rurusqakunata yuyaychanchu."],
+    "fr": ["Edge sans suggestions de recherche web", "Désactive les suggestions de recherche, Bing dans la barre d’adresse et les services web d’Edge. La saisie d’adresses ne suggère plus de résultats."],
+    "de": ["Edge ohne Websuchvorschläge", "Schaltet Suchvorschläge, Bing in der Adressleiste und Edge-Webdienste ab. Beim Tippen in der Adressleiste erscheinen keine Ergebnisse mehr."],
+    "it": ["Edge senza suggerimenti di ricerca web", "Disattiva i suggerimenti di ricerca, Bing nella barra degli indirizzi e i servizi web di Edge. Scrivendo nella barra non compaiono più risultati."]
+  },
+  "xbox.barra-nexus": {
+    "es": ["Game Bar sin integración Nexus", "Desactiva la integración Nexus de la Game Bar. La barra funciona con su diseño clásico."],
+    "en": ["Game Bar without Nexus integration", "Turns off the Game Bar’s Nexus integration. The bar works with its classic layout."],
+    "pt": ["Game Bar sem integração Nexus", "Desativa a integração Nexus da Game Bar. A barra funciona com o design clássico."],
+    "qu": ["Game Bar mana Nexus yaykuyniyuq", "Game Barpa Nexus yaykuyninta wañuchin. Barraqa ñawpaq rikch’ayninwan llamkan."],
+    "fr": ["Game Bar sans intégration Nexus", "Désactive l’intégration Nexus de la Game Bar. La barre fonctionne avec son apparence classique."],
+    "de": ["Game Bar ohne Nexus-Integration", "Deaktiviert die Nexus-Integration der Game Bar. Die Leiste arbeitet mit ihrem klassischen Layout."],
+    "it": ["Game Bar senza integrazione Nexus", "Disattiva l’integrazione Nexus della Game Bar. La barra funziona con l’aspetto classico."]
+  },
+  "xbox.pantalla-completa": {
+    "es": ["Sin optimizaciones de pantalla completa", "Desactiva las optimizaciones de pantalla completa de los juegos y la captura de audio y cursor. Menos retardo en algunos juegos, sin grabar con Game Bar."],
+    "en": ["No fullscreen optimizations", "Turns off fullscreen optimizations for games and audio and cursor capture. Less lag in some games, with no Game Bar recording."],
+    "pt": ["Sem otimizações de tela cheia", "Desativa as otimizações de tela cheia dos jogos e a captura de áudio e cursor. Menos atraso em alguns jogos, sem gravar com a Game Bar."],
+    "qu": ["Mana hunt’asqa pantalla allichay", "Pukllaykunapi hunt’asqa pantalla allichaykunata, audiota cursortapas hap’iyta wañuchin. Wakin pukllaykunapi pisi qhipakay, Game Barwan mana grabaspa."],
+    "fr": ["Sans optimisations du plein écran", "Désactive les optimisations plein écran des jeux et la capture de l’audio et du curseur. Moins de latence dans certains jeux, sans enregistrement Game Bar."],
+    "de": ["Keine Vollbildoptimierungen", "Schaltet die Vollbildoptimierungen für Spiele sowie die Audio- und Cursoraufnahme ab. Weniger Verzögerung in manchen Spielen, aber keine Aufnahme mit der Game Bar."],
+    "it": ["Niente ottimizzazioni a schermo intero", "Disattiva le ottimizzazioni a schermo intero dei giochi e la cattura di audio e cursore. Meno latenza in alcuni giochi, senza registrare con la Game Bar."]
+  },
+  "xbox.tareas-guardado": {
+    "es": ["Tareas de guardado en la nube de Xbox", "Apaga las tareas que sincronizan tus partidas guardadas de Xbox. Los juegos de Xbox ya no suben ni bajan partidas solos."],
+    "en": ["Xbox cloud save tasks", "Turns off the tasks that sync your Xbox saved games. Xbox games no longer upload or download saves on their own."],
+    "pt": ["Tarefas de salvamento na nuvem do Xbox", "Desliga as tarefas que sincronizam seus jogos salvos do Xbox. Os jogos do Xbox deixam de enviar ou baixar saves sozinhos."],
+    "qu": ["Xbox phuyupi waqaychay ruraykuna", "Xboxpa waqaychasqa pukllaykita sincronizaq ruraykunata wañuchin. Xbox pukllaykunaqa kikinmanta mana huqarinchu nitaq uraykachimunchu."],
+    "fr": ["Tâches de sauvegarde cloud Xbox", "Désactive les tâches qui synchronisent vos parties sauvegardées Xbox. Les jeux Xbox n’envoient ni ne téléchargent plus de sauvegardes seuls."],
+    "de": ["Xbox-Cloudspeicher-Aufgaben", "Schaltet die Aufgaben ab, die Ihre Xbox-Spielstände synchronisieren. Xbox-Spiele laden Spielstände nicht mehr von selbst hoch oder herunter."],
+    "it": ["Attività di salvataggio cloud Xbox", "Disattiva le attività che sincronizzano i salvataggi Xbox. I giochi Xbox non caricano né scaricano più i salvataggi da soli."]
+  },
+  "hardware.hibernar-menu": {
+    "es": ["Sin Hibernar en el menú de apagado", "Quita la opción Hibernar del menú de apagado. La hibernación sigue disponible si la activas de otro modo."],
+    "en": ["No Hibernate in the power menu", "Removes the Hibernate option from the power menu. Hibernation stays available if you turn it on another way."],
+    "pt": ["Sem Hibernar no menu de energia", "Remove a opção Hibernar do menu de desligamento. A hibernação continua disponível se você a ativar de outra forma."],
+    "qu": ["Mana Hibernar wañuchina menupi", "Wañuchina menumanta Hibernar akllayta qichun. Hibernaciónqa huk ñanwan kichaptikiqa kachkanqa."],
+    "fr": ["Sans Veille prolongée dans le menu d’arrêt", "Retire l’option Veille prolongée du menu d’arrêt. La veille prolongée reste disponible si vous l’activez autrement."],
+    "de": ["Kein Ruhezustand im Herunterfahren-Menü", "Entfernt die Option „Ruhezustand“ aus dem Energiemenü. Der Ruhezustand bleibt nutzbar, wenn Sie ihn anders aktivieren."],
+    "it": ["Niente Ibernazione nel menu di spegnimento", "Rimuove l’opzione Iberna dal menu di spegnimento. L’ibernazione resta disponibile se la attivi in altro modo."]
+  },
+  "hardware.standby-moderno": {
+    "es": ["Suspensión S3 en vez de Modern Standby", "Usa la suspensión S3 en lugar de Modern Standby. En equipos sin soporte para S3 la suspensión puede dejar de funcionar. Requiere reinicio."],
+    "en": ["S3 sleep instead of Modern Standby", "Uses S3 sleep instead of Modern Standby. On devices without S3 support, sleep may stop working. Needs a restart."],
+    "pt": ["Suspensão S3 em vez de Modern Standby", "Usa a suspensão S3 em vez do Modern Standby. Em dispositivos sem suporte a S3, a suspensão pode parar de funcionar. Exige reinício."],
+    "qu": ["S3 suspensión Modern Standby rantipi", "Modern Standby rantinpi S3 suspensionta llamk’achin. S3 mana yanapaq PCkunapi suspensión mana llamkayta atinmanchu. Musuqmanta qallariy kanan."],
+    "fr": ["Veille S3 au lieu de Modern Standby", "Utilise la veille S3 à la place de Modern Standby. Sur les appareils sans prise en charge de S3, la mise en veille peut ne plus fonctionner. Redémarrage requis."],
+    "de": ["S3-Standby statt Modern Standby", "Nutzt den S3-Standbymodus statt Modern Standby. Auf Geräten ohne S3-Unterstützung funktioniert der Standbymodus eventuell nicht mehr. Neustart nötig."],
+    "it": ["Sospensione S3 al posto di Modern Standby", "Usa la sospensione S3 invece di Modern Standby. Sui dispositivi senza supporto S3 la sospensione potrebbe non funzionare più. Serve riavvio."]
+  },
+  "hardware.nvidia-telemetria": {
+    "es": ["Telemetría de NVIDIA", "Detiene el servicio y las tareas con que los controladores de NVIDIA envían datos de uso. Los controladores y los juegos siguen igual."],
+    "en": ["NVIDIA telemetry", "Stops the service and tasks NVIDIA drivers use to send usage data. Drivers and games keep working the same."],
+    "pt": ["Telemetria da NVIDIA", "Para o serviço e as tarefas com que os drivers da NVIDIA enviam dados de uso. Os drivers e os jogos continuam iguais."],
+    "qu": ["NVIDIA willakuyninkuna", "NVIDIA controladorkuna llamk’ay willakuyta apaq servicioqata ruraykunatapas sayachin. Controladorkunapas pukllaykunapas kikillanmi."],
+    "fr": ["Télémétrie NVIDIA", "Arrête le service et les tâches par lesquels les pilotes NVIDIA envoient des données d’usage. Pilotes et jeux fonctionnent comme avant."],
+    "de": ["NVIDIA-Telemetrie", "Beendet den Dienst und die Aufgaben, mit denen NVIDIA-Treiber Nutzungsdaten senden. Treiber und Spiele funktionieren wie zuvor."],
+    "it": ["Telemetria NVIDIA", "Ferma il servizio e le attività con cui i driver NVIDIA inviano dati di utilizzo. Driver e giochi funzionano come prima."]
+  },
+  "hardware.indexado": {
+    "es": ["Indexado de búsqueda apagado", "Detiene el servicio que indexa tus archivos. La búsqueda en Inicio y el Explorador será más lenta y sin contenido de los archivos."],
+    "en": ["Search indexing off", "Stops the service that indexes your files. Search in Start and Explorer becomes slower and without file contents."],
+    "pt": ["Indexação de pesquisa desligada", "Para o serviço que indexa seus arquivos. A pesquisa no Iniciar e no Explorador fica mais lenta e sem o conteúdo dos arquivos."],
+    "qu": ["Maskay indexado wañusqa", "Willaykuna indexaq servicioqata sayachin. Iniciopi Exploradorpipas maskayqa mana utqaychu, willaykunapa ukhunmantapas mana maskanchu."],
+    "fr": ["Indexation de la recherche désactivée", "Arrête le service qui indexe vos fichiers. La recherche dans Démarrer et l’Explorateur devient plus lente et ne porte plus sur le contenu des fichiers."],
+    "de": ["Suchindizierung aus", "Beendet den Dienst, der Ihre Dateien indiziert. Die Suche im Startmenü und im Explorer wird langsamer und ohne Dateiinhalte."],
+    "it": ["Indicizzazione della ricerca disattivata", "Ferma il servizio che indicizza i tuoi file. La ricerca in Start e in Esplora file diventa più lenta e senza il contenuto dei file."]
+  },
+  "hardware.superfetch": {
+    "es": ["SysMain (Superfetch) apagado", "Detiene el servicio que precarga en memoria las apps que más usas. Libera algo de RAM, pero las apps pueden abrir más lento, sobre todo en discos duros."],
+    "en": ["SysMain (Superfetch) off", "Stops the service that preloads your most-used apps into memory. Frees some RAM, but apps may open slower, especially on hard drives."],
+    "pt": ["SysMain (Superfetch) desligado", "Para o serviço que pré-carrega na memória os apps que você mais usa. Libera um pouco de RAM, mas os apps podem abrir mais devagar, sobretudo em HDs."],
+    "qu": ["SysMain (Superfetch) wañusqa", "Aswan llamk’achisqaykikunata memoriapi ñawpaqmanta churaq servicioqata sayachin. Pisi RAMta kacharin, ichaqa appkuna mana utqaychu kichakunmanchu, aswanta disco duropi."],
+    "fr": ["SysMain (Superfetch) désactivé", "Arrête le service qui précharge en mémoire vos applis les plus utilisées. Libère un peu de RAM, mais les applis peuvent s’ouvrir plus lentement, surtout sur disque dur."],
+    "de": ["SysMain (Superfetch) aus", "Beendet den Dienst, der Ihre meistgenutzten Apps vorab in den Speicher lädt. Gibt etwas RAM frei, doch Apps starten evtl. langsamer, besonders auf Festplatten."],
+    "it": ["SysMain (Superfetch) disattivato", "Ferma il servizio che precarica in memoria le app più usate. Libera un po’ di RAM, ma le app possono aprirsi più lentamente, soprattutto su disco rigido."]
+  },
+  "hardware.sensores": {
+    "es": ["Servicios de sensores apagados", "Detiene los servicios de sensores del equipo. La rotación automática y el brillo automático dejan de funcionar."],
+    "en": ["Sensor services off", "Stops the PC’s sensor services. Auto-rotation and automatic brightness stop working."],
+    "pt": ["Serviços de sensores desligados", "Para os serviços de sensores do PC. A rotação automática e o brilho automático deixam de funcionar."],
+    "qu": ["Sensor serviciokuna wañusqa", "PCpa sensor serviciokunata sayachin. Kikin muyuy kikin k’anchaypas manaña llamkanchu."],
+    "fr": ["Services de capteurs désactivés", "Arrête les services de capteurs de l’appareil. La rotation automatique et la luminosité automatique cessent de fonctionner."],
+    "de": ["Sensordienste aus", "Beendet die Sensordienste des Geräts. Automatische Drehung und automatische Helligkeit funktionieren nicht mehr."],
+    "it": ["Servizi dei sensori disattivati", "Ferma i servizi dei sensori del dispositivo. La rotazione automatica e la luminosità automatica smettono di funzionare."]
+  },
+  "hardware.archivos-sin-conexion": {
+    "es": ["Archivos sin conexión apagados", "Detiene el servicio de archivos sin conexión de carpetas de red. Solo importa si trabajas con carpetas de red sincronizadas."],
+    "en": ["Offline files off", "Stops the offline files service for network folders. Only matters if you work with synced network folders."],
+    "pt": ["Arquivos offline desligados", "Para o serviço de arquivos offline das pastas de rede. Só importa se você trabalha com pastas de rede sincronizadas."],
+    "qu": ["Mana internetpi willaykuna wañusqa", "Red carpetakunapa mana internetpi willaykuna servicioqata sayachin. Sincronizasqa red carpetakunawan llamkaqkunallapaqmi."],
+    "fr": ["Fichiers hors connexion désactivés", "Arrête le service de fichiers hors connexion des dossiers réseau. Ne compte que si vous utilisez des dossiers réseau synchronisés."],
+    "de": ["Offlinedateien aus", "Beendet den Offlinedateien-Dienst für Netzwerkordner. Wichtig nur, wenn Sie mit synchronisierten Netzwerkordnern arbeiten."],
+    "it": ["File offline disattivati", "Ferma il servizio dei file offline per le cartelle di rete. Conta solo se usi cartelle di rete sincronizzate."]
+  },
+  "interfaz.tema-oscuro": {
+    "es": ["Tema oscuro", "Pone Windows y las apps en modo oscuro. Descansa la vista con poca luz."],
+    "en": ["Dark theme", "Puts Windows and apps in dark mode. Easier on the eyes in low light."],
+    "pt": ["Tema escuro", "Coloca o Windows e os apps no modo escuro. Descansa a vista com pouca luz."],
+    "qu": ["Yana tema", "Windowstawan appkunata yana modopi churan. Pisi k’anchaypi ñawikunata samachin."],
+    "fr": ["Thème sombre", "Passe Windows et les applis en mode sombre. Repose les yeux en faible lumière."],
+    "de": ["Dunkles Design", "Stellt Windows und Apps auf den dunklen Modus. Schont die Augen bei wenig Licht."],
+    "it": ["Tema scuro", "Imposta Windows e le app in modalità scura. Riposa la vista con poca luce."]
+  },
+  "interfaz.snap-layouts": {
+    "es": ["Sin Snap Layouts", "Quita el panel de Snap Layouts que aparece al pasar el cursor sobre maximizar. Ajustar ventanas con Win+flechas sigue funcionando."],
+    "en": ["No Snap Layouts", "Removes the Snap Layouts flyout that appears when you hover over maximize. Snapping windows with Win+arrows still works."],
+    "pt": ["Sem Snap Layouts", "Remove o painel do Snap Layouts que aparece ao passar o mouse sobre maximizar. Ajustar janelas com Win+setas continua funcionando."],
+    "qu": ["Mana Snap Layouts", "Hatunchay patapi cursorta churaspa rikurimuq Snap Layouts panelta qichun. Win+flechakunawan ventanakunata allichayqa kachkanmi."],
+    "fr": ["Sans Snap Layouts", "Retire le volet Snap Layouts qui apparaît au survol du bouton agrandir. L’ancrage des fenêtres avec Win+flèches fonctionne toujours."],
+    "de": ["Keine Snap Layouts", "Entfernt das Snap-Layouts-Menü, das beim Überfahren der Maximieren-Schaltfläche erscheint. Fenster andocken mit Win+Pfeiltasten funktioniert weiter."],
+    "it": ["Niente Snap Layouts", "Rimuove il pannello Snap Layouts che compare passando sul pulsante ingrandisci. Agganciare le finestre con Win+frecce continua a funzionare."]
+  },
+  "interfaz.menu-rapido": {
+    "es": ["Menús sin retardo", "Los menús se abren al instante, sin la pequeña pausa de siempre. Se nota más ágil la interfaz. Requiere reinicio."],
+    "en": ["Menus without delay", "Menus open instantly, without the usual small pause. The interface feels snappier. Needs a restart."],
+    "pt": ["Menus sem atraso", "Os menus abrem na hora, sem a pequena pausa de sempre. A interface parece mais ágil. Exige reinício."],
+    "qu": ["Menukuna mana tuyllu", "Menukuna ñawpaqta kichakun, ñawpaq pisi samayninmanta mana. Interfazqa utqayllaña rikukun. Musuqmanta qallariy kanan."],
+    "fr": ["Menus sans délai", "Les menus s’ouvrent instantanément, sans la petite pause habituelle. L’interface paraît plus réactive. Redémarrage requis."],
+    "de": ["Menüs ohne Verzögerung", "Menüs öffnen sich sofort, ohne die übliche kurze Pause. Die Oberfläche wirkt flinker. Neustart nötig."],
+    "it": ["Menu senza ritardo", "I menu si aprono all’istante, senza la solita piccola pausa. L’interfaccia sembra più reattiva. Serve riavvio."]
+  },
+  "interfaz.imprimir-pantalla": {
+    "es": ["Imprimir pantalla no abre Recortes", "La tecla Imprimir pantalla deja de abrir Recortes y vuelve a copiar la captura al portapapeles. Requiere reinicio."],
+    "en": ["Print Screen does not open Snipping Tool", "The Print Screen key stops opening Snipping Tool and goes back to copying the capture to the clipboard. Needs a restart."],
+    "pt": ["Print Screen não abre a Ferramenta de Captura", "A tecla Print Screen deixa de abrir a Ferramenta de Captura e volta a copiar a captura para a área de transferência. Exige reinício."],
+    "qu": ["Imprimir pantalla mana Recortesta kichanchu", "Imprimir pantalla tecla Recortesta manaña kichanchu, siq’ita portapapelesman kopiayman kutin. Musuqmanta qallariy kanan."],
+    "fr": ["Impr. écran n’ouvre pas l’Outil Capture", "La touche Impr. écran n’ouvre plus l’Outil Capture d’écran et recopie la capture dans le presse-papiers. Redémarrage requis."],
+    "de": ["Druck öffnet nicht das Snipping Tool", "Die Taste „Druck“ öffnet das Snipping Tool nicht mehr und kopiert die Aufnahme wieder in die Zwischenablage. Neustart nötig."],
+    "it": ["Stamp non apre lo Strumento di cattura", "Il tasto Stamp non apre più lo Strumento di cattura e torna a copiare l’immagine negli appunti. Serve riavvio."]
+  },
+  "interfaz.retardo-inicio": {
+    "es": ["Sin retardo de apps de inicio", "Las apps de inicio arrancan de inmediato al entrar, sin esperar unos segundos. El escritorio puede tardar un poco más en quedar fluido."],
+    "en": ["No startup app delay", "Startup apps launch right away at sign-in, without waiting a few seconds. The desktop may take a bit longer to feel smooth."],
+    "pt": ["Sem atraso dos apps de inicialização", "Os apps de inicialização abrem de imediato ao entrar, sem esperar alguns segundos. A área de trabalho pode demorar um pouco mais para ficar fluida."],
+    "qu": ["Mana qallariy appkunata suyay", "Qallariy appkunaqa yaykuptiyki chaylla kichakun, mana huk sikundukunata suyaspa. Escritorioqa pisi aswan unay llamp’uyanman."],
+    "fr": ["Sans délai des applis de démarrage", "Les applis de démarrage se lancent aussitôt à l’ouverture de session, sans attendre quelques secondes. Le bureau peut mettre un peu plus de temps à devenir fluide."],
+    "de": ["Keine Verzögerung für Autostart-Apps", "Autostart-Apps starten sofort bei der Anmeldung, ohne einige Sekunden zu warten. Der Desktop braucht evtl. etwas länger, bis er flüssig läuft."],
+    "it": ["Nessun ritardo per le app all’avvio", "Le app di avvio partono subito all’accesso, senza attendere qualche secondo. Il desktop può impiegare un po’ più a diventare fluido."]
+  },
+  "interfaz.ajustes-inicio": {
+    "es": ["Configuración sin página de Inicio", "Oculta la página de Inicio de Configuración, la que muestra sugerencias y cuentas. Las demás secciones no cambian."],
+    "en": ["Settings without Home page", "Hides the Home page of Settings, the one with suggestions and accounts. The other sections do not change."],
+    "pt": ["Configurações sem página inicial", "Oculta a página inicial das Configurações, a que mostra sugestões e contas. As outras seções não mudam."],
+    "qu": ["Configuración mana Inicio p’anqayuq", "Configuraciónpa Inicio p’anqanta pakan, yuyaychaykunata cuentakunatapas rikuchiq. Wakin rakikunaqa kikillanmi."],
+    "fr": ["Paramètres sans page d’accueil", "Masque la page d’accueil des Paramètres, celle qui affiche suggestions et comptes. Les autres sections ne changent pas."],
+    "de": ["Einstellungen ohne Startseite", "Blendet die Startseite der Einstellungen aus, die Vorschläge und Konten zeigt. Die übrigen Bereiche bleiben unverändert."],
+    "it": ["Impostazioni senza pagina Home", "Nasconde la pagina Home delle Impostazioni, quella con suggerimenti e account. Le altre sezioni non cambiano."]
+  },
+  "interfaz.barra-agrupar": {
+    "es": ["Nunca agrupar botones de la barra", "Cada ventana abierta tiene su propio botón en la barra de tareas, con su título. Con muchas ventanas la barra se llena."],
+    "en": ["Never combine taskbar buttons", "Each open window gets its own taskbar button, with its title. With many windows the taskbar fills up."],
+    "pt": ["Nunca agrupar botões da barra", "Cada janela aberta tem seu próprio botão na barra de tarefas, com o título. Com muitas janelas a barra fica cheia."],
+    "qu": ["Ama barra botonkunata huñuychu", "Sapa kichasqa ventanaqa tareas barrapi kikin botonniyuq, sutiyuq. Achka ventanakunawan barra huntakun."],
+    "fr": ["Ne jamais regrouper les boutons de la barre", "Chaque fenêtre ouverte a son propre bouton dans la barre des tâches, avec son titre. Avec beaucoup de fenêtres, la barre se remplit."],
+    "de": ["Taskleistenschaltflächen nie gruppieren", "Jedes geöffnete Fenster erhält eine eigene Schaltfläche mit Titel in der Taskleiste. Bei vielen Fenstern füllt sich die Leiste."],
+    "it": ["Non raggruppare mai i pulsanti della barra", "Ogni finestra aperta ha il suo pulsante nella barra delle applicazioni, con il titolo. Con molte finestre la barra si riempie."]
+  },
+  "interfaz.inicio-lista": {
+    "es": ["Todas las apps de Inicio en lista", "Muestra Todas las apps de Inicio como una lista simple en orden alfabético. Más fácil de recorrer que las categorías."],
+    "en": ["All Start apps as a list", "Shows Start’s All apps as a simple alphabetical list. Easier to scan than categories."],
+    "pt": ["Todos os apps do Iniciar em lista", "Mostra Todos os apps do Iniciar como uma lista simples em ordem alfabética. Mais fácil de percorrer que as categorias."],
+    "qu": ["Inicio llapa appkuna listapi", "Iniciopi Llapa appkunata sapalla alfabeto listapi rikuchin. Categoríakunamantaqa aswan sasa mana qatiyta atiy."],
+    "fr": ["Toutes les applis de Démarrer en liste", "Affiche Toutes les applications de Démarrer sous forme de simple liste alphabétique. Plus facile à parcourir que les catégories."],
+    "de": ["Alle Apps im Startmenü als Liste", "Zeigt „Alle Apps“ im Startmenü als einfache alphabetische Liste. Leichter zu überblicken als Kategorien."],
+    "it": ["Tutte le app di Start in elenco", "Mostra Tutte le app di Start come semplice elenco alfabetico. Più facile da scorrere rispetto alle categorie."]
+  },
+  "interfaz.animaciones": {
+    "es": ["Sin animaciones de ventanas", "Quita las animaciones al minimizar, la de la barra y la vista previa Aero Peek. Las ventanas responden más rápido. Requiere reinicio."],
+    "en": ["No window animations", "Removes the minimize animation, taskbar animations and Aero Peek preview. Windows respond faster. Needs a restart."],
+    "pt": ["Sem animações de janelas", "Remove a animação ao minimizar, as da barra e a prévia Aero Peek. As janelas respondem mais rápido. Exige reinício."],
+    "qu": ["Mana ventana animacionkuna", "Pisiyachiypi animaciónta, barrapa animacionninkunata, Aero Peek ñawpaq qawayta qichun. Ventanakunaqa utqayta kutichin. Musuqmanta qallariy kanan."],
+    "fr": ["Sans animations des fenêtres", "Retire l’animation de réduction, celles de la barre et l’aperçu Aero Peek. Les fenêtres réagissent plus vite. Redémarrage requis."],
+    "de": ["Keine Fensteranimationen", "Entfernt die Minimieren-Animation, die Taskleisten-Animationen und die Aero-Peek-Vorschau. Fenster reagieren schneller. Neustart nötig."],
+    "it": ["Niente animazioni delle finestre", "Rimuove l’animazione di riduzione, quelle della barra e l’anteprima Aero Peek. Le finestre rispondono più in fretta. Serve riavvio."]
+  },
+  "interfaz.autoplay": {
+    "es": ["Sin reproducción automática", "Al conectar un USB o insertar un disco, Windows no lo abre ni lo ejecuta solo. Más seguro frente a dispositivos desconocidos."],
+    "en": ["No AutoPlay", "When you plug in a USB drive or insert a disc, Windows does not open or run it on its own. Safer with unknown devices."],
+    "pt": ["Sem reprodução automática", "Ao conectar um USB ou inserir um disco, o Windows não o abre nem executa sozinho. Mais seguro com dispositivos desconhecidos."],
+    "qu": ["Mana kikin kichay", "USBta tinkispa icha discota churaspa Windowsqa kikinmanta mana kichanchu nitaq ruranchu. Mana riqsisqa dispositivokunawan aswan allin."],
+    "fr": ["Sans exécution automatique", "Quand vous branchez une clé USB ou insérez un disque, Windows ne l’ouvre ni ne l’exécute de lui-même. Plus sûr avec des appareils inconnus."],
+    "de": ["Keine automatische Wiedergabe", "Beim Anschließen eines USB-Sticks oder Einlegen eines Datenträgers öffnet oder startet Windows ihn nicht von selbst. Sicherer bei unbekannten Geräten."],
+    "it": ["Nessuna riproduzione automatica", "Quando colleghi una chiavetta USB o inserisci un disco, Windows non lo apre né lo esegue da solo. Più sicuro con dispositivi sconosciuti."]
+  },
+  "interfaz.casillas": {
+    "es": ["Sin casillas de selección en el Explorador", "Quita las casillas que aparecen junto a cada archivo al seleccionarlo. Para varios archivos usa Ctrl o Mayús."],
+    "en": ["No selection checkboxes in Explorer", "Removes the checkboxes that appear next to each file when selecting it. For several files use Ctrl or Shift."],
+    "pt": ["Sem caixas de seleção no Explorador", "Remove as caixas que aparecem ao lado de cada arquivo ao selecioná-lo. Para vários arquivos, use Ctrl ou Shift."],
+    "qu": ["Explorador mana akllana kanchakunawan", "Sapa willayta akllaspa pawpanpi rikurimuq kanchakunata qichun. Achka willaykunapaq Ctrl icha Mayús llamk’achiy."],
+    "fr": ["Sans cases de sélection dans l’Explorateur", "Retire les cases à cocher qui apparaissent près de chaque fichier lors de la sélection. Pour plusieurs fichiers, utilisez Ctrl ou Maj."],
+    "de": ["Keine Auswahlkästchen im Explorer", "Entfernt die Kästchen, die beim Auswählen neben jeder Datei erscheinen. Für mehrere Dateien Strg oder Umschalt verwenden."],
+    "it": ["Niente caselle di selezione in Esplora file", "Rimuove le caselle che compaiono accanto a ogni file quando lo selezioni. Per più file usa Ctrl o Maiusc."]
+  },
+  "interfaz.nombre-acceso-directo": {
+    "es": ["Accesos directos sin sufijo", "Los accesos directos nuevos no llevan el texto “- Acceso directo” en el nombre. Los que ya tienes no cambian."],
+    "en": ["Shortcuts without suffix", "New shortcuts no longer get the “- Shortcut” text added to their name. Existing ones do not change."],
+    "pt": ["Atalhos sem sufixo", "Os novos atalhos não levam mais o texto “- Atalho” no nome. Os que você já tem não mudam."],
+    "qu": ["Utqay ñankuna mana qhipa simiwan", "Musuq utqay ñankunaqa sutinpi “- Acceso directo” nisqa qillqata manaña apanchu. Kachkaqkunaqa mana tikrakunchu."],
+    "fr": ["Raccourcis sans suffixe", "Les nouveaux raccourcis n’ajoutent plus le texte « - Raccourci » à leur nom. Ceux qui existent déjà ne changent pas."],
+    "de": ["Verknüpfungen ohne Zusatz", "Neue Verknüpfungen erhalten nicht mehr den Zusatz „ – Verknüpfung“ im Namen. Bestehende bleiben unverändert."],
+    "it": ["Collegamenti senza suffisso", "I nuovi collegamenti non aggiungono più il testo “ - Collegamento” al nome. Quelli già esistenti non cambiano."]
+  },
+  "interfaz.teclas-accesibilidad": {
+    "es": ["Sin aviso de Filtro y Alternar teclas", "Evita la ventana que aparece al mantener pulsada Mayús o al pulsar varias veces ciertas teclas. Dejas de activar sin querer esas ayudas."],
+    "en": ["No Filter Keys and Toggle Keys prompt", "Stops the window that appears when you hold Shift or press certain keys repeatedly. You no longer turn those aids on by accident."],
+    "pt": ["Sem aviso de Teclas de Filtro e Alternância", "Evita a janela que aparece ao segurar Shift ou apertar certas teclas várias vezes. Você deixa de ativar esses recursos sem querer."],
+    "qu": ["Mana Filtro Alternar teclas willaykuna", "Mayúsrikuyta hap’iptiki icha wakin tecla askha kuti ñit’iptiki rikurimuq ventanata hark’an. Mana munaspa chay yanapaykunata manaña kichankichu."],
+    "fr": ["Sans invite Touches filtres et bascule", "Évite la fenêtre qui apparaît quand on maintient Maj ou qu’on appuie plusieurs fois sur certaines touches. Vous n’activez plus ces aides par erreur."],
+    "de": ["Keine Abfrage für Anschlags- und Umschalttasten", "Verhindert das Fenster, das beim Gedrückthalten von Umschalt oder wiederholtem Drücken bestimmter Tasten erscheint. Sie aktivieren diese Hilfen nicht mehr versehentlich."],
+    "it": ["Niente avviso per Filtro e Segno tasti", "Evita la finestra che compare tenendo premuto Maiusc o premendo più volte certi tasti. Non attivi più per errore quegli aiuti."]
+  },
+  "interfaz.teclado-tactil": {
+    "es": ["Teclado táctil sin autocorrección", "El teclado táctil deja de corregir, predecir y completar palabras o insertar espacios solo. Escribes lo que tecleas."],
+    "en": ["Touch keyboard without autocorrect", "The touch keyboard stops correcting, predicting and completing words or inserting spaces on its own. You type exactly what you press."],
+    "pt": ["Teclado de toque sem autocorreção", "O teclado de toque deixa de corrigir, prever e completar palavras ou inserir espaços sozinho. Você digita exatamente o que tecla."],
+    "qu": ["Llamiy teclado mana kikin allichayniyuq", "Llamiy tecladoqa simikunata kikinmanta allichayta, ñawpaqta niyta, hunt’ayta, chaypas ch’usaq churayta manaña ruranchu. Ñit’isqaykitam qillqanki."],
+    "fr": ["Clavier tactile sans correction automatique", "Le clavier tactile cesse de corriger, prédire, compléter les mots ou insérer des espaces tout seul. Vous écrivez ce que vous tapez."],
+    "de": ["Bildschirmtastatur ohne Autokorrektur", "Die Bildschirmtastatur korrigiert, ergänzt und sagt Wörter nicht mehr voraus und fügt keine Leerzeichen von selbst ein. Sie schreiben genau, was Sie tippen."],
+    "it": ["Tastiera touch senza correzione automatica", "La tastiera touch smette di correggere, prevedere e completare parole o inserire spazi da sola. Scrivi esattamente ciò che digiti."]
+  },
+  "interfaz.explorer-vinculos": {
+    "es": ["Explorador sin seguimiento de vínculos", "Los accesos directos ya no se buscan por todo el disco cuando su destino cambia de sitio, y se omiten avisos de poco espacio. Abre accesos más rápido, pero los rotos no se reparan solos."],
+    "en": ["Explorer without link tracking", "Shortcuts are no longer searched across the disk when their target moves, and low-space warnings are skipped. Shortcuts open faster, but broken ones do not repair themselves."],
+    "pt": ["Explorador sem rastreamento de vínculos", "Os atalhos deixam de ser procurados pelo disco quando o destino muda de lugar, e os avisos de pouco espaço são omitidos. Abre atalhos mais rápido, mas os quebrados não se consertam sozinhos."],
+    "qu": ["Explorador mana vínculo qatipayniyuq", "Utqay ñankunaqa munasqan kayninta tikraptin tukuy discopi manaña maskasqachu, pisi chaypa willaykunapas pakasqa. Utqayta kichakun, ichaqa p’akisqakunaqa mana kikinmanta allichakunchu."],
+    "fr": ["Explorateur sans suivi des liens", "Les raccourcis ne sont plus recherchés sur tout le disque quand leur cible change d’emplacement, et les alertes d’espace faible sont omises. Les raccourcis s’ouvrent plus vite, mais ceux qui sont cassés ne se réparent pas seuls."],
+    "de": ["Explorer ohne Verknüpfungsverfolgung", "Verknüpfungen werden nicht mehr auf der ganzen Festplatte gesucht, wenn ihr Ziel verschoben wird, und Warnungen bei wenig Speicherplatz entfallen. Verknüpfungen öffnen schneller, defekte reparieren sich aber nicht selbst."],
+    "it": ["Esplora file senza tracciamento dei collegamenti", "I collegamenti non vengono più cercati su tutto il disco quando la destinazione cambia posto e gli avvisi di poco spazio sono omessi. I collegamenti si aprono più in fretta, ma quelli rotti non si riparano da soli."]
+  },
+  "interfaz.nav-onedrive": {
+    "es": ["Panel del Explorador sin OneDrive", "Quita OneDrive del panel izquierdo del Explorador de archivos. OneDrive sigue funcionando y sus archivos siguen en su carpeta."],
+    "en": ["Explorer pane without OneDrive", "Removes OneDrive from File Explorer’s left pane. OneDrive keeps working and its files stay in their folder."],
+    "pt": ["Painel do Explorador sem OneDrive", "Remove o OneDrive do painel esquerdo do Explorador de Arquivos. O OneDrive continua funcionando e seus arquivos ficam na pasta dele."],
+    "qu": ["Explorador panel mana OneDrivewan", "OneDrivetaqa Explorador de archivopa ch’aqwa panelmanta qichun. OneDriveqa llamkanmi, willaykunapas carpetanpi qhipanku."],
+    "fr": ["Volet de l’Explorateur sans OneDrive", "Retire OneDrive du volet gauche de l’Explorateur de fichiers. OneDrive continue de fonctionner et ses fichiers restent dans son dossier."],
+    "de": ["Explorer-Navigationsbereich ohne OneDrive", "Entfernt OneDrive aus dem linken Bereich des Datei-Explorers. OneDrive funktioniert weiter, die Dateien bleiben in ihrem Ordner."],
+    "it": ["Riquadro di Esplora file senza OneDrive", "Rimuove OneDrive dal riquadro sinistro di Esplora file. OneDrive continua a funzionare e i suoi file restano nella sua cartella."]
+  },
+  "interfaz.bloqueo-camara": {
+    "es": ["Sin cámara en la pantalla de bloqueo", "Quita el acceso a la cámara desde la pantalla de bloqueo. Hace falta iniciar sesión para usarla."],
+    "en": ["No camera on the lock screen", "Removes camera access from the lock screen. You need to sign in to use it."],
+    "pt": ["Sem câmera na tela de bloqueio", "Remove o acesso à câmera na tela de bloqueio. É preciso entrar na conta para usá-la."],
+    "qu": ["Wichqasqa pantallapi mana cámara", "Wichqasqa pantallamanta cámaraman yaykuyta qichun. Cámarata llamk’achiypaq sesionman yaykuna."],
+    "fr": ["Sans caméra sur l’écran de verrouillage", "Retire l’accès à la caméra depuis l’écran de verrouillage. Il faut ouvrir une session pour l’utiliser."],
+    "de": ["Keine Kamera auf dem Sperrbildschirm", "Entfernt den Kamerazugriff vom Sperrbildschirm. Zum Verwenden ist eine Anmeldung nötig."],
+    "it": ["Niente fotocamera nella schermata di blocco", "Rimuove l’accesso alla fotocamera dalla schermata di blocco. Per usarla serve accedere."]
+  },
+  "interfaz.alt-tab": {
+    "es": ["Alt+Tab solo con ventanas", "Alt+Tab muestra solo las ventanas abiertas, sin las pestañas de Edge. Más fácil cambiar entre programas."],
+    "en": ["Alt+Tab with windows only", "Alt+Tab shows only open windows, without Edge tabs. Easier to switch between programs."],
+    "pt": ["Alt+Tab só com janelas", "O Alt+Tab mostra só as janelas abertas, sem as guias do Edge. Fica mais fácil alternar entre programas."],
+    "qu": ["Alt+Tab ventanakunallawan", "Alt+Tabqa kichasqa ventanakunallata rikuchin, Edgepa pestañankunata mana. Programakunata tikrayqa aswan sasa mana."],
+    "fr": ["Alt+Tab avec les fenêtres seulement", "Alt+Tab n’affiche que les fenêtres ouvertes, sans les onglets d’Edge. Plus facile de passer d’un programme à l’autre."],
+    "de": ["Alt+Tab nur mit Fenstern", "Alt+Tab zeigt nur geöffnete Fenster, ohne Edge-Tabs. Der Wechsel zwischen Programmen wird einfacher."],
+    "it": ["Alt+Tab solo con le finestre", "Alt+Tab mostra solo le finestre aperte, senza le schede di Edge. Più facile passare da un programma all’altro."]
+  },
+  "interfaz.inicio-sin-todas-apps": {
+    "es": ["Inicio sin lista Todas las apps", "Quita el botón Todas las apps de Inicio. Solo verás las apps ancladas; las demás se abren con la búsqueda."],
+    "en": ["Start without All apps list", "Removes the All apps button from Start. You only see pinned apps; others open through search."],
+    "pt": ["Iniciar sem lista Todos os apps", "Remove o botão Todos os apps do Iniciar. Você só verá os apps fixados; os demais abrem pela pesquisa."],
+    "qu": ["Inicio mana Llapa appkuna listawan", "Iniciomanta Llapa appkuna botonta qichun. Churasqa appkunallatam rikunki; wakinkunataqa maskaywan kichanki."],
+    "fr": ["Démarrer sans liste Toutes les applications", "Retire le bouton Toutes les applications de Démarrer. Seules les applis épinglées restent visibles ; les autres s’ouvrent par la recherche."],
+    "de": ["Start ohne Liste „Alle Apps“", "Entfernt die Schaltfläche „Alle Apps“ aus dem Startmenü. Sie sehen nur angeheftete Apps; die übrigen öffnen Sie über die Suche."],
+    "it": ["Start senza elenco Tutte le app", "Rimuove il pulsante Tutte le app da Start. Vedi solo le app bloccate; le altre si aprono con la ricerca."]
+  },
+  "interfaz.ultimo-activo": {
+    "es": ["Clic en la barra enfoca la última ventana", "Al hacer clic en un icono con varias ventanas, se abre directamente la última que usaste. Más rápido que elegirla de la lista."],
+    "en": ["Taskbar click focuses last window", "Clicking an icon with several windows opens the last one you used right away. Faster than picking from the list."],
+    "pt": ["Clique na barra foca a última janela", "Ao clicar em um ícone com várias janelas, abre direto a última que você usou. Mais rápido do que escolher na lista."],
+    "qu": ["Barrapi ñit’iy qhipa ventanaman rin", "Achka ventanayuq iconota ñit’iptiyki, qhipa llamk’achisqayki ventana chaylla kichakun. Listamanta akllanamanta utqaymi."],
+    "fr": ["Un clic sur la barre active la dernière fenêtre", "Cliquer sur une icône ayant plusieurs fenêtres ouvre directement la dernière utilisée. Plus rapide que de la choisir dans la liste."],
+    "de": ["Klick auf die Taskleiste fokussiert letztes Fenster", "Ein Klick auf ein Symbol mit mehreren Fenstern öffnet direkt das zuletzt verwendete. Schneller als die Auswahl aus der Liste."],
+    "it": ["Il clic sulla barra attiva l’ultima finestra", "Facendo clic su un’icona con più finestre si apre subito l’ultima usata. Più rapido che sceglierla dall’elenco."]
+  },
+  "interfaz.letras-unidad": {
+    "es": ["Sin letras de unidad", "Oculta las letras de unidad (C:, D:) en el Explorador y muestra solo el nombre del disco. Más limpio, aunque cuesta distinguir discos con el mismo nombre."],
+    "en": ["No drive letters", "Hides drive letters (C:, D:) in Explorer and shows only the disk name. Cleaner, though disks with the same name are harder to tell apart."],
+    "pt": ["Sem letras de unidade", "Oculta as letras de unidade (C:, D:) no Explorador e mostra só o nome do disco. Mais limpo, mas é difícil distinguir discos com o mesmo nome."],
+    "qu": ["Mana unidad letrakuna", "Exploradorpi unidad letrakunata (C:, D:) pakan, discopa sutillanta rikuchin. Aswan llimpi, ichaqa kikin sutiyuq discokunata riqsiyqa sasa."],
+    "fr": ["Sans lettres de lecteur", "Masque les lettres de lecteur (C:, D:) dans l’Explorateur et n’affiche que le nom du disque. Plus épuré, mais difficile de distinguer des disques de même nom."],
+    "de": ["Keine Laufwerksbuchstaben", "Blendet Laufwerksbuchstaben (C:, D:) im Explorer aus und zeigt nur den Datenträgernamen. Aufgeräumter, aber gleichnamige Datenträger sind schwer zu unterscheiden."],
+    "it": ["Senza lettere di unità", "Nasconde le lettere delle unità (C:, D:) in Esplora file e mostra solo il nome del disco. Più pulito, ma è difficile distinguere dischi con lo stesso nome."]
+  },
+  "sistema.rutas-largas": {
+    "es": ["Rutas de archivo largas", "Permite rutas de más de 260 caracteres en las apps compatibles. Evita errores con carpetas muy anidadas. Requiere reinicio."],
+    "en": ["Long file paths", "Allows paths longer than 260 characters in compatible apps. Avoids errors with deeply nested folders. Needs a restart."],
+    "pt": ["Caminhos de arquivo longos", "Permite caminhos com mais de 260 caracteres nos apps compatíveis. Evita erros com pastas muito aninhadas. Exige reinício."],
+    "qu": ["Suni willaykuna ñankuna", "Allin appkunapi 260 qillqamanta aswan suni ñankunata saqin. Anchata ukhunchasqa carpetakunawan pantaykunata hark’an. Musuqmanta qallariy kanan."],
+    "fr": ["Chemins de fichiers longs", "Autorise les chemins de plus de 260 caractères dans les applis compatibles. Évite les erreurs avec des dossiers très imbriqués. Redémarrage requis."],
+    "de": ["Lange Dateipfade", "Erlaubt Pfade mit mehr als 260 Zeichen in kompatiblen Apps. Vermeidet Fehler bei stark verschachtelten Ordnern. Neustart nötig."],
+    "it": ["Percorsi di file lunghi", "Consente percorsi oltre 260 caratteri nelle app compatibili. Evita errori con cartelle molto annidate. Serve riavvio."]
+  },
+  "sistema.storage-sense": {
+    "es": ["Sensor de almacenamiento apagado", "Apaga la limpieza automática de archivos temporales y papelera de Sensor de almacenamiento. Tú decides cuándo liberar espacio."],
+    "en": ["Storage Sense off", "Turns off Storage Sense’s automatic cleanup of temporary files and the recycle bin. You decide when to free up space."],
+    "pt": ["Sensor de Armazenamento desligado", "Desliga a limpeza automática de arquivos temporários e da lixeira do Sensor de Armazenamento. Você decide quando liberar espaço."],
+    "qu": ["Sensor de almacenamiento wañusqa", "Sensor de almacenamientopa kikinmanta temporal willaykunata papelerata ch’uyanchayta wañuchin. Qanmi akllanki hayk’aq ch’usaqyachinaykita."],
+    "fr": ["Assistant stockage désactivé", "Désactive le nettoyage automatique des fichiers temporaires et de la corbeille par l’Assistant stockage. C’est vous qui décidez quand libérer de l’espace."],
+    "de": ["Speicheroptimierung aus", "Schaltet die automatische Bereinigung temporärer Dateien und des Papierkorbs durch die Speicheroptimierung ab. Sie entscheiden, wann Platz freigegeben wird."],
+    "it": ["Sensore di memoria disattivato", "Disattiva la pulizia automatica di file temporanei e cestino del Sensore di memoria. Decidi tu quando liberare spazio."]
+  },
+  "sistema.bsod-detallado": {
+    "es": ["Pantalla azul con detalles", "Muestra los detalles del error en la pantalla azul y el equipo se queda en ella en vez de reiniciarse. Útil para diagnosticar; requiere reinicio."],
+    "en": ["Detailed blue screen", "Shows error details on the blue screen and the PC stays on it instead of restarting. Useful for diagnosis; needs a restart."],
+    "pt": ["Tela azul com detalhes", "Mostra os detalhes do erro na tela azul e o PC fica nela em vez de reiniciar. Útil para diagnóstico; exige reinício."],
+    "qu": ["Anqas pantalla sut’inchasqa", "Anqas pantallapi pantay willaykunata rikuchin, PCpas mana qallarinchu chaypi qhipan. Diagnosticaypaq allin; musuqmanta qallariy kanan."],
+    "fr": ["Écran bleu détaillé", "Affiche les détails de l’erreur sur l’écran bleu et le PC y reste au lieu de redémarrer. Utile pour le diagnostic ; redémarrage requis."],
+    "de": ["Blue Screen mit Details", "Zeigt Fehlerdetails auf dem Bluescreen an, und der PC bleibt dort stehen, statt neu zu starten. Nützlich zur Diagnose; Neustart nötig."],
+    "it": ["Schermata blu con dettagli", "Mostra i dettagli dell’errore nella schermata blu e il PC vi resta invece di riavviarsi. Utile per la diagnosi; serve riavvio."]
+  },
+  "sistema.logon-detallado": {
+    "es": ["Mensajes detallados al iniciar y apagar", "Muestra qué está haciendo Windows mientras inicia sesión y apaga. Útil para ver dónde se queda colgado."],
+    "en": ["Detailed sign-in and shutdown messages", "Shows what Windows is doing while it signs in and shuts down. Handy to see where it gets stuck."],
+    "pt": ["Mensagens detalhadas ao iniciar e desligar", "Mostra o que o Windows está fazendo ao entrar na conta e desligar. Útil para ver onde ele trava."],
+    "qu": ["Qallariypi wañuchiypi sut’i willaykuna", "Windows sesionta qallariptin wañuchiptinpas ima ruraskasqanta rikuchin. Maypi tarikusqanta qawanaykipaq allin."],
+    "fr": ["Messages détaillés au démarrage et à l’arrêt", "Affiche ce que fait Windows pendant l’ouverture de session et l’arrêt. Pratique pour voir où il se bloque."],
+    "de": ["Ausführliche Meldungen beim Anmelden und Herunterfahren", "Zeigt an, was Windows beim Anmelden und Herunterfahren gerade tut. Praktisch, um zu sehen, wo es hängt."],
+    "it": ["Messaggi dettagliati all’avvio e allo spegnimento", "Mostra cosa sta facendo Windows durante l’accesso e lo spegnimento. Utile per capire dove si blocca."]
+  },
+  "sistema.cierre-rapido": {
+    "es": ["Cierre rápido de apps colgadas", "Windows cierra sin esperar las apps colgadas y las abiertas al apagar. Puedes perder trabajo sin guardar. Requiere reinicio."],
+    "en": ["Fast close of hung apps", "Windows closes hung apps and apps open at shutdown without waiting. Unsaved work can be lost. Needs a restart."],
+    "pt": ["Fechamento rápido de apps travados", "O Windows fecha sem esperar os apps travados e os abertos ao desligar. Você pode perder trabalho não salvo. Exige reinício."],
+    "qu": ["Chaqnasqa appkuna utqay wichqakuy", "Windowsqa chaqnasqa appkunata wañuchinapaq kichasqa appkunatapas mana suyaspa wichqan. Mana waqaychasqa llamk’ayta chinkachiwaq. Musuqmanta qallariy kanan."],
+    "fr": ["Fermeture rapide des applis bloquées", "Windows ferme sans attendre les applis bloquées et celles ouvertes à l’arrêt. Vous pouvez perdre du travail non enregistré. Redémarrage requis."],
+    "de": ["Schnelles Beenden hängender Apps", "Windows beendet hängende und beim Herunterfahren geöffnete Apps ohne Wartezeit. Nicht gespeicherte Arbeit kann verloren gehen. Neustart nötig."],
+    "it": ["Chiusura rapida delle app bloccate", "Windows chiude senza attendere le app bloccate e quelle aperte allo spegnimento. Puoi perdere lavoro non salvato. Serve riavvio."]
+  },
+  "sistema.reloj-utc": {
+    "es": ["Reloj de hardware en UTC", "Windows guarda la hora del equipo en UTC. Solo para doble arranque con Linux; si no, el reloj saldrá mal. Requiere reinicio."],
+    "en": ["Hardware clock in UTC", "Windows keeps the PC’s time in UTC. Only for dual boot with Linux; otherwise the clock will be wrong. Needs a restart."],
+    "pt": ["Relógio de hardware em UTC", "O Windows guarda a hora do PC em UTC. Só para dual boot com Linux; caso contrário, o relógio ficará errado. Exige reinício."],
+    "qu": ["Hardware pacha UTCpi", "Windows PCpa pachanta UTCpi waqaychan. Linuxwan iskay qallariyniyuqkunallapaq; mana chayqa pacha pantasqa kanqa. Musuqmanta qallariy kanan."],
+    "fr": ["Horloge matérielle en UTC", "Windows conserve l’heure du PC en UTC. Seulement pour un double démarrage avec Linux ; sinon l’horloge sera fausse. Redémarrage requis."],
+    "de": ["Hardwareuhr in UTC", "Windows speichert die Uhrzeit des PCs in UTC. Nur für Dualboot mit Linux; sonst geht die Uhr falsch. Neustart nötig."],
+    "it": ["Orologio hardware in UTC", "Windows memorizza l’ora del PC in UTC. Solo per il dual boot con Linux; altrimenti l’orologio sarà sbagliato. Serve riavvio."]
+  },
+  "sistema.reinicio-sesion": {
+    "es": ["Sin inicio de sesión automático tras reiniciar", "Tras reiniciar por una actualización, Windows no vuelve a abrir tu sesión ni tus apps solo. Tendrás que iniciar sesión tú."],
+    "en": ["No automatic sign-in after restart", "After a restart for an update, Windows does not sign you back in or reopen your apps. You have to sign in yourself."],
+    "pt": ["Sem login automático após reiniciar", "Após reiniciar por uma atualização, o Windows não reabre sua sessão nem seus apps sozinho. Você terá de entrar na conta."],
+    "qu": ["Musuqmanta qallariptin mana kikin yaykuy", "Musuqyachiy rayku musuqmanta qallariptin Windowsqa sesiónniykita appniykikunatapas manaña kikinmanta kichanchu. Qanmi yaykunki."],
+    "fr": ["Pas de reconnexion automatique après redémarrage", "Après un redémarrage pour mise à jour, Windows ne rouvre ni votre session ni vos applis. Vous devrez vous reconnecter."],
+    "de": ["Keine automatische Anmeldung nach Neustart", "Nach einem Neustart wegen eines Updates öffnet Windows weder Ihre Sitzung noch Ihre Apps von selbst. Sie müssen sich selbst anmelden."],
+    "it": ["Niente accesso automatico dopo il riavvio", "Dopo un riavvio per un aggiornamento, Windows non riapre da solo la sessione né le app. Dovrai accedere tu."]
+  },
+  "sistema.rsop": {
+    "es": ["Sin registro RSoP", "Apaga el registro de directivas aplicadas (RSoP). Windows escribe menos datos de diagnóstico de directivas."],
+    "en": ["No RSoP logging", "Turns off the applied-policy log (RSoP). Windows writes less policy diagnostic data."],
+    "pt": ["Sem registro RSoP", "Desliga o registro de políticas aplicadas (RSoP). O Windows grava menos dados de diagnóstico de políticas."],
+    "qu": ["Mana RSoP qillqay", "Churasqa kamachikuykunapa qillqayninta (RSoP) wañuchin. Windowsqa pisi kamachikuy diagnóstico willakuyta qillqan."],
+    "fr": ["Sans journal RSoP", "Désactive le journal des stratégies appliquées (RSoP). Windows écrit moins de données de diagnostic des stratégies."],
+    "de": ["Keine RSoP-Protokollierung", "Schaltet die Protokollierung angewandter Richtlinien (RSoP) ab. Windows schreibt weniger Diagnosedaten zu Richtlinien."],
+    "it": ["Nessun log RSoP", "Disattiva il registro dei criteri applicati (RSoP). Windows scrive meno dati di diagnostica dei criteri."]
+  },
+  "sistema.winsat": {
+    "es": ["Sin evaluación de rendimiento automática", "Apaga la tarea que mide el rendimiento del equipo en segundo plano. Windows deja de hacer esas pruebas por su cuenta."],
+    "en": ["No automatic performance rating", "Turns off the task that measures PC performance in the background. Windows stops running those tests on its own."],
+    "pt": ["Sem avaliação de desempenho automática", "Desliga a tarefa que mede o desempenho do PC em segundo plano. O Windows deixa de fazer esses testes por conta própria."],
+    "qu": ["Mana kikin rendimiento tupuy", "PC rendimientota qhipapi tupuq ruraykunata wañuchin. Windowsqa chay pruebakunata kikinmanta manaña ruranchu."],
+    "fr": ["Sans évaluation automatique des performances", "Désactive la tâche qui mesure en arrière-plan les performances du PC. Windows ne lance plus ces tests de lui-même."],
+    "de": ["Keine automatische Leistungsbewertung", "Schaltet die Aufgabe ab, die die PC-Leistung im Hintergrund misst. Windows führt diese Tests nicht mehr von selbst aus."],
+    "it": ["Niente valutazione automatica delle prestazioni", "Disattiva l’attività che misura in background le prestazioni del PC. Windows non esegue più quei test da solo."]
+  },
+  "sistema.svchost-agrupar": {
+    "es": ["Agrupar servicios en menos svchost", "Windows agrupa los servicios en menos procesos svchost y usa menos RAM. Si un servicio falla puede arrastrar a otros del mismo proceso. Requiere reinicio."],
+    "en": ["Group services into fewer svchost", "Windows groups services into fewer svchost processes and uses less RAM. Grouped services share a process, so one crash can take down several. Needs a restart."],
+    "pt": ["Agrupar serviços em menos svchost", "O Windows agrupa os serviços em menos processos svchost e usa menos RAM. Serviços agrupados compartilham um processo, então uma falha pode derrubar vários. Exige reinício."],
+    "qu": ["Serviciokunata pisi svchostpi huñuy", "Windowsqa serviciokunata pisi svchost procesokunapi huñun, pisi RAMta llamk’achin. Huñusqa serviciokuna huk procesota rakin, chayrayku huk pantayqa achkatapas urmachinman. Musuqmanta qallariy kanan."],
+    "fr": ["Regrouper les services dans moins de svchost", "Windows regroupe les services dans moins de processus svchost et consomme moins de RAM. Les services groupés partagent un processus : un plantage peut en emporter plusieurs. Redémarrage requis."],
+    "de": ["Dienste in weniger svchost bündeln", "Windows bündelt Dienste in weniger svchost-Prozessen und braucht weniger RAM. Gebündelte Dienste teilen sich einen Prozess, ein Absturz kann also mehrere mitreißen. Neustart nötig."],
+    "it": ["Raggruppa i servizi in meno svchost", "Windows raggruppa i servizi in meno processi svchost e usa meno RAM. I servizi raggruppati condividono un processo: un arresto può trascinarne più d’uno. Serve riavvio."]
+  },
+  "sistema.compactos": {
+    "es": ["Comprimir archivos del sistema (CompactOS)", "Comprime los archivos de Windows y libera varios GB. Tarda varios minutos y gasta un poco de CPU al cargar archivos. Al deshacer, se descomprimen."],
+    "en": ["Compress system files (CompactOS)", "Compresses Windows files and frees several GB. Takes several minutes and costs a little CPU when loading files. Undoing it decompresses them."],
+    "pt": ["Compactar arquivos do sistema (CompactOS)", "Compacta os arquivos do Windows e libera vários GB. Leva vários minutos e usa um pouco de CPU ao carregar arquivos. Ao desfazer, eles são descompactados."],
+    "qu": ["Sistema willaykunata ñit’iy (CompactOS)", "Windowspa willaykunata ñit’in, achka GBta kacharin. Achka minutota apan, willaykunata apamuspa pisi CPUta mikhun. Kutichiptiyki, kicharisqa kanqa."],
+    "fr": ["Compresser les fichiers système (CompactOS)", "Compresse les fichiers de Windows et libère plusieurs Go. Prend plusieurs minutes et coûte un peu de CPU au chargement des fichiers. Annuler les décompresse."],
+    "de": ["Systemdateien komprimieren (CompactOS)", "Komprimiert die Windows-Dateien und gibt mehrere GB frei. Dauert mehrere Minuten und kostet beim Laden von Dateien etwas CPU. Rückgängig machen dekomprimiert sie wieder."],
+    "it": ["Comprimi i file di sistema (CompactOS)", "Comprime i file di Windows e libera diversi GB. Richiede diversi minuti e usa un po’ di CPU nel caricare i file. Annullando, vengono decompressi."]
+  },
+  "navegadores.brave": {
+    "es": ["Brave sin extras", "Apaga en Brave el chat de IA, las noticias, las recompensas, Talk, la VPN y la cartera. Brave queda como un navegador sencillo."],
+    "en": ["Brave without extras", "Turns off Brave’s AI chat, news, rewards, Talk, VPN and wallet. Brave becomes a plain browser."],
+    "pt": ["Brave sem extras", "Desliga no Brave o chat de IA, as notícias, as recompensas, o Talk, a VPN e a carteira. O Brave fica como um navegador simples."],
+    "qu": ["Brave mana yapakuna", "Bravepi IA chatta, willakuykunata, premiokunata, Talkta, VPNta, carterata wañuchin. Braveqa sasa mana navegadorlla qhipan."],
+    "fr": ["Brave sans extras", "Désactive dans Brave le chat IA, les actualités, les récompenses, Talk, le VPN et le portefeuille. Brave devient un navigateur simple."],
+    "de": ["Brave ohne Extras", "Schaltet in Brave den KI-Chat, News, Rewards, Talk, VPN und die Wallet ab. Brave wird zu einem schlichten Browser."],
+    "it": ["Brave senza extra", "Disattiva in Brave la chat IA, le notizie, le ricompense, Talk, la VPN e il portafoglio. Brave diventa un browser semplice."]
+  },
+  "navegadores.chrome-ia": {
+    "es": ["Chrome sin IA", "Apaga en Chrome las funciones de IA: Gemini, modo IA, ayuda para escribir, temas generados y comparar pestañas. Chrome queda sin asistentes de IA."],
+    "en": ["Chrome without AI", "Turns off Chrome’s AI features: Gemini, AI mode, help me write, generated themes and tab compare. Chrome is left without AI helpers."],
+    "pt": ["Chrome sem IA", "Desliga no Chrome os recursos de IA: Gemini, modo IA, ajuda para escrever, temas gerados e comparar guias. O Chrome fica sem assistentes de IA."],
+    "qu": ["Chrome mana IA", "Chromepi IA ruraykunata wañuchin: Gemini, IA modo, qillqaypaq yanapay, hina ruwasqa temakuna, pestañakunata tupachiy. Chromeqa IA yanapaqkunayuq mana qhipan."],
+    "fr": ["Chrome sans IA", "Désactive dans Chrome les fonctions d’IA : Gemini, mode IA, aide à la rédaction, thèmes générés et comparaison d’onglets. Chrome n’a plus d’assistants IA."],
+    "de": ["Chrome ohne KI", "Schaltet in Chrome die KI-Funktionen ab: Gemini, KI-Modus, Schreibhilfe, generierte Designs und Tab-Vergleich. Chrome hat keine KI-Assistenten mehr."],
+    "it": ["Chrome senza IA", "Disattiva in Chrome le funzioni IA: Gemini, modalità IA, aiuto alla scrittura, temi generati e confronto schede. Chrome resta senza assistenti IA."]
+  },
+  "cat.sistema": {
+    "es": ["Sistema", "Interruptores de comodidad y mantenimiento de todo Windows."],
+    "en": ["System", "System-wide comfort and maintenance switches."],
+    "pt": ["Sistema", "Interruptores de conforto e manutenção para todo o Windows."],
+    "qu": ["Sistema", "Tukuy Windowspa allin kay, waqaychay chaninchaykuna."],
+    "fr": ["Système", "Réglages de confort et de maintenance pour tout Windows."],
+    "de": ["System", "Komfort- und Wartungsschalter für ganz Windows."],
+    "it": ["Sistema", "Interruttori di comfort e manutenzione per tutto Windows."]
+  },
+  "cat.navegadores": {
+    "es": ["Otros navegadores", "Políticas para Brave y Chrome."],
+    "en": ["Other browsers", "Policies for Brave and Chrome."],
+    "pt": ["Outros navegadores", "Políticas para Brave e Chrome."],
+    "qu": ["Huk navegadorkuna", "Braveman Chromeman kamachikuykuna."],
+    "fr": ["Autres navigateurs", "Stratégies pour Brave et Chrome."],
+    "de": ["Andere Browser", "Richtlinien für Brave und Chrome."],
+    "it": ["Altri browser", "Criteri per Brave e Chrome."]
+  }
+}

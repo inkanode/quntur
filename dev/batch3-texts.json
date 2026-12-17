@@ -1,0 +1,92 @@
+{
+  "apps.servicios-sin-uso": {
+    "es": ["Servicios sin uso", "Desactiva el gestor de mapas sin conexión, el modo demostración de tienda y el uso compartido en red del Reproductor de Windows Media."],
+    "en": ["Unused services", "Turns off the offline maps manager, the retail demo mode and Windows Media Player network sharing."],
+    "pt": ["Serviços sem uso", "Desativa o gerenciador de mapas offline, o modo de demonstração de loja e o compartilhamento em rede do Windows Media Player."],
+    "qu": ["Mana llamk’aq servicios", "Mana internetwan mapakuna kamachiqta, tienda demostración modota, Windows Media Player red compartiytawan wañuchin."],
+    "fr": ["Services inutilisés", "Désactive le gestionnaire de cartes hors connexion, le mode démo en magasin et le partage réseau du Lecteur Windows Media."],
+    "de": ["Ungenutzte Dienste", "Deaktiviert den Offlinekarten-Manager, den Einzelhandels-Demomodus und die Netzwerkfreigabe des Windows Media Players."],
+    "it": ["Servizi inutilizzati", "Disattiva la gestione delle mappe offline, la modalità demo per negozi e la condivisione in rete di Windows Media Player."]
+  },
+  "apps.fax": {
+    "es": ["Servicio de Fax", "Desactiva el servicio de Fax. Déjalo activo si envías o recibes faxes desde la PC."],
+    "en": ["Fax service", "Turns off the Fax service. Leave it on if you send or receive faxes from this PC."],
+    "pt": ["Serviço de Fax", "Desativa o serviço de Fax. Deixe-o ativo se você envia ou recebe faxes pelo PC."],
+    "qu": ["Fax servicio", "Fax servicio wañuchin. PCmanta faxkunata kachaspa chaskispa chayqa, ama wañuchiychu."],
+    "fr": ["Service de télécopie", "Désactive le service de télécopie. Laissez-le actif si vous envoyez ou recevez des fax depuis ce PC."],
+    "de": ["Faxdienst", "Deaktiviert den Faxdienst. Lassen Sie ihn an, wenn Sie Faxe von diesem PC senden oder empfangen."],
+    "it": ["Servizio Fax", "Disattiva il servizio Fax. Lascialo attivo se invii o ricevi fax da questo PC."]
+  },
+  "edge.game-assist": {
+    "es": ["Edge Game Assist", "Quita el navegador superpuesto de Edge para juegos. No se puede reinstalar desde Quntur."],
+    "en": ["Edge Game Assist", "Removes Edge’s in-game overlay browser. Quntur cannot reinstall it."],
+    "pt": ["Edge Game Assist", "Remove o navegador sobreposto do Edge para jogos. O Quntur não pode reinstalá-lo."],
+    "qu": ["Edge Game Assist", "Pukllaykunapa hawanpi Edge navegadorta qichun. Quntur manam kutichiyta atinchu."],
+    "fr": ["Edge Game Assist", "Supprime le navigateur en superposition d’Edge pour les jeux. Quntur ne peut pas le réinstaller."],
+    "de": ["Edge Game Assist", "Entfernt den Edge-Overlay-Browser für Spiele. Quntur kann ihn nicht neu installieren."],
+    "it": ["Edge Game Assist", "Rimuove il browser in sovrimpressione di Edge per i giochi. Quntur non può reinstallarlo."]
+  },
+  "privacidad.portapapeles": {
+    "es": ["Portapapeles entre dispositivos", "Lo que copias no se sincroniza con tu cuenta Microsoft. El historial local (Windows+V) sigue funcionando."],
+    "en": ["Cross-device clipboard", "What you copy is not synced through your Microsoft account. Local history (Windows+V) still works."],
+    "pt": ["Área de transferência entre dispositivos", "O que você copia não é sincronizado com sua conta Microsoft. O histórico local (Windows+V) continua funcionando."],
+    "qu": ["Dispositivokuna chawpi portapapeles", "Copiasqaykiqa Microsoft cuentaykiwan mana sincronizakunchu. Kaypi historial (Windows+V) llamk’allanpuni."],
+    "fr": ["Presse-papiers entre appareils", "Ce que vous copiez n’est pas synchronisé via votre compte Microsoft. L’historique local (Windows+V) fonctionne toujours."],
+    "de": ["Geräteübergreifende Zwischenablage", "Kopiertes wird nicht über Ihr Microsoft-Konto synchronisiert. Der lokale Verlauf (Windows+V) funktioniert weiter."],
+    "it": ["Appunti tra dispositivi", "Ciò che copi non viene sincronizzato con il tuo account Microsoft. La cronologia locale (Windows+V) continua a funzionare."]
+  },
+  "hardware.hibernacion": {
+    "es": ["Hibernación", "Apaga la hibernación y borra hiberfil.sys, que ocupa varios GB. También apaga el inicio rápido; en portátiles ya no hiberna con batería baja."],
+    "en": ["Hibernation", "Turns off hibernation and deletes hiberfil.sys, which takes several GB. It also turns off fast startup; laptops no longer hibernate on low battery."],
+    "pt": ["Hibernação", "Desativa a hibernação e apaga o hiberfil.sys, que ocupa vários GB. Também desativa a inicialização rápida; notebooks não hibernam mais com bateria baixa."],
+    "qu": ["Hibernación", "Hibernaciónta wañuchin, hiberfil.sys nisqatapas qichun (achka GB hap’in). Usqhay qallariytapas wañuchin; laptopkunaqa pisi bateríawan manaña hibernanchu."],
+    "fr": ["Mise en veille prolongée", "Désactive la mise en veille prolongée et supprime hiberfil.sys, qui occupe plusieurs Go. Désactive aussi le démarrage rapide ; les portables ne s’y mettent plus en batterie faible."],
+    "de": ["Ruhezustand", "Schaltet den Ruhezustand aus und löscht hiberfil.sys, die mehrere GB belegt. Schaltet auch den Schnellstart aus; Laptops wechseln bei schwachem Akku nicht mehr in den Ruhezustand."],
+    "it": ["Ibernazione", "Disattiva l’ibernazione ed elimina hiberfil.sys, che occupa diversi GB. Disattiva anche l’avvio rapido; i portatili non vanno più in ibernazione con batteria scarica."]
+  },
+  "interfaz.explorer-inicio": {
+    "es": ["Panel del Explorador sin Inicio", "Quita «Inicio» del panel de navegación del Explorador."],
+    "en": ["Explorer pane without Home", "Removes Home from the File Explorer navigation pane."],
+    "pt": ["Painel do Explorador sem Início", "Remove o Início do painel de navegação do Explorador de Arquivos."],
+    "qu": ["Explorador panel mana Qallariyniyuq", "Explorador navegación panelmanta «Qallariy» nisqata qichun."],
+    "fr": ["Volet de l’Explorateur sans Accueil", "Retire Accueil du volet de navigation de l’Explorateur de fichiers."],
+    "de": ["Explorer-Bereich ohne Startseite", "Entfernt „Startseite“ aus dem Navigationsbereich des Explorers."],
+    "it": ["Riquadro di Esplora file senza Home", "Rimuove Home dal riquadro di spostamento di Esplora file."]
+  },
+  "interfaz.inicio-nube": {
+    "es": ["Inicio sin archivos de la nube", "El Inicio del Explorador deja de mostrar archivos de Office.com y de tu cuenta Microsoft."],
+    "en": ["Home without cloud files", "File Explorer Home stops showing files from Office.com and your Microsoft account."],
+    "pt": ["Início sem arquivos da nuvem", "O Início do Explorador deixa de mostrar arquivos do Office.com e da sua conta Microsoft."],
+    "qu": ["Qallariy mana phuyu archivoyuq", "Explorador Qallariyninqa manaña Office.commanta, Microsoft cuentaykimanta archivokunata rikuchinchu."],
+    "fr": ["Accueil sans fichiers cloud", "L’Accueil de l’Explorateur n’affiche plus les fichiers d’Office.com et de votre compte Microsoft."],
+    "de": ["Startseite ohne Clouddateien", "Die Explorer-Startseite zeigt keine Dateien von Office.com und Ihrem Microsoft-Konto mehr."],
+    "it": ["Home senza file del cloud", "La Home di Esplora file non mostra più i file di Office.com e del tuo account Microsoft."]
+  },
+  "interfaz.unidades-duplicadas": {
+    "es": ["Sin unidades extraíbles duplicadas", "Las memorias USB salen solo bajo Este equipo y no otra vez sueltas en el panel del Explorador."],
+    "en": ["No duplicate removable drives", "USB drives show only under This PC, not again on their own in the Explorer pane."],
+    "pt": ["Sem unidades removíveis duplicadas", "Os pendrives aparecem só em Este Computador, não de novo soltos no painel do Explorador."],
+    "qu": ["Mana iskay kuti unidades extraíbles", "USB memoriakunaqa Kay equipo ukhullapi rikhurin, manam Explorador panelpi huktawan."],
+    "fr": ["Pas de lecteurs amovibles en double", "Les clés USB n’apparaissent que sous Ce PC, plus une seconde fois dans le volet de l’Explorateur."],
+    "de": ["Keine doppelten Wechseldatenträger", "USB-Sticks erscheinen nur unter „Dieser PC“, nicht noch einmal einzeln im Explorer-Bereich."],
+    "it": ["Niente unità rimovibili doppie", "Le chiavette USB compaiono solo sotto Questo PC, non di nuovo da sole nel riquadro di Esplora file."]
+  },
+  "interfaz.mouse-precision": {
+    "es": ["Sin aceleración del mouse", "Apaga «Mejorar precisión del puntero»: el cursor se mueve lo mismo que la mano. Se aplica al volver a iniciar sesión."],
+    "en": ["No mouse acceleration", "Turns off Enhance pointer precision: the cursor moves exactly as your hand does. Applies at next sign-in."],
+    "pt": ["Sem aceleração do mouse", "Desativa Aprimorar precisão do ponteiro: o cursor se move igual à sua mão. Vale no próximo login."],
+    "qu": ["Mana mouse usqhachiyniyuq", "«Puntero precisión allinchay» wañuchin: cursorqa makiykiman kaqllatam kuyun. Kutimpuni yaykuptiyki llamk’an."],
+    "fr": ["Sans accélération de la souris", "Désactive « Améliorer la précision du pointeur » : le curseur suit exactement votre main. S’applique à la prochaine connexion."],
+    "de": ["Keine Mausbeschleunigung", "Schaltet „Zeigerbeschleunigung verbessern“ aus: Der Zeiger folgt genau Ihrer Hand. Gilt ab der nächsten Anmeldung."],
+    "it": ["Senza accelerazione del mouse", "Disattiva «Aumenta precisione puntatore»: il cursore si muove come la mano. Vale dal prossimo accesso."]
+  },
+  "interfaz.sticky-keys": {
+    "es": ["Sin aviso de Teclas especiales", "Pulsar Mayús cinco veces ya no abre el aviso de Teclas especiales. Se aplica al volver a iniciar sesión."],
+    "en": ["No Sticky Keys prompt", "Pressing Shift five times no longer opens the Sticky Keys prompt. Applies at next sign-in."],
+    "pt": ["Sem aviso de Teclas de Aderência", "Apertar Shift cinco vezes não abre mais o aviso de Teclas de Aderência. Vale no próximo login."],
+    "qu": ["Mana Teclas especiales willakuyniyuq", "Shift pichqa kutita ñit’ispaqa manaña Teclas especiales willakuyta kicharinchu. Kutimpuni yaykuptiyki llamk’an."],
+    "fr": ["Sans invite des touches rémanentes", "Appuyer cinq fois sur Maj n’ouvre plus l’invite des touches rémanentes. S’applique à la prochaine connexion."],
+    "de": ["Keine Einrastfunktion-Abfrage", "Fünfmal Umschalt drücken öffnet die Einrastfunktion-Abfrage nicht mehr. Gilt ab der nächsten Anmeldung."],
+    "it": ["Nessun avviso Tasti permanenti", "Premere Maiusc cinque volte non apre più l’avviso dei Tasti permanenti. Vale dal prossimo accesso."]
+  }
+}

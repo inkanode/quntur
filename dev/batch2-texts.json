@@ -1,0 +1,254 @@
+{
+  "cat.interfaz": {
+    "es": ["Interfaz", "Barra de tareas, Explorador y menús a tu gusto"],
+    "en": ["Interface", "Taskbar, File Explorer and menus your way"],
+    "pt": ["Interface", "Barra de tarefas, Explorador e menus do seu jeito"],
+    "qu": ["Rikuchiy", "Tareakuna barra, Explorador, menukunapas munasqaykiman hina"],
+    "fr": ["Interface", "Barre des tâches, Explorateur et menus à votre goût"],
+    "de": ["Oberfläche", "Taskleiste, Explorer und Menüs nach Wunsch"],
+    "it": ["Interfaccia", "Barra delle applicazioni, Esplora file e menu a modo tuo"]
+  },
+  "apps.3d-realidad": {
+    "es": ["3D y Realidad mixta", "Quita 3D Builder, Visor 3D, Print 3D y el Portal de Realidad mixta, que Microsoft ya dejó de mantener."],
+    "en": ["3D and Mixed Reality", "Removes 3D Builder, 3D Viewer, Print 3D and the Mixed Reality Portal, which Microsoft no longer maintains."],
+    "pt": ["3D e Realidade Misturada", "Remove o 3D Builder, o Visualizador 3D, o Print 3D e o Portal de Realidade Misturada, que a Microsoft já não mantém."],
+    "qu": ["3D, Realidad mixtawan", "3D Builder, Visor 3D, Print 3D, Realidad mixta Portaltawan qichun; Microsoft manañam paykunata qhawanchu."],
+    "fr": ["3D et Réalité mixte", "Supprime 3D Builder, la Visionneuse 3D, Print 3D et le Portail de réalité mixte, que Microsoft ne maintient plus."],
+    "de": ["3D und Mixed Reality", "Entfernt 3D Builder, 3D-Viewer, Print 3D und das Mixed Reality-Portal, die Microsoft nicht mehr pflegt."],
+    "it": ["3D e Realtà mista", "Rimuove 3D Builder, Visualizzatore 3D, Print 3D e il Portale realtà mista, che Microsoft non aggiorna più."]
+  },
+  "apps.bing-extra": {
+    "es": ["Apps de Bing adicionales", "Quita las apps de Bing Finanzas (MSN Money), Comida, Salud, Deportes, Traductor y Viajes."],
+    "en": ["Extra Bing apps", "Removes the Bing Finance (MSN Money), Food, Health, Sports, Translator and Travel apps."],
+    "pt": ["Apps extras do Bing", "Remove os apps Bing Finanças (MSN Money), Comida, Saúde, Esportes, Tradutor e Viagens."],
+    "qu": ["Aswan Bing appkuna", "Bingpa Qullqi (MSN Money), Mikuy, Qhali kay, Pukllay, Tikray, Puriy appninkunata qichun."],
+    "fr": ["Applications Bing supplémentaires", "Supprime les applications Bing Finance (MSN Money), Cuisine, Santé, Sports, Traducteur et Voyages."],
+    "de": ["Weitere Bing-Apps", "Entfernt die Bing-Apps Finanzen (MSN Money), Essen, Gesundheit, Sport, Übersetzer und Reisen."],
+    "it": ["App Bing aggiuntive", "Rimuove le app Bing Finanza (MSN Money), Cucina, Salute, Sport, Traduttore e Viaggi."]
+  },
+  "apps.skype-mensajes": {
+    "es": ["Skype, Mensajes y Cartera", "Quita Skype, Mensajes, Planes móviles y Cartera, apps antiguas de Microsoft. Skype cerró en 2025."],
+    "en": ["Skype, Messaging and Wallet", "Removes Skype, Messaging, Mobile Plans and Wallet, old Microsoft apps. Skype shut down in 2025."],
+    "pt": ["Skype, Mensagens e Carteira", "Remove Skype, Mensagens, Planos Móveis e Carteira, apps antigos da Microsoft. O Skype foi encerrado em 2025."],
+    "qu": ["Skype, Willanakuykuna, Qullqi waqaychana", "Skype, Willanakuykuna, Planes móviles, Qullqi waqaychana, Microsoftpa mawk'a appninkunata qichun. Skype 2025 watapim tukurqan."],
+    "fr": ["Skype, Messages et Portefeuille", "Supprime Skype, Messages, Forfaits mobiles et Portefeuille, d’anciennes applications Microsoft. Skype a fermé en 2025."],
+    "de": ["Skype, Nachrichten und Wallet", "Entfernt Skype, Nachrichten, Mobilfunktarife und Wallet, alte Microsoft-Apps. Skype wurde 2025 eingestellt."],
+    "it": ["Skype, Messaggi e Portafoglio", "Rimuove Skype, Messaggi, Piani dati mobili e Portafoglio, vecchie app di Microsoft. Skype ha chiuso nel 2025."]
+  },
+  "apps.notas-office-extra": {
+    "es": ["Notas, OneNote, Sway y Power BI", "Quita Notas rápidas, Journal, OneNote para Windows 10, Sway, Power BI y el aviso de Office. Si usas Notas rápidas, déjalo."],
+    "en": ["Notes, OneNote, Sway and Power BI", "Removes Sticky Notes, Journal, OneNote for Windows 10, Sway, Power BI and the Office notification helper. Skip it if you use Sticky Notes."],
+    "pt": ["Notas, OneNote, Sway e Power BI", "Remove Notas Autoadesivas, Journal, OneNote para Windows 10, Sway, Power BI e o aviso do Office. Se você usa Notas Autoadesivas, deixe como está."],
+    "qu": ["Willakuykuna, OneNote, Sway, Power BIwan", "Notas rápidas, Journal, Windows 10paq OneNote, Sway, Power BI, Officepa willakuyninta qichun. Notas rápidasta llamk'achispaqa ama kayta akllaychu."],
+    "fr": ["Pense-bêtes, OneNote, Sway et Power BI", "Supprime Pense-bêtes, Journal, OneNote pour Windows 10, Sway, Power BI et l’assistant de notifications Office. Si vous utilisez Pense-bêtes, ne l’activez pas."],
+    "de": ["Kurznotizen, OneNote, Sway und Power BI", "Entfernt Kurznotizen, Journal, OneNote für Windows 10, Sway, Power BI und den Office-Benachrichtigungshelfer. Wer Kurznotizen nutzt, lässt es aus."],
+    "it": ["Sticky Notes, OneNote, Sway e Power BI", "Rimuove Sticky Notes, Journal, OneNote per Windows 10, Sway, Power BI e l’helper delle notifiche di Office. Se usi Sticky Notes, lascialo spento."]
+  },
+  "apps.utilidades-extra": {
+    "es": ["Reloj, Grabadora de sonido y Cámara", "Quita las apps Reloj (alarmas y temporizador), Grabadora de sonido y Cámara. Las apps de videollamada siguen usando la cámara."],
+    "en": ["Clock, Sound Recorder and Camera", "Removes the Clock (alarms and timers), Sound Recorder and Camera apps. Video call apps can still use your webcam."],
+    "pt": ["Relógio, Gravador de Som e Câmera", "Remove os apps Relógio (alarmes e timers), Gravador de Som e Câmera. Apps de videochamada continuam usando a webcam."],
+    "qu": ["Pacha qhawana, Kunka waqaychana, Cámara", "Pacha qhawana (alarmakuna), Kunka waqaychana, Cámara appkunata qichun. Videollamada appkunaqa cámaratam llamk'achillanqaraq."],
+    "fr": ["Horloge, Enregistreur vocal et Caméra", "Supprime les applications Horloge (alarmes et minuteurs), Enregistreur vocal et Caméra. Les applications d’appel vidéo peuvent toujours utiliser la webcam."],
+    "de": ["Uhr, Audiorekorder und Kamera", "Entfernt die Apps Uhr (Wecker und Timer), Audiorekorder und Kamera. Videoanruf-Apps können die Webcam weiter nutzen."],
+    "it": ["Orologio, Registratore vocale e Fotocamera", "Rimuove le app Orologio (sveglie e timer), Registratore vocale e Fotocamera. Le app di videochiamata possono ancora usare la webcam."]
+  },
+  "apps.pcmanager-familia": {
+    "es": ["PC Manager, Family y Velocidad de red", "Quita Microsoft PC Manager, Microsoft Family Safety y Network Speed Test. Si controlas a tus hijos con Family Safety, déjalo."],
+    "en": ["PC Manager, Family and Network Speed", "Removes Microsoft PC Manager, Microsoft Family Safety and Network Speed Test. Skip it if you use Family Safety for your kids."],
+    "pt": ["PC Manager, Family e Velocidade da Rede", "Remove Microsoft PC Manager, Microsoft Family Safety e Network Speed Test. Se você usa o Family Safety com seus filhos, deixe como está."],
+    "qu": ["PC Manager, Family, Red utqaywan", "Microsoft PC Manager, Microsoft Family Safety, Network Speed Testtawan qichun. Wawaykikunata Family Safetywan qhawaspaqa ama kayta akllaychu."],
+    "fr": ["PC Manager, Family et Vitesse réseau", "Supprime Microsoft PC Manager, Microsoft Family Safety et Network Speed Test. Si vous utilisez Family Safety pour vos enfants, ne l’activez pas."],
+    "de": ["PC Manager, Family und Netzwerkgeschwindigkeit", "Entfernt Microsoft PC Manager, Microsoft Family Safety und Network Speed Test. Wer Family Safety für die Kinder nutzt, lässt es aus."],
+    "it": ["PC Manager, Family e Velocità di rete", "Rimuove Microsoft PC Manager, Microsoft Family Safety e Network Speed Test. Se usi Family Safety per i tuoi figli, lascialo spento."]
+  },
+  "apps.windows365-rdp": {
+    "es": ["Windows App, Escritorio remoto y Whiteboard", "Quita Windows App (Windows 365), la app antigua de Escritorio remoto y Microsoft Whiteboard. La Conexión a Escritorio remoto clásica (mstsc) se queda."],
+    "en": ["Windows App, Remote Desktop and Whiteboard", "Removes Windows App (Windows 365), the old Remote Desktop app and Microsoft Whiteboard. The classic Remote Desktop Connection (mstsc) stays."],
+    "pt": ["Windows App, Área de Trabalho Remota e Whiteboard", "Remove o Windows App (Windows 365), o app antigo de Área de Trabalho Remota e o Microsoft Whiteboard. A Conexão de Área de Trabalho Remota clássica (mstsc) continua."],
+    "qu": ["Windows App, Escritorio remoto, Whiteboardwan", "Windows App (Windows 365), mawk'a Escritorio remoto appta, Microsoft Whiteboardtawan qichun. Ñawpa Escritorio remoto (mstsc) kanraqmi."],
+    "fr": ["Windows App, Bureau à distance et Whiteboard", "Supprime Windows App (Windows 365), l’ancienne application Bureau à distance et Microsoft Whiteboard. La Connexion Bureau à distance classique (mstsc) reste."],
+    "de": ["Windows App, Remotedesktop und Whiteboard", "Entfernt Windows App (Windows 365), die alte Remotedesktop-App und Microsoft Whiteboard. Die klassische Remotedesktopverbindung (mstsc) bleibt."],
+    "it": ["Windows App, Desktop remoto e Whiteboard", "Rimuove Windows App (Windows 365), la vecchia app Desktop remoto e Microsoft Whiteboard. La Connessione Desktop remoto classica (mstsc) resta."]
+  },
+  "apps.patrocinadas": {
+    "es": ["Apps patrocinadas", "Quita las apps de terceros que Windows instala como publicidad: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo y Flipboard, aunque las hayas instalado tú."],
+    "en": ["Sponsored apps", "Removes the third-party apps Windows installs as ads: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo and Flipboard, even if you installed them yourself."],
+    "pt": ["Apps patrocinados", "Remove os apps de terceiros que o Windows instala como publicidade: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo e Flipboard, mesmo que você mesmo os tenha instalado."],
+    "qu": ["Patrocinasqa appkuna", "Windows willakuypaq churasqan hawa appkunata qichun: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo, Flipboard; qampuni churarqanki chaypas."],
+    "fr": ["Applications sponsorisées", "Supprime les applications tierces que Windows installe à titre publicitaire : Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo et Flipboard, même si vous les avez installées vous-même."],
+    "de": ["Gesponserte Apps", "Entfernt die Drittanbieter-Apps, die Windows als Werbung installiert: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo und Flipboard, auch selbst installierte."],
+    "it": ["App sponsorizzate", "Rimuove le app di terze parti che Windows installa come pubblicità: Amazon, Prime Video, Netflix, Spotify, TikTok, Instagram, Facebook, LinkedIn, Disney+, Candy Crush, Bubble Witch, Duolingo e Flipboard, anche se le hai installate tu."]
+  },
+  "apps.teams-bloqueo": {
+    "es": ["Bloquear la reinstalación de Teams", "Impide que Windows vuelva a instalar Teams por su cuenta después de quitarlo."],
+    "en": ["Block Teams reinstall", "Stops Windows from reinstalling Teams on its own after you remove it."],
+    "pt": ["Bloquear a reinstalação do Teams", "Impede que o Windows reinstale o Teams por conta própria depois que você o remove."],
+    "qu": ["Teams kutimuyta harkay", "Teams qichusqa kaptin, Windows manañam kikillanmanta kutichinqachu."],
+    "fr": ["Bloquer la réinstallation de Teams", "Empêche Windows de réinstaller Teams tout seul après sa suppression."],
+    "de": ["Neuinstallation von Teams blockieren", "Verhindert, dass Windows Teams nach dem Entfernen von selbst wieder installiert."],
+    "it": ["Bloccare la reinstallazione di Teams", "Impedisce a Windows di reinstallare Teams da solo dopo che l’hai rimosso."]
+  },
+  "xbox.dvr": {
+    "es": ["Grabación en segundo plano (Game DVR)", "Deja de grabar en segundo plano mientras juegas, lo que libera algo de rendimiento. Ya no podrás guardar clips con la Game Bar."],
+    "en": ["Background recording (Game DVR)", "Stops recording in the background while you play, which frees up some performance. You can no longer save clips with Game Bar."],
+    "pt": ["Gravação em segundo plano (Game DVR)", "Para de gravar em segundo plano enquanto você joga, liberando um pouco de desempenho. Você não poderá mais salvar clipes com a Game Bar."],
+    "qu": ["Pakallapi waqaychay (Game DVR)", "Pukllachkaptiyki manañam pakallapi waqaychanchu, chaywan equipo aswan utqaylla rin. Game Barwanqa manañam clipkunata waqaychayta atinkichu."],
+    "fr": ["Enregistrement en arrière-plan (Game DVR)", "Arrête l’enregistrement en arrière-plan pendant que vous jouez, ce qui libère un peu de performances. Vous ne pourrez plus enregistrer de clips avec la Game Bar."],
+    "de": ["Hintergrundaufnahme (Game DVR)", "Beendet die Aufnahme im Hintergrund beim Spielen und spart so etwas Leistung. Clips lassen sich danach nicht mehr mit der Game Bar speichern."],
+    "it": ["Registrazione in background (Game DVR)", "Smette di registrare in background mentre giochi, liberando un po’ di prestazioni. Non potrai più salvare clip con la Game Bar."]
+  },
+  "xbox.barra-avisos": {
+    "es": ["Avisos de la Game Bar", "La Game Bar deja de mostrar su panel de bienvenida y sus consejos al abrir un juego."],
+    "en": ["Game Bar tips", "Game Bar stops showing its welcome panel and tips when you open a game."],
+    "pt": ["Avisos da Game Bar", "A Game Bar deixa de mostrar o painel de boas-vindas e as dicas ao abrir um jogo."],
+    "qu": ["Game Barpa willakuyninkuna", "Pukllayta kichaptiyki, Game Bar manañam napaykuy panelninta nitaq yuyaychayninkunata rikuchinchu."],
+    "fr": ["Astuces de la Game Bar", "La Game Bar cesse d’afficher son panneau d’accueil et ses astuces à l’ouverture d’un jeu."],
+    "de": ["Game Bar-Hinweise", "Die Game Bar zeigt beim Start eines Spiels kein Willkommensfenster und keine Tipps mehr."],
+    "it": ["Suggerimenti della Game Bar", "La Game Bar smette di mostrare il pannello di benvenuto e i suggerimenti quando apri un gioco."]
+  },
+  "xbox.apps-extra": {
+    "es": ["Xbox antiguo", "Quita Xbox Console Companion y la superposición antigua de Xbox, ya reemplazadas por la app Xbox y la Game Bar actuales. No toca lo que piden los juegos."],
+    "en": ["Legacy Xbox", "Removes Xbox Console Companion and the old Xbox overlay, already replaced by today's Xbox app and Game Bar. It does not touch what games need."],
+    "pt": ["Xbox antigo", "Remove o Xbox Console Companion e a sobreposição antiga do Xbox, já substituídos pelo app Xbox e pela Game Bar atuais. Não mexe no que os jogos precisam."],
+    "qu": ["Mawk'a Xbox", "Xbox Console Companionta, mawk'a Xbox superposicióntawan qichun; kunanqa Xbox appwan Game Barwanmi rantinku. Pukllaykunap munasqanta manam llamiykunchu."],
+    "fr": ["Xbox héritée", "Supprime Xbox Console Companion et l’ancienne superposition Xbox, déjà remplacées par l’application Xbox et la Game Bar actuelles. Ne touche pas à ce dont les jeux ont besoin."],
+    "de": ["Alte Xbox-Apps", "Entfernt Xbox Console Companion und das alte Xbox-Overlay, die durch die aktuelle Xbox-App und die Game Bar ersetzt wurden. Was Spiele brauchen, bleibt unberührt."],
+    "it": ["Xbox legacy", "Rimuove Xbox Console Companion e la vecchia sovrimpressione Xbox, già sostituite dall’app Xbox e dalla Game Bar attuali. Non tocca ciò che serve ai giochi."]
+  },
+  "hardware.inicio-rapido": {
+    "es": ["Inicio rápido", "Al apagar, Windows se cierra del todo en vez de hibernar a medias. Arranca unos segundos más lento, pero evita problemas con controladores, actualizaciones y arranque dual."],
+    "en": ["Fast Startup", "When you shut down, Windows closes fully instead of half-hibernating. It boots a few seconds slower but avoids trouble with drivers, updates and dual boot."],
+    "pt": ["Inicialização rápida", "Ao desligar, o Windows fecha por completo em vez de hibernar pela metade. Liga alguns segundos mais devagar, mas evita problemas com drivers, atualizações e dual boot."],
+    "qu": ["Utqay qallariy", "Wañuchiptiyki, Windows llapanta wichqakun, manam kuskanllatachu puñun. Huk iskay segundo aswan qhipa qallarin, ichaqa controladorkunawan, musuqyachiykunawan, iskay sistemawan sasachakuykunata harkan."],
+    "fr": ["Démarrage rapide", "À l’arrêt, Windows se ferme complètement au lieu de se mettre en demi-veille prolongée. Le démarrage prend quelques secondes de plus, mais évite des problèmes de pilotes, de mises à jour et de double démarrage."],
+    "de": ["Schnellstart", "Beim Herunterfahren beendet sich Windows vollständig, statt halb in den Ruhezustand zu gehen. Der Start dauert ein paar Sekunden länger, vermeidet aber Probleme mit Treibern, Updates und Dualboot."],
+    "it": ["Avvio rapido", "Allo spegnimento Windows si chiude del tutto invece di andare in mezza ibernazione. Si avvia qualche secondo più lentamente, ma evita problemi con driver, aggiornamenti e dual boot."]
+  },
+  "hardware.wpbt": {
+    "es": ["Programas del firmware (WPBT)", "Impide que el firmware de la placa instale programas del fabricante en Windows sin preguntarte cada vez que arranca."],
+    "en": ["Firmware programs (WPBT)", "Stops the motherboard firmware from installing manufacturer programs into Windows without asking every time it boots."],
+    "pt": ["Programas do firmware (WPBT)", "Impede que o firmware da placa-mãe instale programas do fabricante no Windows sem perguntar a cada inicialização."],
+    "qu": ["Firmwarepa programankuna (WPBT)", "Placapa firmwarenqa manañam ruraqpa programankunata Windowsman churanqachu mana tapuspa, sapa qallariptin."],
+    "fr": ["Programmes du micrologiciel (WPBT)", "Empêche le micrologiciel de la carte mère d’installer des programmes du fabricant dans Windows sans demander, à chaque démarrage."],
+    "de": ["Firmware-Programme (WPBT)", "Verhindert, dass die Mainboard-Firmware bei jedem Start ungefragt Herstellerprogramme in Windows installiert."],
+    "it": ["Programmi del firmware (WPBT)", "Impedisce al firmware della scheda madre di installare programmi del produttore in Windows senza chiedere, a ogni avvio."]
+  },
+  "hardware.metadatos": {
+    "es": ["Datos de dispositivos desde internet", "Windows deja de descargar íconos y descripciones de tus dispositivos desde internet. Los controladores se siguen instalando."],
+    "en": ["Device info from the internet", "Windows stops downloading icons and descriptions of your devices from the internet. Drivers still install."],
+    "pt": ["Dados de dispositivos da internet", "O Windows deixa de baixar ícones e descrições dos seus dispositivos da internet. Os drivers continuam sendo instalados."],
+    "qu": ["Internetmanta dispositivokunap willakuynin", "Windows manañam dispositivoykikunap iconninkunata, willakuyninkunatapas internetmanta uraykachinchu. Controladorkunaqa churakullanmi."],
+    "fr": ["Infos des périphériques depuis internet", "Windows cesse de télécharger depuis internet les icônes et descriptions de vos périphériques. Les pilotes s’installent toujours."],
+    "de": ["Geräteinfos aus dem Internet", "Windows lädt keine Symbole und Beschreibungen Ihrer Geräte mehr aus dem Internet. Treiber werden weiterhin installiert."],
+    "it": ["Info dispositivi da internet", "Windows smette di scaricare da internet icone e descrizioni dei tuoi dispositivi. I driver si installano comunque."]
+  },
+  "hardware.sleepstudy": {
+    "es": ["Diagnóstico de eficiencia energética", "Apaga la tarea que analiza en segundo plano el consumo de energía del equipo y genera informes."],
+    "en": ["Power efficiency diagnostics", "Turns off the background task that analyzes your PC's power use and builds reports."],
+    "pt": ["Diagnóstico de eficiência energética", "Desliga a tarefa que analisa em segundo plano o consumo de energia do computador e gera relatórios."],
+    "qu": ["Kallpa mikuy diagnóstico", "Pakallapi equipop kallpa mikuyninta qhawaq, willakuykunata ruraq tareata wañuchin."],
+    "fr": ["Diagnostic d’efficacité énergétique", "Désactive la tâche qui analyse en arrière-plan la consommation d’énergie du PC et génère des rapports."],
+    "de": ["Energieeffizienz-Diagnose", "Schaltet die Aufgabe ab, die im Hintergrund den Stromverbrauch des PCs analysiert und Berichte erstellt."],
+    "it": ["Diagnostica dell’efficienza energetica", "Disattiva l’attività che analizza in background il consumo energetico del PC e genera rapporti."]
+  },
+  "interfaz.chat": {
+    "es": ["Chat y Reunirse ahora", "Quita los botones de Chat y Reunirse ahora de la barra de tareas."],
+    "en": ["Chat and Meet Now", "Removes the Chat and Meet Now buttons from the taskbar."],
+    "pt": ["Chat e Reunir Agora", "Remove os botões Chat e Reunir Agora da barra de tarefas."],
+    "qu": ["Chat, Kunan tinkuy", "Chat, Kunan tinkuy botonkunata tareakuna barramanta qichun."],
+    "fr": ["Conversation et Conférence maintenant", "Retire les boutons Conversation et Conférence maintenant de la barre des tâches."],
+    "de": ["Chat und Jetzt besprechen", "Entfernt die Schaltflächen Chat und Jetzt besprechen aus der Taskleiste."],
+    "it": ["Chat e Riunione immediata", "Rimuove i pulsanti Chat e Riunione immediata dalla barra delle applicazioni."]
+  },
+  "interfaz.barra-botones": {
+    "es": ["Sin Buscar ni Vista de tareas en la barra", "Oculta el cuadro de búsqueda y el botón Vista de tareas de la barra de tareas. Puedes seguir buscando con la tecla Windows."],
+    "en": ["No Search or Task View on the taskbar", "Hides the search box and the Task View button on the taskbar. You can still search with the Windows key."],
+    "pt": ["Sem Pesquisa nem Visão de Tarefas na barra", "Oculta a caixa de pesquisa e o botão Visão de Tarefas da barra de tarefas. Você ainda pode pesquisar com a tecla Windows."],
+    "qu": ["Barrapi mana Maskaypas Tareakuna qhawaypas", "Maskana cajata, Tareakuna qhawana botontawan barramanta pakan. Windows teclawanqa maskallankiraqmi."],
+    "fr": ["Sans Recherche ni Vue des tâches dans la barre", "Masque la zone de recherche et le bouton Vue des tâches dans la barre des tâches. La touche Windows permet toujours de chercher."],
+    "de": ["Ohne Suche und Aufgabenansicht in der Taskleiste", "Blendet das Suchfeld und die Schaltfläche Aufgabenansicht in der Taskleiste aus. Suchen geht weiter mit der Windows-Taste."],
+    "it": ["Senza Cerca né Visualizzazione attività sulla barra", "Nasconde la casella di ricerca e il pulsante Visualizzazione attività dalla barra delle applicazioni. Puoi ancora cercare con il tasto Windows."]
+  },
+  "interfaz.barra-izquierda": {
+    "es": ["Barra de tareas a la izquierda", "Alinea el botón Inicio y los iconos de la barra de tareas a la izquierda, como en Windows 10."],
+    "en": ["Left-aligned taskbar", "Aligns the Start button and taskbar icons to the left, as in Windows 10."],
+    "pt": ["Barra de tarefas à esquerda", "Alinha o botão Iniciar e os ícones da barra de tarefas à esquerda, como no Windows 10."],
+    "qu": ["Lluq'i ladopi tareakuna barra", "Qallariy botonta, barrap iconninkunatapas lluq'iman churan, Windows 10 hina."],
+    "fr": ["Barre des tâches à gauche", "Aligne le bouton Démarrer et les icônes de la barre des tâches à gauche, comme dans Windows 10."],
+    "de": ["Taskleiste links", "Richtet die Start-Schaltfläche und die Taskleistensymbole links aus, wie in Windows 10."],
+    "it": ["Barra delle applicazioni a sinistra", "Allinea il pulsante Start e le icone della barra delle applicazioni a sinistra, come in Windows 10."]
+  },
+  "interfaz.finalizar-tarea": {
+    "es": ["Finalizar tarea en la barra", "Agrega «Finalizar tarea» al clic derecho de las apps en la barra de tareas, para cerrar una app colgada sin abrir el Administrador de tareas."],
+    "en": ["End task on the taskbar", "Adds “End task” to the right-click menu of apps on the taskbar, to close a frozen app without opening Task Manager."],
+    "pt": ["Finalizar tarefa na barra", "Adiciona “Finalizar tarefa” ao clique direito dos apps na barra de tarefas, para fechar um app travado sem abrir o Gerenciador de Tarefas."],
+    "qu": ["Barrapi tareata tukuchiy", "Barrapi appkunap paña clic menunman «Tareata tukuchiy» yapan, mana kuyuriq appta wichqanaykipaq, Tareakuna kamachiqta mana kichaspa."],
+    "fr": ["Fin de tâche dans la barre", "Ajoute « Fin de tâche » au clic droit des applications de la barre des tâches, pour fermer une application figée sans ouvrir le Gestionnaire des tâches."],
+    "de": ["Task beenden in der Taskleiste", "Fügt „Task beenden“ zum Rechtsklickmenü der Apps in der Taskleiste hinzu, um eine hängende App ohne Task-Manager zu schließen."],
+    "it": ["Termina attività sulla barra", "Aggiunge «Termina attività» al clic destro delle app sulla barra delle applicazioni, per chiudere un’app bloccata senza aprire Gestione attività."]
+  },
+  "interfaz.explorer-vista": {
+    "es": ["Ver extensiones y archivos ocultos", "El Explorador muestra la extensión de los archivos (.exe, .pdf) y los archivos ocultos, y abre en Este equipo. Ver la extensión ayuda a detectar archivos engañosos."],
+    "en": ["Show extensions and hidden files", "File Explorer shows file extensions (.exe, .pdf) and hidden files, and opens to This PC. Seeing the extension helps spot fake files."],
+    "pt": ["Mostrar extensões e arquivos ocultos", "O Explorador mostra a extensão dos arquivos (.exe, .pdf) e os arquivos ocultos, e abre em Este Computador. Ver a extensão ajuda a detectar arquivos falsos."],
+    "qu": ["Extensiónkunata, pakasqa archivokunata rikuchiy", "Explorador archivokunap extensiónninta (.exe, .pdf), pakasqa archivokunatapas rikuchin, Kay equipopitaq kichakun. Extensiónta rikuspa llulla archivokunata riqsinki."],
+    "fr": ["Afficher extensions et fichiers cachés", "L’Explorateur affiche l’extension des fichiers (.exe, .pdf) et les fichiers cachés, et s’ouvre sur Ce PC. Voir l’extension aide à repérer les faux fichiers."],
+    "de": ["Dateiendungen und versteckte Dateien zeigen", "Der Explorer zeigt Dateiendungen (.exe, .pdf) und versteckte Dateien und öffnet „Dieser PC“. Die Endung hilft, gefälschte Dateien zu erkennen."],
+    "it": ["Mostra estensioni e file nascosti", "Esplora file mostra l’estensione dei file (.exe, .pdf) e i file nascosti, e si apre su Questo PC. Vedere l’estensione aiuta a riconoscere i file falsi."]
+  },
+  "interfaz.ventanas": {
+    "es": ["Sin Snap Assist ni Aero Shake", "Al acoplar una ventana a un lado ya no te sugiere otras para llenar el resto, y sacudir una ventana ya no minimiza las demás."],
+    "en": ["No Snap Assist or Aero Shake", "Snapping a window to one side no longer suggests others to fill the rest, and shaking a window no longer minimizes the others."],
+    "pt": ["Sem Snap Assist nem Aero Shake", "Ao encaixar uma janela de um lado, não sugere mais outras para preencher o resto, e sacudir uma janela não minimiza mais as outras."],
+    "qu": ["Mana Snap Assistpas Aero Shakepas", "Huk ventanata huk ladoman k'askachiptiyki, manañam wakinkunata yuyaychanchu; ventanata chhapchiptiykipas manañam wakinkunata huch'uyachinchu."],
+    "fr": ["Sans Assistance d’ancrage ni Aero Shake", "Ancrer une fenêtre sur un côté ne propose plus d’autres fenêtres pour remplir le reste, et secouer une fenêtre ne réduit plus les autres."],
+    "de": ["Ohne Andock-Assistent und Aero Shake", "Beim Andocken eines Fensters werden keine weiteren Fenster mehr vorgeschlagen, und Schütteln eines Fensters minimiert die anderen nicht mehr."],
+    "it": ["Senza Snap Assist né Aero Shake", "Ancorando una finestra a un lato non ne suggerisce più altre per riempire il resto, e scuotere una finestra non riduce più a icona le altre."]
+  },
+  "interfaz.transparencia": {
+    "es": ["Sin transparencia", "Quita los efectos de transparencia de la barra de tareas, Inicio y las ventanas. Se ve más plano y pesa un poco menos en equipos modestos."],
+    "en": ["No transparency", "Turns off transparency effects on the taskbar, Start and windows. It looks flatter and is a little lighter on modest PCs."],
+    "pt": ["Sem transparência", "Desliga os efeitos de transparência da barra de tarefas, do Iniciar e das janelas. Fica mais plano e um pouco mais leve em PCs modestos."],
+    "qu": ["Mana transparenciayuq", "Tareakuna barrapi, Qallariypi, ventanakunapipas transparencia efectokunata wañuchin. Aswan llanum rikukun, pisi kallpayuq equipokunapitaq aswan llamp'um."],
+    "fr": ["Sans transparence", "Désactive les effets de transparence de la barre des tâches, de Démarrer et des fenêtres. L’affichage est plus plat et un peu plus léger sur les PC modestes."],
+    "de": ["Ohne Transparenz", "Schaltet die Transparenzeffekte in Taskleiste, Start und Fenstern ab. Wirkt flacher und spart auf schwächeren PCs etwas Leistung."],
+    "it": ["Senza trasparenza", "Disattiva gli effetti di trasparenza su barra delle applicazioni, Start e finestre. L’aspetto è più piatto e pesa un po’ meno sui PC modesti."]
+  },
+  "interfaz.navegacion-explorer": {
+    "es": ["Explorador sin Galería", "Quita Galería del panel izquierdo del Explorador."],
+    "en": ["File Explorer without Gallery", "Removes Gallery from the File Explorer navigation pane."],
+    "pt": ["Explorador sem Galeria", "Remove a Galeria do painel esquerdo do Explorador."],
+    "qu": ["Mana Galeríayuq Explorador", "Exploradorpa lluq'i panelninmanta Galeríata qichun."],
+    "fr": ["Explorateur sans Galerie", "Retire Galerie du volet de navigation de l’Explorateur."],
+    "de": ["Explorer ohne Katalog", "Entfernt „Katalog“ aus dem Navigationsbereich des Explorers."],
+    "it": ["Esplora file senza Galleria", "Rimuove Galleria dal riquadro di spostamento di Esplora file."]
+  },
+  "interfaz.explorer-detalles": {
+    "es": ["Explorador compacto y copias detalladas", "El Explorador deja menos espacio entre elementos y la ventana de copiar o mover archivos muestra siempre la velocidad y el gráfico."],
+    "en": ["Compact Explorer and detailed copies", "File Explorer leaves less space between items, and the copy or move window always shows the speed and graph."],
+    "pt": ["Explorador compacto e cópias detalhadas", "O Explorador deixa menos espaço entre os itens e a janela de copiar ou mover arquivos sempre mostra a velocidade e o gráfico."],
+    "qu": ["Huch'uy Explorador, sut'i copiakuna", "Exploradorqa elementokuna chawpipi aswan pisi sitiotam saqin; archivokunata copiaspa icha astaspa, ventanaqa sapa kutim utqayninta gráficotawan rikuchin."],
+    "fr": ["Explorateur compact et copies détaillées", "L’Explorateur réduit l’espace entre les éléments et la fenêtre de copie ou de déplacement affiche toujours la vitesse et le graphique."],
+    "de": ["Kompakter Explorer und detaillierte Kopien", "Der Explorer zeigt Elemente enger, und das Fenster zum Kopieren oder Verschieben zeigt immer Geschwindigkeit und Diagramm."],
+    "it": ["Esplora file compatto e copie dettagliate", "Esplora file riduce lo spazio tra gli elementi e la finestra di copia o spostamento mostra sempre velocità e grafico."]
+  },
+  "interfaz.pantalla-bloqueo": {
+    "es": ["Sin pantalla de bloqueo", "Al encender o bloquear el equipo va directo a la pantalla para iniciar sesión, sin la imagen previa. Tu contraseña o PIN se siguen pidiendo."],
+    "en": ["No lock screen", "When you start or lock the PC it goes straight to sign-in, without the picture screen first. Your password or PIN is still required."],
+    "pt": ["Sem tela de bloqueio", "Ao ligar ou bloquear o computador, vai direto para a tela de entrada, sem a imagem antes. A senha ou o PIN continuam sendo pedidos."],
+    "qu": ["Mana wichqana pantallayuq", "Equipota hap'ichiptiyki icha wichqaptiyki, chiqallanmanta yaykuna pantallaman rin, mana ñawpaq imagenwan. Contraseñaykita icha PINniykitaqa mañakullanmi."],
+    "fr": ["Sans écran de verrouillage", "Au démarrage ou au verrouillage, le PC va directement à l’écran de connexion, sans l’image d’abord. Le mot de passe ou le code PIN reste demandé."],
+    "de": ["Ohne Sperrbildschirm", "Beim Start oder Sperren geht der PC direkt zur Anmeldung, ohne vorheriges Bild. Kennwort oder PIN werden weiter abgefragt."],
+    "it": ["Senza schermata di blocco", "All’avvio o al blocco il PC va direttamente all’accesso, senza l’immagine prima. Password o PIN vengono comunque richiesti."]
+  },
+  "interfaz.menu-clasico": {
+    "es": ["Menú contextual clásico", "El clic derecho muestra de una vez el menú completo de Windows 10, sin pasar por «Mostrar más opciones»."],
+    "en": ["Classic context menu", "Right-click shows the full Windows 10 menu right away, without going through “Show more options”."],
+    "pt": ["Menu de contexto clássico", "O clique direito mostra de uma vez o menu completo do Windows 10, sem passar por “Mostrar mais opções”."],
+    "qu": ["Ñawpa paña clic menu", "Paña clicqa Windows 10pa hunt'asqa menunta chayllam rikuchin, mana «Aswan opcionkunata rikuchiy» nisqawan."],
+    "fr": ["Menu contextuel classique", "Le clic droit affiche directement le menu complet de Windows 10, sans passer par « Afficher plus d’options »."],
+    "de": ["Klassisches Kontextmenü", "Der Rechtsklick zeigt sofort das vollständige Menü von Windows 10, ohne Umweg über „Weitere Optionen anzeigen“."],
+    "it": ["Menu contestuale classico", "Il clic destro mostra subito il menu completo di Windows 10, senza passare da «Mostra altre opzioni»."]
+  }
+}

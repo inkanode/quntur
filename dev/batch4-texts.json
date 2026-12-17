@@ -1,0 +1,38 @@
+{
+  "apps.basicas": {
+    "es": ["Apps básicas de Windows", "Quita Fotos, Calculadora, Paint, Bloc de notas y Terminal. Elige abajo cuáles conservar; todas se reinstalan desde la Store."],
+    "en": ["Basic Windows apps", "Removes Photos, Calculator, Paint, Notepad and Terminal. Choose below which to keep; all can be reinstalled from the Store."],
+    "pt": ["Apps básicos do Windows", "Remove Fotos, Calculadora, Paint, Bloco de Notas e Terminal. Escolha abaixo quais manter; todos voltam pela Store."],
+    "qu": ["Windowspa ruraq apps", "Fotos, Calculadora, Paint, Bloc de notas, Terminaltawan qichun. Uraypi akllay mayqinkunata waqaychanaykita; llapanmi Storemanta kutimpun."],
+    "fr": ["Applis de base de Windows", "Supprime Photos, Calculatrice, Paint, Bloc-notes et Terminal. Choisissez ci-dessous celles à garder ; toutes se réinstallent depuis le Store."],
+    "de": ["Windows-Basis-Apps", "Entfernt Fotos, Rechner, Paint, Editor und Terminal. Wählen Sie unten, welche bleiben; alle lassen sich über den Store neu installieren."],
+    "it": ["App di base di Windows", "Rimuove Foto, Calcolatrice, Paint, Blocco note e Terminale. Scegli sotto quali tenere; tutte si reinstallano dallo Store."]
+  },
+  "apps.codecs": {
+    "es": ["Extensiones de imagen y video", "Quita los códecs HEIF, AV1, VP9, MPEG-2, WebP, RAW y Web Media. Algunas apps dejarán de abrir esos formatos; HEVC no se toca."],
+    "en": ["Image and video extensions", "Removes the HEIF, AV1, VP9, MPEG-2, WebP, RAW and Web Media codecs. Some apps will stop opening those formats; HEVC is left alone."],
+    "pt": ["Extensões de imagem e vídeo", "Remove os codecs HEIF, AV1, VP9, MPEG-2, WebP, RAW e Web Media. Alguns apps deixarão de abrir esses formatos; o HEVC não é tocado."],
+    "qu": ["Imagen, video extensionkuna", "HEIF, AV1, VP9, MPEG-2, WebP, RAW, Web Media códeckunata qichun. Wakin appkunaqa manaña chay formatokunata kicharinqachu; HEVCtaqa mana llamiykunchu."],
+    "fr": ["Extensions d’image et de vidéo", "Supprime les codecs HEIF, AV1, VP9, MPEG-2, WebP, RAW et Web Media. Certaines applis n’ouvriront plus ces formats ; HEVC n’est pas touché."],
+    "de": ["Bild- und Videoerweiterungen", "Entfernt die Codecs HEIF, AV1, VP9, MPEG-2, WebP, RAW und Web Media. Manche Apps öffnen diese Formate dann nicht mehr; HEVC bleibt unberührt."],
+    "it": ["Estensioni immagine e video", "Rimuove i codec HEIF, AV1, VP9, MPEG-2, WebP, RAW e Web Media. Alcune app non apriranno più quei formati; HEVC non viene toccato."]
+  },
+  "apps.paint3d": {
+    "es": ["Paint 3D", "Quita Paint 3D, que Microsoft retiró de la Store. No se puede reinstalar desde Quntur."],
+    "en": ["Paint 3D", "Removes Paint 3D, which Microsoft pulled from the Store. Quntur cannot reinstall it."],
+    "pt": ["Paint 3D", "Remove o Paint 3D, que a Microsoft retirou da Store. O Quntur não pode reinstalá-lo."],
+    "qu": ["Paint 3D", "Paint 3D qichun; Microsoftmi Storemanta hurqurqan. Quntur manam kutichiyta atinchu."],
+    "fr": ["Paint 3D", "Supprime Paint 3D, retiré du Store par Microsoft. Quntur ne peut pas le réinstaller."],
+    "de": ["Paint 3D", "Entfernt Paint 3D, das Microsoft aus dem Store genommen hat. Quntur kann es nicht neu installieren."],
+    "it": ["Paint 3D", "Rimuove Paint 3D, ritirato da Microsoft dallo Store. Quntur non può reinstallarlo."]
+  },
+  "apps.patrocinadas-extra": {
+    "es": ["Apps de fotos patrocinadas", "Quita Adobe Express Photos y PicsArt, que algunos equipos traen como publicidad. PicsArt no se puede reinstalar desde Quntur."],
+    "en": ["Sponsored photo apps", "Removes Adobe Express Photos and PicsArt, which some PCs ship as ads. Quntur cannot reinstall PicsArt."],
+    "pt": ["Apps de fotos patrocinados", "Remove o Adobe Express Photos e o PicsArt, que alguns PCs trazem como publicidade. O Quntur não pode reinstalar o PicsArt."],
+    "qu": ["Rantikuypaq fotos appkuna", "Adobe Express Photos, PicsArttawan qichun; wakin PCkunam publicidad hina apamun. Quntur manam PicsArtta kutichiyta atinchu."],
+    "fr": ["Applis photo sponsorisées", "Supprime Adobe Express Photos et PicsArt, que certains PC installent comme publicité. Quntur ne peut pas réinstaller PicsArt."],
+    "de": ["Gesponserte Foto-Apps", "Entfernt Adobe Express Photos und PicsArt, die manche PCs als Werbung mitbringen. Quntur kann PicsArt nicht neu installieren."],
+    "it": ["App foto sponsorizzate", "Rimuove Adobe Express Photos e PicsArt, che alcuni PC includono come pubblicità. Quntur non può reinstallare PicsArt."]
+  }
+}

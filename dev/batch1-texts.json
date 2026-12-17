@@ -1,0 +1,227 @@
+{
+  "privacidad.diagnostico-extra": {
+    "es": ["Trazas de diagnóstico adicionales", "Apaga el registro de diagnóstico en segundo plano y el programa de mejora de la experiencia (CEIP)."],
+    "en": ["Extra diagnostic tracing", "Turns off background diagnostic logging and the Customer Experience Improvement Program (CEIP)."],
+    "pt": ["Rastreamento de diagnóstico extra", "Desliga o registro de diagnóstico em segundo plano e o Programa de Aperfeiçoamento da Experiência (CEIP)."],
+    "qu": ["Aswan diagnóstico qatipaykuna", "Pakallapi diagnóstico qillqaytawan CEIP programatawan wañuchin."],
+    "fr": ["Traces de diagnostic supplémentaires", "Désactive la journalisation de diagnostic en arrière-plan et le programme d’amélioration de l’expérience (CEIP)."],
+    "de": ["Zusätzliche Diagnoseprotokolle", "Schaltet die Diagnoseprotokollierung im Hintergrund und das Programm zur Verbesserung der Benutzerfreundlichkeit (CEIP) ab."],
+    "it": ["Tracce di diagnostica aggiuntive", "Disattiva la registrazione diagnostica in background e il Programma Analisi utilizzo software (CEIP)."]
+  },
+  "privacidad.errores-extra": {
+    "es": ["Informe de errores completo", "Windows deja de preparar y enviar informes de errores y apaga sus dos servicios."],
+    "en": ["Full error reporting", "Windows stops preparing and sending error reports and turns off its two services."],
+    "pt": ["Relatório de erros completo", "O Windows deixa de preparar e enviar relatórios de erros e desliga seus dois serviços."],
+    "qu": ["Pantaykunamanta llapan willakuy", "Windows manañam pantaykunamanta willakuyta ruranchu nitaq apachinchu, iskay servicionkunatapas wañuchin."],
+    "fr": ["Rapports d’erreurs complets", "Windows cesse de préparer et d’envoyer des rapports d’erreurs et arrête ses deux services."],
+    "de": ["Fehlerberichterstattung komplett", "Windows erstellt und sendet keine Fehlerberichte mehr und schaltet die beiden zugehörigen Dienste ab."],
+    "it": ["Segnalazione errori completa", "Windows smette di preparare e inviare segnalazioni di errori e disattiva i suoi due servizi."]
+  },
+  "privacidad.pca": {
+    "es": ["Asistente de compatibilidad de programas", "Deja de vigilar los programas que instalas para avisarte de problemas de compatibilidad."],
+    "en": ["Program Compatibility Assistant", "Stops watching the programs you install to warn you about compatibility problems."],
+    "pt": ["Assistente de Compatibilidade de Programas", "Deixa de vigiar os programas que você instala para avisar sobre problemas de compatibilidade."],
+    "qu": ["Programakuna tupanakuy yanapaq", "Churasqayki programakunata manañam qhawanchu tupanakuy sasachakuykunamanta willanaykipaq."],
+    "fr": ["Assistant Compatibilité des programmes", "Cesse de surveiller les programmes que vous installez pour signaler des problèmes de compatibilité."],
+    "de": ["Programmkompatibilitäts-Assistent", "Überwacht installierte Programme nicht mehr, um vor Kompatibilitätsproblemen zu warnen."],
+    "it": ["Assistente compatibilità programmi", "Smette di controllare i programmi che installi per avvisarti di problemi di compatibilità."]
+  },
+  "privacidad.experimentacion": {
+    "es": ["Sin experimentos de Microsoft", "Microsoft no puede activar funciones de prueba en tu equipo para medir cómo las usas."],
+    "en": ["No Microsoft experiments", "Microsoft can't turn on trial features on your PC to measure how you use them."],
+    "pt": ["Sem experimentos da Microsoft", "A Microsoft não pode ativar recursos de teste no seu PC para medir como você os usa."],
+    "qu": ["Microsoftpa pruebankuna mana", "Microsoft manam antañiqiqniykipi prueba ruraykunata kichanmanchu imayna llamkachisqaykita tupunanpaq."],
+    "fr": ["Pas d’expériences Microsoft", "Microsoft ne peut pas activer de fonctions d’essai sur votre PC pour mesurer leur utilisation."],
+    "de": ["Keine Microsoft-Experimente", "Microsoft kann keine Testfunktionen auf deinem PC aktivieren, um deren Nutzung zu messen."],
+    "it": ["Nessun esperimento Microsoft", "Microsoft non può attivare funzioni di prova sul tuo PC per misurare come le usi."]
+  },
+  "privacidad.voz": {
+    "es": ["Reconocimiento de voz en línea", "Tu voz no se envía a Microsoft para reconocerla y no se descargan modelos de voz nuevos."],
+    "en": ["Online speech recognition", "Your voice isn't sent to Microsoft for recognition and new speech models aren't downloaded."],
+    "pt": ["Reconhecimento de fala online", "Sua voz não é enviada à Microsoft para reconhecimento e novos modelos de fala não são baixados."],
+    "qu": ["Internetpi kunka riqsiy", "Kunkayki manam Microsoftman apachikunchu, mosoq kunka modelokunapas manam uraykachikunchu."],
+    "fr": ["Reconnaissance vocale en ligne", "Votre voix n’est pas envoyée à Microsoft pour être reconnue et aucun nouveau modèle vocal n’est téléchargé."],
+    "de": ["Online-Spracherkennung", "Deine Stimme wird nicht zur Erkennung an Microsoft gesendet, und neue Sprachmodelle werden nicht geladen."],
+    "it": ["Riconoscimento vocale online", "La tua voce non viene inviata a Microsoft per il riconoscimento e non si scaricano nuovi modelli vocali."]
+  },
+  "privacidad.entrada": {
+    "es": ["Personalización de escritura", "Windows deja de aprender de lo que escribes y dibujas, y no recoge tus contactos para el teclado."],
+    "en": ["Typing personalization", "Windows stops learning from what you type and draw, and doesn't collect your contacts for the keyboard."],
+    "pt": ["Personalização da digitação", "O Windows deixa de aprender com o que você digita e desenha, e não coleta seus contatos para o teclado."],
+    "qu": ["Qillqaypi kikinchay", "Windows manañam qillqasqaykimanta siq'isqaykimantapas yachanchu, tecladopaqpas manam contactoykikunata huñunchu."],
+    "fr": ["Personnalisation de la saisie", "Windows cesse d’apprendre de ce que vous tapez et dessinez, et ne collecte plus vos contacts pour le clavier."],
+    "de": ["Eingabe-Personalisierung", "Windows lernt nicht mehr aus deinen Eingaben und Zeichnungen und sammelt keine Kontakte für die Tastatur."],
+    "it": ["Personalizzazione della digitazione", "Windows smette di imparare da ciò che scrivi e disegni e non raccoglie i tuoi contatti per la tastiera."]
+  },
+  "privacidad.idioma-web": {
+    "es": ["Idiomas ocultos a los sitios web", "Los sitios web no pueden leer tu lista de idiomas para mostrarte contenido local."],
+    "en": ["Languages hidden from websites", "Websites can't read your language list to show you local content."],
+    "pt": ["Idiomas ocultos dos sites", "Os sites não podem ler sua lista de idiomas para mostrar conteúdo local."],
+    "qu": ["Rimaykuna web kitikunamanta pakasqa", "Web kitikuna manam rimaykuna listaykita ñawinchayta atinkuchu."],
+    "fr": ["Langues masquées aux sites web", "Les sites web ne peuvent pas lire votre liste de langues pour afficher du contenu local."],
+    "de": ["Sprachen vor Websites verbergen", "Websites können deine Sprachliste nicht lesen, um lokale Inhalte anzuzeigen."],
+    "it": ["Lingue nascoste ai siti web", "I siti web non possono leggere il tuo elenco di lingue per mostrarti contenuti locali."]
+  },
+  "privacidad.recientes": {
+    "es": ["Sin historial de recientes", "Inicio y el Explorador dejan de mostrar las apps y archivos que usaste hace poco."],
+    "en": ["No recent history", "Start and File Explorer stop showing the apps and files you used recently."],
+    "pt": ["Sem histórico de recentes", "O Iniciar e o Explorador deixam de mostrar os apps e arquivos usados recentemente."],
+    "qu": ["Qayna llamkachisqakuna mana", "Qallariypas Exploradorpas manañam qayna llamkachisqayki appkunata archivokunatapas rikuchinchu."],
+    "fr": ["Pas d’historique des éléments récents", "Démarrer et l’Explorateur n’affichent plus les applications et fichiers utilisés récemment."],
+    "de": ["Kein Verlauf zuletzt verwendeter Elemente", "Start und Explorer zeigen keine zuletzt verwendeten Apps und Dateien mehr an."],
+    "it": ["Nessuna cronologia dei recenti", "Start ed Esplora file non mostrano più le app e i file usati di recente."]
+  },
+  "privacidad.sincronizacion": {
+    "es": ["Sincronización de ajustes de Windows", "Tu tema, contraseñas y preferencias dejan de copiarse a la nube con tu cuenta Microsoft."],
+    "en": ["Windows settings sync", "Your theme, passwords and preferences stop being copied to the cloud with your Microsoft account."],
+    "pt": ["Sincronização das configurações", "Seu tema, senhas e preferências deixam de ser copiados para a nuvem com sua conta Microsoft."],
+    "qu": ["Windows churasqakuna kuskachay", "Temaykipas, contraseñaykikunapas, munasqaykikunapas manañam nubeman copiakunchu."],
+    "fr": ["Synchronisation des paramètres", "Votre thème, vos mots de passe et vos préférences ne sont plus copiés dans le cloud avec votre compte Microsoft."],
+    "de": ["Synchronisierung der Einstellungen", "Design, Kennwörter und Einstellungen werden nicht mehr mit deinem Microsoft-Konto in die Cloud kopiert."],
+    "it": ["Sincronizzazione delle impostazioni", "Tema, password e preferenze non vengono più copiati nel cloud con il tuo account Microsoft."]
+  },
+  "privacidad.ubicacion": {
+    "es": ["Servicios de ubicación", "Apaga la ubicación del equipo. El tiempo y los mapas pedirán tu ciudad a mano."],
+    "en": ["Location services", "Turns off device location. Weather and maps will ask for your city instead."],
+    "pt": ["Serviços de localização", "Desliga a localização do dispositivo. Clima e mapas pedirão sua cidade manualmente."],
+    "qu": ["Maypi kasqa servicios", "Antañiqiqpa maypi kasqanta wañuchin. Pachamanta willakuy mapakunapas llaqtaykita tapusunki."],
+    "fr": ["Services de localisation", "Désactive la localisation de l’appareil. La météo et les cartes demanderont votre ville."],
+    "de": ["Ortungsdienste", "Schaltet die Geräteortung ab. Wetter und Karten fragen dann nach deiner Stadt."],
+    "it": ["Servizi di localizzazione", "Disattiva la posizione del dispositivo. Meteo e mappe chiederanno la tua città."]
+  },
+  "privacidad.buscar-dispositivo": {
+    "es": ["Buscar mi dispositivo", "Microsoft deja de guardar dónde está tu equipo. No podrás ubicarlo si lo pierdes."],
+    "en": ["Find my device", "Microsoft stops storing where your PC is. You won't be able to locate it if you lose it."],
+    "pt": ["Localizar meu dispositivo", "A Microsoft deixa de guardar onde está seu PC. Você não poderá localizá-lo se o perder."],
+    "qu": ["Antañiqiqniyta maskay", "Microsoft manañam antañiqiqniyki maypi kasqanta waqaychanchu. Chinkachispaqa manam tariyta atinkichu."],
+    "fr": ["Localiser mon appareil", "Microsoft n’enregistre plus l’emplacement de votre PC. Vous ne pourrez pas le retrouver si vous le perdez."],
+    "de": ["Mein Gerät suchen", "Microsoft speichert den Standort deines PCs nicht mehr. Bei Verlust kannst du ihn nicht orten."],
+    "it": ["Trova il mio dispositivo", "Microsoft smette di salvare la posizione del PC. Se lo perdi non potrai localizzarlo."]
+  },
+  "privacidad.consentimiento-apps": {
+    "es": ["Apps sin acceso a diagnóstico y cuenta", "Las apps de la Store no pueden leer los diagnósticos de otras apps ni tu nombre y foto de cuenta."],
+    "en": ["Apps without diagnostics and account access", "Store apps can't read other apps' diagnostics or your account name and picture."],
+    "pt": ["Apps sem acesso a diagnóstico e conta", "Os apps da Store não podem ler os diagnósticos de outros apps nem seu nome e foto da conta."],
+    "qu": ["Appkuna diagnósticoman cuentaman mana haykuq", "Store appkuna manam huk appkunapa diagnósticonkunata nitaq cuentaykipa sutinta fotontapas ñawinchanmanchu."],
+    "fr": ["Applications sans accès aux diagnostics ni au compte", "Les applications du Store ne peuvent pas lire les diagnostics des autres applications ni le nom et la photo de votre compte."],
+    "de": ["Apps ohne Zugriff auf Diagnose und Konto", "Store-Apps können weder Diagnosedaten anderer Apps noch deinen Kontonamen und dein Kontobild lesen."],
+    "it": ["App senza accesso a diagnostica e account", "Le app dello Store non possono leggere la diagnostica di altre app né il nome e l’immagine del tuo account."]
+  },
+  "privacidad.servicios-extra": {
+    "es": ["Recolector de diagnósticos", "Apaga el servicio que reúne datos de diagnóstico para herramientas de análisis."],
+    "en": ["Diagnostics collector", "Turns off the service that gathers diagnostic data for analysis tools."],
+    "pt": ["Coletor de diagnósticos", "Desliga o serviço que reúne dados de diagnóstico para ferramentas de análise."],
+    "qu": ["Diagnóstico huñuq", "Diagnóstico willakuykunata huñuq serviciota wañuchin."],
+    "fr": ["Collecteur de diagnostics", "Arrête le service qui rassemble des données de diagnostic pour les outils d’analyse."],
+    "de": ["Diagnosedatensammler", "Schaltet den Dienst ab, der Diagnosedaten für Analysewerkzeuge sammelt."],
+    "it": ["Raccolta diagnostica", "Disattiva il servizio che raccoglie dati diagnostici per gli strumenti di analisi."]
+  },
+  "ia.recall-usuario": {
+    "es": ["Recall y Click to Do para tu usuario", "Refuerza el bloqueo de Recall y Click to Do también en tu cuenta, no solo en el equipo."],
+    "en": ["Recall and Click to Do for your user", "Also blocks Recall and Click to Do for your account, not only for the PC."],
+    "pt": ["Recall e Click to Do para seu usuário", "Bloqueia o Recall e o Click to Do também na sua conta, não só no PC."],
+    "qu": ["Recall Click to Do qampaq", "Recalltawan Click to Dotawan cuentaykipipas hark'an, mana antañiqiqllapichu."],
+    "fr": ["Recall et Click to Do pour votre utilisateur", "Bloque aussi Recall et Click to Do pour votre compte, pas seulement pour le PC."],
+    "de": ["Recall und Click to Do für dein Konto", "Sperrt Recall und Click to Do auch für dein Konto, nicht nur für den PC."],
+    "it": ["Recall e Click to Do per il tuo utente", "Blocca Recall e Click to Do anche per il tuo account, non solo per il PC."]
+  },
+  "ia.paint": {
+    "es": ["IA de Paint", "Quita de Paint Cocreator, Image Creator, el relleno y el borrado generativos y el quitar fondo."],
+    "en": ["AI in Paint", "Removes Cocreator, Image Creator, generative fill and erase, and background removal from Paint."],
+    "pt": ["IA do Paint", "Remove do Paint o Cocreator, o Image Creator, o preenchimento e a borracha generativos e a remoção de fundo."],
+    "qu": ["Paintpi IA", "Paintmanta Cocreatorta, Image Creatorta, IA hunt'achiyta pichaytapas, qhepa pampa horqoytapas horqon."],
+    "fr": ["IA de Paint", "Retire de Paint Cocreator, Image Creator, le remplissage et la gomme génératifs et la suppression d’arrière-plan."],
+    "de": ["KI in Paint", "Entfernt Cocreator, Image Creator, generatives Füllen und Löschen sowie das Entfernen des Hintergrunds aus Paint."],
+    "it": ["IA di Paint", "Rimuove da Paint Cocreator, Image Creator, riempimento e cancellazione generativi e la rimozione dello sfondo."]
+  },
+  "ia.notepad": {
+    "es": ["IA del Bloc de notas", "Quita del Bloc de notas las funciones de IA para resumir y reescribir texto."],
+    "en": ["AI in Notepad", "Removes the AI features to summarize and rewrite text from Notepad."],
+    "pt": ["IA do Bloco de Notas", "Remove do Bloco de Notas os recursos de IA para resumir e reescrever texto."],
+    "qu": ["Bloc de notaspi IA", "Bloc de notasmanta qillqa pisichanapaq hukmanta qillqanapaqpas IA ruraykunata horqon."],
+    "fr": ["IA du Bloc-notes", "Retire du Bloc-notes les fonctions d’IA pour résumer et réécrire du texte."],
+    "de": ["KI im Editor", "Entfernt die KI-Funktionen zum Zusammenfassen und Umschreiben aus dem Editor."],
+    "it": ["IA del Blocco note", "Rimuove dal Blocco note le funzioni di IA per riassumere e riscrivere il testo."]
+  },
+  "publicidad.spotlight": {
+    "es": ["Windows Spotlight y sugerencias de terceros", "Sin fondos de Spotlight con enlaces, consejos en la pantalla de bloqueo ni sugerencias de otras empresas."],
+    "en": ["Windows Spotlight and third-party suggestions", "No Spotlight backgrounds with links, lock screen tips or suggestions from other companies."],
+    "pt": ["Windows Spotlight e sugestões de terceiros", "Sem fundos do Spotlight com links, dicas na tela de bloqueio nem sugestões de outras empresas."],
+    "qu": ["Windows Spotlight huk empresakunapa yuyaychasqankunapas", "Manam Spotlight fondokuna enlaceswan, hark'ana pantallapi consejokuna, huk empresakunapa yuyaychasqankunapas kanchu."],
+    "fr": ["Windows Spotlight et suggestions tierces", "Pas de fonds Spotlight avec liens, ni d’astuces sur l’écran de verrouillage, ni de suggestions d’autres sociétés."],
+    "de": ["Windows-Blickpunkt und Vorschläge Dritter", "Keine Blickpunkt-Hintergründe mit Links, keine Tipps auf dem Sperrbildschirm und keine Vorschläge anderer Firmen."],
+    "it": ["Contenuti in evidenza di Windows e suggerimenti di terze parti", "Niente sfondi in evidenza con link, consigli nella schermata di blocco o suggerimenti di altre aziende."]
+  },
+  "publicidad.inicio-recomendado": {
+    "es": ["Inicio sin Recomendados", "Oculta la sección Recomendados de Inicio, con sus sitios y apps recién instaladas."],
+    "en": ["Start without Recommended", "Hides Start's Recommended section, with its sites and recently installed apps."],
+    "pt": ["Iniciar sem Recomendados", "Oculta a seção Recomendados do Iniciar, com seus sites e apps recém-instalados."],
+    "qu": ["Qallariy mana Recomendadoswan", "Qallariypi Recomendados partenta pakan, web kitikunantawan mosoq churasqa appkunantawan."],
+    "fr": ["Démarrer sans Recommandations", "Masque la section Recommandations de Démarrer, avec ses sites et applications récemment installées."],
+    "de": ["Start ohne Empfohlen", "Blendet den Bereich Empfohlen im Startmenü mit seinen Websites und neu installierten Apps aus."],
+    "it": ["Start senza Consigliati", "Nasconde la sezione Consigliati di Start, con i siti e le app installate di recente."]
+  },
+  "publicidad.avisos-sugeridos": {
+    "es": ["Avisos promocionales", "Sin notificaciones sugeridas, invitaciones a usar el teléfono ni avisos de tu cuenta Microsoft en Inicio."],
+    "en": ["Promotional notices", "No suggested notifications, phone invitations or Microsoft account nags in Start."],
+    "pt": ["Avisos promocionais", "Sem notificações sugeridas, convites para usar o celular nem avisos da conta Microsoft no Iniciar."],
+    "qu": ["Rantichinapaq willakuykuna", "Manam yuyaychasqa willakuykuna, celularwan invitaciónkuna, Qallariypi Microsoft cuentamanta willakuykunapas kanchu."],
+    "fr": ["Avis promotionnels", "Pas de notifications suggérées, d’invitations à utiliser le téléphone ni de rappels du compte Microsoft dans Démarrer."],
+    "de": ["Werbehinweise", "Keine vorgeschlagenen Benachrichtigungen, Handy-Einladungen oder Microsoft-Konto-Hinweise im Startmenü."],
+    "it": ["Avvisi promozionali", "Niente notifiche suggerite, inviti a usare il telefono o avvisi dell’account Microsoft in Start."]
+  },
+  "publicidad.telefono-inicio": {
+    "es": ["Vincular teléfono en Inicio", "Quita el panel de Vincular teléfono que aparece junto al menú Inicio."],
+    "en": ["Phone Link in Start", "Removes the Phone Link panel shown next to the Start menu."],
+    "pt": ["Vincular ao Celular no Iniciar", "Remove o painel do Vincular ao Celular que aparece ao lado do menu Iniciar."],
+    "qu": ["Qallariypi celular t'inkiy", "Qallariy menú kinrayninpi rikhuriq celular t'inkiy panelta horqon."],
+    "fr": ["Mobile connecté dans Démarrer", "Retire le panneau Mobile connecté affiché à côté du menu Démarrer."],
+    "de": ["Smartphone-Link im Startmenü", "Entfernt den Smartphone-Link-Bereich neben dem Startmenü."],
+    "it": ["Collegamento al telefono in Start", "Rimuove il pannello Collegamento al telefono accanto al menu Start."]
+  },
+  "publicidad.lapiz": {
+    "es": ["Sugerencias del lápiz", "El área de trabajo del lápiz deja de sugerirte apps de la Store."],
+    "en": ["Pen suggestions", "The pen workspace stops suggesting Store apps."],
+    "pt": ["Sugestões da caneta", "A área de trabalho da caneta deixa de sugerir apps da Store."],
+    "qu": ["Lápizpa yuyaychasqankuna", "Lápizpa llamk'ana kitin manañam Store appkunata yuyaychasunkichu."],
+    "fr": ["Suggestions du stylet", "L’espace de travail du stylet ne suggère plus d’applications du Store."],
+    "de": ["Stiftvorschläge", "Der Stift-Arbeitsbereich schlägt keine Store-Apps mehr vor."],
+    "it": ["Suggerimenti della penna", "L’area di lavoro della penna smette di suggerire app dello Store."]
+  },
+  "edge.ia": {
+    "es": ["IA y barra lateral de Edge", "Apaga Copilot, la barra lateral y las funciones de IA de Edge que leen tus páginas e historial."],
+    "en": ["AI and sidebar in Edge", "Turns off Copilot, the sidebar and Edge's AI features that read your pages and history."],
+    "pt": ["IA e barra lateral do Edge", "Desliga o Copilot, a barra lateral e os recursos de IA do Edge que leem suas páginas e histórico."],
+    "qu": ["Edgepi IA waqta barrapas", "Copilotta, waqta barrata, paginaykikunata historialniykitapas ñawinchaq Edgepa IA ruraykunantapas wañuchin."],
+    "fr": ["IA et barre latérale d’Edge", "Désactive Copilot, la barre latérale et les fonctions d’IA d’Edge qui lisent vos pages et votre historique."],
+    "de": ["KI und Seitenleiste in Edge", "Schaltet Copilot, die Seitenleiste und die KI-Funktionen von Edge ab, die Seiten und Verlauf lesen."],
+    "it": ["IA e barra laterale di Edge", "Disattiva Copilot, la barra laterale e le funzioni di IA di Edge che leggono pagine e cronologia."]
+  },
+  "edge.anuncios": {
+    "es": ["Anuncios y sugerencias de Edge", "Sin noticias en la pestaña nueva, asistente de compras, Rewards ni recomendaciones en Edge."],
+    "en": ["Ads and suggestions in Edge", "No news on the new tab, shopping assistant, Rewards or recommendations in Edge."],
+    "pt": ["Anúncios e sugestões do Edge", "Sem notícias na nova guia, assistente de compras, Rewards nem recomendações no Edge."],
+    "qu": ["Edgepi willakuykuna yuyaychasqakunapas", "Mosoq pestañapi manam noticiakuna, rantiy yanapaq, Rewards, yuyaychasqakunapas kanchu."],
+    "fr": ["Publicités et suggestions d’Edge", "Pas d’actualités dans le nouvel onglet, d’assistant d’achat, de Rewards ni de recommandations dans Edge."],
+    "de": ["Werbung und Vorschläge in Edge", "Keine Nachrichten im neuen Tab, kein Einkaufsassistent, keine Rewards und keine Empfehlungen in Edge."],
+    "it": ["Pubblicità e suggerimenti di Edge", "Niente notizie nella nuova scheda, assistente acquisti, Rewards o consigli in Edge."]
+  },
+  "edge.telemetria": {
+    "es": ["Telemetría y primer inicio de Edge", "Edge no envía datos de uso ni opiniones y se salta la pantalla de bienvenida."],
+    "en": ["Edge telemetry and first run", "Edge sends no usage data or feedback and skips the welcome screen."],
+    "pt": ["Telemetria e primeira execução do Edge", "O Edge não envia dados de uso nem comentários e pula a tela de boas-vindas."],
+    "qu": ["Edgepa telemetríanta ñawpaq qallariynintapas", "Edge manam llamkachiy willakuykunata apachinchu, allin hamusqayki pantallatapas saltan."],
+    "fr": ["Télémétrie et premier lancement d’Edge", "Edge n’envoie ni données d’utilisation ni commentaires et ignore l’écran d’accueil."],
+    "de": ["Edge-Telemetrie und Ersteinrichtung", "Edge sendet keine Nutzungsdaten oder Feedback und überspringt den Begrüßungsbildschirm."],
+    "it": ["Telemetria e primo avvio di Edge", "Edge non invia dati di utilizzo né feedback e salta la schermata di benvenuto."]
+  },
+  "edge.predeterminado": {
+    "es": ["Edge deja de pedir ser el predeterminado", "Edge no insiste en convertirse en tu navegador predeterminado."],
+    "en": ["Edge stops asking to be default", "Edge doesn't insist on becoming your default browser."],
+    "pt": ["O Edge para de pedir para ser o padrão", "O Edge não insiste em se tornar seu navegador padrão."],
+    "qu": ["Edge manañam predeterminado kayta mañanchu", "Edge manañam predeterminado navegadorniyki kayta munanchu."],
+    "fr": ["Edge cesse de demander à être par défaut", "Edge n’insiste plus pour devenir votre navigateur par défaut."],
+    "de": ["Edge fragt nicht mehr nach Standard", "Edge drängt nicht mehr darauf, dein Standardbrowser zu werden."],
+    "it": ["Edge smette di chiedere di essere predefinito", "Edge non insiste più per diventare il tuo browser predefinito."]
+  }
+}
