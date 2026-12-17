@@ -1,0 +1,54 @@
+name: Release
+
+# Every push to main that passes CI republishes the release of the version in
+# VERSION (tag v<version>), so a release always holds every commit since
+# "chore: bump version to <version>". Notes: that version's CHANGELOG.md
+# section, then the downloads with their SHA256 (dev/release-notes.ps1).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - name: Build
+        shell: powershell
+        run: ./dev/build-exe.ps1
+      - name: Notes
+        shell: powershell
+        run: ./dev/release-notes.ps1 -Out notes.md
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          VERSION=$(tr -d '\r\n ' < VERSION)
+          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version '$VERSION'"; exit 1; }
+          TAG="v$VERSION"
+          git tag -f "$TAG" "$SHA"
+          git push -f origin "refs/tags/$TAG"
+          FILES=(dist/Quntur-setup.exe dist/Quntur-portable.exe dist/SHA256SUMS.txt)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "$VERSION" --notes-file notes.md
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" --title "$VERSION" --notes-file notes.md --verify-tag "${FILES[@]}"
+          fi
