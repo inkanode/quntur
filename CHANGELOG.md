@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The version of a bui
 
 ## 0.1.0 (2026-12-17)
 
-The first public release.
+The first public release: a Windows 11 debloater where every change can be undone. 190 tweaks in three profiles take out telemetry, Copilot, ads and preinstalled apps; a background check puts them back when a Windows update resets them; and it comes as an installer or a portable exe that updates itself from GitHub.
 
 ### Tweaks
 
