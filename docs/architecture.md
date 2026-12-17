@@ -3,7 +3,10 @@
 Quntur is a handful of PowerShell scripts, XAML files and data files, wrapped by one small C# launcher. There is no service, no driver and no runtime to install: everything runs on the Windows PowerShell 5.1 that ships with Windows 11.
 
 <p align="center">
-  <img src="img/architecture.svg" alt="The launcher starts the interface, the interface runs the engine as an elevated child process, and the engine changes Windows. The catalog and language files are read by both. A scheduled task also runs the engine. The engine writes the state files." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/architecture-dark.svg">
+    <img src="img/architecture.svg" alt="The window, the tray icon and the scheduled task all call one engine. The engine reads the catalog, saves the value each tweak replaces, and reads and changes the registry, services, scheduled tasks, Store apps, policies and features. WinSxS, Windows Update, Defender, SmartScreen, UAC, WebView2 and XboxService are never touched." width="100%">
+  </picture>
 </p>
 
 ## Layout

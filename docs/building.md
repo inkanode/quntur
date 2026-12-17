@@ -1,6 +1,6 @@
 # Building from source
 
-You need Windows 11. The build uses the .NET Framework compiler (`csc.exe`) that ships with Windows, so there is nothing to install. Python is only needed to regenerate the logo.
+You need Windows 11. The build uses the .NET Framework compiler (`csc.exe`) that ships with Windows, so there is nothing to install. Python is only needed to regenerate the logo and the pictures in `docs\img`.
 
 ## Run from source
 
@@ -77,7 +77,7 @@ It rewrites `docs\catalog.md` from the two files and does nothing else. Commit t
 ## Brand and graphics
 
 - `brand\build_logo.py` generates `quntur.svg` (for light backgrounds), `quntur-dark.svg`, `quntur-mono.svg`, `quntur-reverse.svg`, the app tile `quntur-tile.svg`, the construction sheet `quntur-construction.svg`, `samples.html` and the `LogoLight` and `LogoDark` images in `ui\theme.xaml`, from a few parameters, and asserts the geometry (ring cuts parallel to the feathers, the gap, spacing at 16 px, centering). Run it with `python brand\build_logo.py`. `python brand\build_logo.py --png <path to chrome.exe>` also renders `quntur-<size>.png` and `quntur.ico` from the app tile (needs Pillow).
-- The pictures in `docs\img\` are hand-written SVGs that use the logo as it is. `social-preview.png` (1280 by 640, for the repository's social card in GitHub settings) is rendered from `social-preview.svg` with headless Chrome or Edge (use the full path to `msedge.exe` or `chrome.exe` if it is not on your `PATH`):
+- `brand\build_docs.py` draws the pictures in `docs\img\` (banner, social preview and the three diagrams, each light and dark) with the logo that `build_logo.py` made. `social-preview.png` (1280 by 640, for the repository's social card in GitHub settings) is rendered from `social-preview.svg` with headless Chrome or Edge (use the full path to `msedge.exe` or `chrome.exe` if it is not on your `PATH`):
 
 ```powershell
 msedge --headless=new --screenshot=social-preview.png --window-size=1280,640 social-preview.svg

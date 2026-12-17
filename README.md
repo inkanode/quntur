@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/InkaNode/quntur/releases/latest"><img src="https://img.shields.io/github/v/release/InkaNode/quntur?color=E0A94A&labelColor=0F1319" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-E0A94A?labelColor=0F1319" alt="License: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Windows-11-2FBFCC?labelColor=0F1319" alt="Windows 11">
-  <img src="https://img.shields.io/badge/PowerShell-5.1-2FBFCC?labelColor=0F1319" alt="PowerShell 5.1">
+  <a href="https://github.com/InkaNode/quntur/releases/latest"><img src="https://img.shields.io/github/v/release/InkaNode/quntur?color=E0A94A&labelColor=15171C" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-E0A94A?labelColor=15171C" alt="License: AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Windows-11-2FBFCC?labelColor=15171C" alt="Windows 11">
+  <img src="https://img.shields.io/badge/PowerShell-5.1-2FBFCC?labelColor=15171C" alt="PowerShell 5.1">
 </p>
 
 > *Quntur* is a variant of *kuntur*, the Quechua word for condor, spelled with a Q for the brand. The logo is a Q that opens at the bottom to let out the three feathers of a condor's wingtip.
@@ -44,10 +44,20 @@
 ## How it works
 
 <p align="center">
-  <img src="docs/img/how-it-works.svg" alt="Check reads the system, apply saves the previous state and then fixes what is out of place, a scheduled task checks again at sign-in and after Windows updates, and undo restores the saved state of any tweak" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.svg">
+    <img src="docs/img/how-it-works.svg" alt="A loop of three steps around your Windows 11: check reads the current value of every tweak and writes nothing, apply saves the previous value and then makes the change, and guard puts back, at sign-in and after each Windows update, only what Windows reset. Undo restores the saved value from any step." width="100%">
+  </picture>
 </p>
 
 Quntur has a small engine (`guardian.ps1`) that reads the catalog (`tweaks.psd1`), compares it with your system, and fixes or undoes one tweak at a time. The window never changes Windows itself; it asks the engine to. More in [docs/architecture.md](docs/architecture.md).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/one-tweak-over-time-dark.svg">
+    <img src="docs/img/one-tweak-over-time.svg" alt="One tweak over time: apply saves the old value and changes it, a Windows update switches it back, guard puts your choice back, and undo returns the exact old value." width="100%">
+  </picture>
+</p>
 
 ## Download
 
