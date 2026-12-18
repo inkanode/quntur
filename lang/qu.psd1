@@ -278,6 +278,8 @@
   'note.onedrive.del' = 'OneDrive qichusqa (kikin archivoykikunataqa manam llamiykunchu)'
   'note.onedrive.still' = 'OneDrive kachkallanraqmi (horqoqqa mana qichunchu)'
   'note.onedrive.nosetup' = 'Windowspi OneDriveSetup.exe manam tarisqachu: OneDrive manam qichuyta atirqanchu'
+  'note.requires' = 'Saqisqa: {app} mana tiyanchu'
+  'note.requires.removal' = 'Saqisqa: {app} qichunapaq akllasqa'
   'note.onedrive.skip' = 'OneDrive saqisqa: Quntur mana usuariu cuentaykiwan llamkanchu (OneDrive sapa usuariupaqmi)'
   'note.onedrive.undo' = 'OneDrive kutimpuni churakushan: munaspaqa yaykuy, kutimpuni sincronizanaykipaq'
   'note.hiber.on' = 'Hibernación llamk’’ashan'

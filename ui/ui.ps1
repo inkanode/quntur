@@ -63,6 +63,8 @@ if (-not $IsShot) {
 }
 
 
+. (Join-Path $PSScriptRoot 'requires.ps1')
+
 # ---------- Catalog, configuration, revision, journal ----------
 # tweaks.psd1 goes over the node limit of Import-PowerShellDataFile in PS 5.1: it is loaded in restricted language (literals only).
 $CatalogData = & { $sb = [scriptblock]::Create([IO.File]::ReadAllText((Join-Path $Root 'tweaks.psd1'))); $sb.CheckRestrictedLanguage([string[]]@(), [string[]]@('null', 'true', 'false'), $false); & $sb }
@@ -184,7 +186,9 @@ function Read-Revision {
     foreach ($p in $o.notes.PSObject.Properties) { if ($ById.ContainsKey($p.Name)) { $script:Out[$p.Name] = @($p.Value) } }
   }
 }
-function Get-OutCount([string]$id) { if ($script:Applied.Contains($id) -and $script:Out.ContainsKey($id)) { @($script:Out[$id]).Count } else { 0 } }
+function Get-OutCount([string]$id) {
+  if ($script:Applied.Contains($id) -and $script:Out.ContainsKey($id) -and -not (Get-UnmetRequirement $ById[$id] $script:Target $script:KeepSet)) { @($script:Out[$id]).Count } else { 0 }
+}
 function Get-OutIds { @($Tweaks | Where-Object { (Get-OutCount $_.Id) -gt 0 } | ForEach-Object { $_.Id }) }
 function Get-Diff {
   @{ Add = @($Tweaks | Where-Object { $script:Target.Contains($_.Id) -and -not $script:Applied.Contains($_.Id) } | ForEach-Object { $_.Id })
@@ -277,7 +281,7 @@ function Get-CatText($id, $part) { T "cat.$id.$part" $null $(if ($part -eq 'name
 function Get-RevNote($t) { if ($t.Reversible) { '' } else { T $(if ($RevKey.ContainsKey($t.Id)) { $RevKey[$t.Id] } else { 'rev.store' }) } }
 
 function Initialize-Rows {
-  foreach ($t in $Tweaks) { $b = [Quntur.Bag]::new(); $b['Id'] = $t.Id; $b['Icon'] = (Glyph $TwIcon[$t.Id]); $b['Idle'] = $true; $b['Selected'] = $false; $Rows[$t.Id] = $b }
+  foreach ($t in $Tweaks) { $b = [Quntur.Bag]::new(); $b['Id'] = $t.Id; $b['Icon'] = (Glyph $TwIcon[$t.Id]); $b['Selected'] = $false; $Rows[$t.Id] = $b }
   foreach ($c in $CatIds) { $b = [Quntur.Bag]::new(); $b['Id'] = $c; $b['Icon'] = (Glyph $CatIcon[$c]); $CatBags[$c] = $b }
   $ui.CatList.ItemsSource = [object[]]@(foreach ($c in $CatIds) { $CatBags[$c] })
 }
@@ -285,14 +289,21 @@ function Initialize-Rows {
 function Set-DetailCol { if (-not $script:Compact) { $ui.DetailCol.Width = [Windows.GridLength]::new($(if ($script:Page -eq 'inicio' -or $script:Page -eq 'ajustes') { 0 } else { 320 })) } }
 function Update-Row($t) {
   $id = $t.Id; $b = $Rows[$id]
-  $a = $script:Applied.Contains($id); $g = $script:Target.Contains($id); $n = Get-OutCount $id
-  $ico = ''
-  if ($a -ne $g) { $kind = 'pend'; $txt = T $(if ($g) { 'st.add' } else { 'st.del' }) }
+  $req = Get-UnmetRequirement $t $script:Target $script:KeepSet
+  $a = $script:Applied.Contains($id); $g = $script:Target.Contains($id) -and -not $req; $n = Get-OutCount $id
+  $ico = ''; $reason = ''
+  if ($req) {
+    $kind = 'off'; $txt = T 'mx.na'
+    $reason = T $req.Key @{ app = $req.App }
+  }
+  elseif ($a -ne $g) { $kind = 'pend'; $txt = T $(if ($g) { 'st.add' } else { 'st.del' }) }
   elseif (-not $a) { $kind = 'off'; $txt = T 'st.off' }
   elseif ($n -gt 0) { $kind = 'out'; $txt = T 'st.out' @{ n = $n }; $ico = Glyph 0xE7BA }
   else { $kind = 'ok'; $txt = T 'st.ok'; $ico = Glyph 0xE73E }
   $b.Begin()
   $b['Name'] = Get-TwName $t; $b['Desc'] = Get-TwDesc $t
+  $b['RequirementReason'] = $reason; $b['RequirementVis'] = (Vis ([bool]$req))
+  $b['Idle'] = (-not $script:Busy -and -not $req)
   $b['Checked'] = $g; $b['ToggleText'] = T $(if ($g) { 'tog.on' } else { 'tog.off' })
   $b['SKind'] = $kind; $b['SText'] = $txt; $b['SIcon'] = $ico; $b['SIconVis'] = (Vis ($ico -ne ''))
   $b['OutVis'] = (Vis ($n -gt 0 -and $g)); $b['OutIcon'] = ($n -gt 0 -and $g)
@@ -344,13 +355,14 @@ function Update-Home {
     $ui.HeroBg.SetResourceReference([Windows.Shapes.Shape]::FillProperty, 'SuccessBg'); $ui.HeroIc.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'Success')
     $VM['FixVis'] = (Vis $false)
   }
-  $VM['ProfApplied'] = T 'home.prof.d' @{ p = (T "prof.$pa"); a = $script:Applied.Count; t = $selectable }
+  $active = @($Tweaks | Where-Object { $script:Applied.Contains($_.Id) -and -not (Get-UnmetRequirement $_ $script:Target $script:KeepSet) }).Count
+  $VM['ProfApplied'] = T 'home.prof.d' @{ p = (T "prof.$pa"); a = $active; t = $selectable }
   $VM['ProfNote'] = T "prof.d.$prof"
   foreach ($p in $Profiles) { $VM["Is$p"] = ($prof -eq $p) }
   $VM.End()
   foreach ($c in $CatIds) {
     $list = @($Tweaks | Where-Object { $_.Category -eq $c -and -not $_.Group })
-    $on = @($list | Where-Object { $script:Applied.Contains($_.Id) }).Count; $o = Get-CatOut $c; $b = $CatBags[$c]
+    $on = @($list | Where-Object { $script:Applied.Contains($_.Id) -and -not (Get-UnmetRequirement $_ $script:Target $script:KeepSet) }).Count; $o = Get-CatOut $c; $b = $CatBags[$c]
     $b.Begin()
     $b['Name'] = Get-CatText $c 'name'; $b['Desc'] = Get-CatText $c 'desc'
     if ($o -gt 0) { $b['SKind'] = 'out'; $b['SText'] = T 'st.out' @{ n = $o }; $b['SIcon'] = (Glyph 0xE7BA); $b['SIconVis'] = (Vis $true) }
@@ -712,10 +724,14 @@ function Start-Measure([bool]$auto = $false) {
     Update-Metrics
   }
 }
-# At start-up: show the saved values, or take "first" in the background. In -Shot made-up first values are compared with this PC's current ones, in memory only.
+# At start-up: show the saved values, or take "first" in the background. -Shot uses in-memory samples if CIM is denied.
 function Start-Metrics {
   if ($script:IsShotRun) {
-    $cur = Get-QunturMetrics
+    try { $cur = Get-QunturMetrics }
+    catch {
+      if ($_.CategoryInfo.Category -ne 'PermissionDenied') { throw }
+      $cur = [pscustomobject]@{ RamMB = 3100; Procs = 124; DiskGB = 51.8; BootS = 23.2; Date = (Get-Date -f s) }
+    }
     $old = [pscustomobject]@{ RamMB = $cur.RamMB + 900; Procs = $cur.Procs + 14; DiskGB = [math]::Round($cur.DiskGB + 3.2, 1); BootS = 31.4; Date = (Get-Date).AddDays(-12).ToString('yyyy-MM-ddTHH:mm:sszzz', [Globalization.CultureInfo]::InvariantCulture) }
     $script:Mx = [pscustomobject]@{ first = $old; last = $cur }; Update-Metrics; return
   }
@@ -741,7 +757,7 @@ function Set-Busy([bool]$on, [string]$kind) {
   $VM['CheckIdleVis'] = (Vis (-not $chk)); $VM['CheckBusyVis'] = (Vis $chk)
   $VM['PendIdleVis'] = (Vis (-not $apl)); $VM['PendBusyVis'] = (Vis $apl)
   $VM.End()
-  foreach ($b in $Rows.Values) { $b['Idle'] = (-not $on) }
+  foreach ($b in $Rows.Values) { $b['Idle'] = (-not $on -and -not $b['RequirementReason']) }
   if ($script:Page -eq 'xbox') { Update-Xbox }
   if ($script:Selected) { Update-Detail }
   Update-Pending
@@ -797,6 +813,7 @@ function Complete-Run {
   $VM['PgValue'] = 1.0
   Set-Busy $false ''
   Read-Config; Read-Revision
+  $script:ReqCache.Clear()
   if ($done) { & $done $ctx }
   if ($script:UndoErrors.Count) { Show-Toast 'Quntur' (($script:UndoErrors.Values | ForEach-Object { $_ }) -join [Environment]::NewLine) }
   Refresh-All
@@ -1195,17 +1212,21 @@ $ui.RowList.AddHandler($BtnBase::ClickEvent, [Windows.RoutedEventHandler]{ param
     if (-not $id -or -not $ById.ContainsKey($id)) { return }
     if ($src -isnot [Windows.Controls.Primitives.ToggleButton]) { Select-Tweak $id } })
 # Tweak switches: Checked/Unchecked cover click, keyboard and automation (Narrator).
-# When the binding only syncs the value, it matches Target and does nothing.
+# Ignore events raised when the binding syncs the row's displayed value.
 $RowToggle = [Windows.RoutedEventHandler]{ param($s, $e)
     $src = $e.OriginalSource
     if ($src -isnot [Windows.Controls.Primitives.ToggleButton]) { return }
     $id = [string]$src.Tag
     if (-not $id -or -not $ById.ContainsKey($id)) { return }
     $want = [bool]$src.IsChecked
-    if ($want -eq $script:Target.Contains($id)) { return }
-    if ($script:Busy) { $Rows[$id]['Checked'] = $script:Target.Contains($id); return }
+    if ($want -eq $Rows[$id]['Checked']) { return }
+    if (-not $Rows[$id]['Idle']) { Update-Row $ById[$id]; return }
     if ($want) { [void]$script:Target.Add($id) } else { [void]$script:Target.Remove($id) }
-    Update-Row $ById[$id]; Update-Home; Update-Pending; Update-Nav; Update-Detail
+    Update-Row $ById[$id]
+    foreach ($t in $Tweaks) {
+      if ($t.Requires -and $RequirementDefs[$t.Requires].Remover -eq $id) { Update-Row $t }
+    }
+    Update-Home; Update-Pending; Update-Nav; Update-Detail
     Request-Indicators }
 $ui.RowList.AddHandler([Windows.Controls.Primitives.ToggleButton]::CheckedEvent, $RowToggle)
 $ui.RowList.AddHandler([Windows.Controls.Primitives.ToggleButton]::UncheckedEvent, $RowToggle)
@@ -1250,7 +1271,7 @@ Wire 'BtnFix' { Open-Dialog 'fix' (Get-OutIds) }
 Wire 'BtnFixOne' { if ($script:Selected -and (Get-OutCount $script:Selected) -gt 0) { Open-Dialog 'fix' @($script:Selected) $true } }
 Wire 'BtnDetClose' { $script:Drawer = $false; Update-Detail }
 Wire 'BtnReview' { Open-Dialog 'apply' $null }
-Wire 'BtnDiscard' { $script:Target = New-Object 'System.Collections.Generic.HashSet[string]' (, $script:Applied); Update-AllRows; Update-Home; Update-Pending; Update-Page; Update-Detail; Request-Indicators }
+Wire 'BtnDiscard' { $script:Target = New-Object 'System.Collections.Generic.HashSet[string]' (, $script:Applied); Update-AllRows; Update-Home; Update-Pending; Update-Nav; Update-Page; Update-Detail; Request-Indicators }
 Wire 'BtnDlgOk' { Confirm-Dialog }
 Wire 'BtnDlgCancel' { Close-Dialog }
 Wire 'BtnToastClose' { $ToastTimer.Stop(); $VM['ToastVis'] = (Vis $false) }
@@ -1351,6 +1372,7 @@ function Invoke-Shot {
   Go-Page 'apps'; Select-Tweak 'apps.patrocinadas'; Save-Png $r "$base-apps.png" 1100 720
   $ui.DetailScroll.ScrollToVerticalOffset(300); Save-Png $r "$base-apps2.png" 1100 720
   Go-Page 'xbox'; Save-Png $r "$base-xbox.png" 1100 720
+  Go-Page 'edge'; Save-Png $r "$base-edge.png" 1100 720
   # dialog with a made-up diff (in memory only)
   Go-Page 'inicio'
   [void]$script:Applied.Remove('apps.teams'); [void]$script:Applied.Remove('edge.quitar'); [void]$script:Target.Remove('busqueda.web'); [void]$script:Target.Remove('telemetria.tareas')

@@ -300,8 +300,8 @@ function Get-ActionKey($a) {
   }
 }
 function Get-Kind($a) { if ($a.Type -eq 'Custom') { $a.Handler } else { $a.Type } }
-# Processing order: Reg, Service, Task, Appx (no group), group (xbox), IGpu, EdgeRemove, OneDriveRemove, Hibernate, DupDrives, CompactOS.
-$Phases = 'Reg', 'Service', 'Task', 'Appx', 'Group', 'IGpu', 'EdgeRemove', 'OneDriveRemove', 'Hibernate', 'DupDrives', 'CompactOS'
+# Processing order, with Windows servicing actions last.
+$Phases = 'Reg', 'Service', 'Task', 'Appx', 'Group', 'IGpu', 'EdgeRemove', 'OneDriveRemove', 'Hibernate', 'DupDrives', 'CompactOS', 'ReservedStorage', 'Capability'
 function Get-Phase($t, $a) {
   if ($a.Type -eq 'Custom') { return $a.Handler }
   if ($t.Group -and ($a.Type -eq 'Appx' -or $a.Type -eq 'Service')) { return 'Group' }
@@ -557,15 +557,14 @@ function Undo-IGpuAction($t, $a, $rec) {
 }
 
 # ---------- Custom handler EdgeRemove (WebView2 is not touched) ----------
-$EdgeExe = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 $EdgeDev = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdateDev'
 $EdgeStub = 'C:\Windows\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\MicrosoftEdge.exe'
 # "Edge is still installed" goes to the run as an extra entry: it is logged but does not count as a change.
 function Write-EdgeStill($t) { $entries.Add(@{ id = $t.Id; m = (Msg 'note.edge.still'); c = $false }) }
 # With -Check there is no note (as before): only the extra entry if Edge is still installed.
-function Test-EdgeRemoveAction($t, $a) { if (Test-Path $EdgeExe) { Write-EdgeStill $t } }
+function Test-EdgeRemoveAction($t, $a) { if (Test-EdgePresent) { Write-EdgeStill $t } }
 function Set-EdgeRemoveAction($t, $a) {
-  if (-not (Test-Path $EdgeExe)) { return }
+  if (-not (Test-EdgePresent)) { return }
   $setup = Get-ChildItem 'C:\Program Files (x86)\Microsoft\Edge\Application\*\Installer\setup.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($setup) {
     if ($null -eq (Get-Rec $t 'Custom|EdgeRemove')) {
@@ -581,7 +580,7 @@ function Set-EdgeRemoveAction($t, $a) {
     Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Process $setup.FullName -ArgumentList '--uninstall', '--msedge', '--channel=stable', '--system-level', '--force-uninstall' -Wait
   }
-  if (Test-Path $EdgeExe) { Write-EdgeStill $t }
+  if (Test-EdgePresent) { Write-EdgeStill $t }
   else { Msg 'note.edge.del' }
 }
 function Undo-EdgeRemoveAction($t, $a, $rec) {
@@ -596,9 +595,6 @@ function Undo-EdgeRemoveAction($t, $a, $rec) {
 function Test-OneDriveUser {
   $id = [Security.Principal.WindowsIdentity]::GetCurrent()
   (-not $id.IsSystem) -and [Environment]::UserInteractive -and $env:LOCALAPPDATA -and ($env:LOCALAPPDATA -notlike '*\systemprofile\*')
-}
-function Get-OneDriveExe {
-  @("$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe", "$env:ProgramFiles\Microsoft OneDrive\OneDrive.exe") | Where-Object { Test-Path $_ }
 }
 function Get-OneDriveSetup {
   @("$env:SystemRoot\System32\OneDriveSetup.exe", "$env:SystemRoot\SysWOW64\OneDriveSetup.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -741,6 +737,20 @@ function Undo-CapabilityAction($t, $a, $rec) {
   finally { $script:WindowsCapabilities = $null }
 }
 
+. (Join-Path $PSScriptRoot 'ui\requires.ps1')
+
+# Filter before testing actions or saving snapshots. Report one skip per requirement.
+function Get-RunIds($byId, $ids, $keep, $entries) {
+  $seen = @{}
+  foreach ($id in $ids) {
+    $req = Get-UnmetRequirement $byId[$id] $ids $keep
+    if (-not $req) { $id; continue }
+    if ($seen[$req.Id]) { continue }
+    $seen[$req.Id] = $true
+    $entries.Add(@{ id = $null; m = (Msg $req.Key @{ app = $req.App }); c = $false; ind = $false })
+  }
+}
+
 # ---------- Generic engine ----------
 # Test-Tweak: notes about what is out of place (empty = all good). Read only.
 function Test-Tweak($t, $phase) {
@@ -771,8 +781,10 @@ function Invoke-Tweak($t, $phase) {
 # Skips groups, custom actions, opt-in DISM actions and ids in "off". Only reads the system.
 function Get-Adoptable($cat, $have) {
   $offIds = @(Get-OffIds)
+  $keep = @(Get-KeepNames)
   foreach ($t in $cat.Tweaks) {
     if ($have -contains $t.Id -or $offIds -contains $t.Id -or $t.Group) { continue }
+    if (Get-UnmetRequirement $t $have $keep) { continue }
     $acts = @($t.Actions)
     if (-not $acts.Count -or @($acts | Where-Object { $_.Type -in 'Custom', 'ReservedStorage', 'Capability' }).Count) { continue }
     $ok = $true
@@ -789,7 +801,7 @@ function Get-Adoptable($cat, $have) {
 function Undo-Tweak($t) {
   foreach ($a in $t.Actions) {
     $rec = Get-Rec $t (Get-ActionKey $a)
-    if ($null -eq $rec -and (Test-Kept $t $a)) { continue }  # kept app that Quntur never touched: nothing to reinstall
+    if ($null -eq $rec -and ((Test-Kept $t $a) -or (Get-UnmetRequirement $t @() @()))) { continue }
     & "Undo-$(Get-Kind $a)Action" $t $a $rec
   }
   if ($State.ContainsKey($t.Id)) {
@@ -898,18 +910,19 @@ if ($isSolo) {
   }
 }
 # Progress counts tweaks: one is done when its last phase has run (tweaks without actions are done from the start).
+$runIds = @(Get-RunIds $byId $passIds @(Get-KeepNames) $entries)
 $pgMode = if ($Check) { 'check' } else { 'fix' }
 $lastPh = @{}
-foreach ($id in $passIds) {
+foreach ($id in $runIds) {
   $mx = -1
   foreach ($a in $byId[$id].Actions) { $ix = [array]::IndexOf($Phases, (Get-Phase $byId[$id] $a)); if ($ix -gt $mx) { $mx = $ix } }
   $lastPh[$id] = $mx
 }
-$pgN = @($passIds).Count; $pgDone = @($passIds | Where-Object { $lastPh[$_] -lt 0 }).Count
+$pgN = @($runIds).Count; $pgDone = @($runIds | Where-Object { $lastPh[$_] -lt 0 }).Count
 Set-RunProgress $pgMode $pgDone $pgN '' -Force
 foreach ($ph in $Phases) {
   $phIx = [array]::IndexOf($Phases, $ph)
-  foreach ($id in $passIds) {
+  foreach ($id in $runIds) {
     $t = $byId[$id]
     $notes = if ($Check) { Test-Tweak $t $ph } else { Invoke-Tweak $t $ph }
     if ($lastPh[$id] -eq $phIx) { $pgDone++; Set-RunProgress $pgMode $pgDone $pgN "$id" }
@@ -940,7 +953,7 @@ if ($isSolo) {
 }
 else { Save-Json $RevisionFile ([ordered]@{ at = (Get-Date -f s); mode = $mode; notes = $porAjuste }) }
 if ($Check) {
-  $entries | Where-Object { $_.c } | ForEach-Object { Format-Msg $_.m }
+  $entries | Where-Object { $_.c -or $_.m.k -in 'note.requires', 'note.requires.removal' } | ForEach-Object { Format-Msg $_.m }
   T 'run.total' @{ n = $nChanges }
 }
 elseif ($nChanges -gt 0) {

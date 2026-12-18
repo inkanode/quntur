@@ -620,13 +620,14 @@
         <Grid MinHeight="68">
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <Rectangle HorizontalAlignment="Left" Width="3" Fill="{DynamicResource Caution}" Visibility="{Binding [OutVis]}"/>
-          <Button x:Name="sel" Tag="{Binding [Id]}" Style="{StaticResource RowBtn}" Padding="16,12" AutomationProperties.Name="{Binding [Name]}">
+          <Button x:Name="sel" Tag="{Binding [Id]}" Style="{StaticResource RowBtn}" Padding="16,12" AutomationProperties.Name="{Binding [Name]}" AutomationProperties.HelpText="{Binding [RequirementReason]}">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
               <TextBlock x:Name="Ic" Style="{StaticResource Ico}" FontSize="20" Text="{Binding [Icon]}" VerticalAlignment="Top" Margin="0,2,0,0"/>
               <StackPanel Grid.Column="1" Margin="16,0,0,0">
                 <TextBlock Text="{Binding [Name]}" TextTrimming="CharacterEllipsis"/>
                 <TextBlock Text="{Binding [Desc]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" MaxHeight="32" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding [RequirementReason]}" Style="{StaticResource TxtSmall}" Margin="0,4,0,0" Visibility="{Binding [RequirementVis]}"/>
                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                   <ContentControl Content="{Binding}" ContentTemplate="{StaticResource StatusPill}" IsTabStop="False"/>
                   <ContentControl Content="{Binding}" ContentTemplate="{StaticResource RiskPill}" Margin="8,0,0,0" IsTabStop="False"/>
@@ -636,7 +637,7 @@
           </Button>
           <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
             <TextBlock Text="{Binding [ToggleText]}" Width="76" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
-            <ToggleButton x:Name="tog" Tag="{Binding [Id]}" Style="{StaticResource Switch}" IsChecked="{Binding [Checked], Mode=OneWay}" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [Name]}"/>
+            <ToggleButton x:Name="tog" Tag="{Binding [Id]}" Style="{StaticResource Switch}" IsChecked="{Binding [Checked], Mode=OneWay}" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [Name]}" AutomationProperties.HelpText="{Binding [RequirementReason]}"/>
           </StackPanel>
         </Grid>
       </Border>

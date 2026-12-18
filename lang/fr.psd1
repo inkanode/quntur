@@ -278,6 +278,8 @@
   'note.onedrive.del' = 'OneDrive désinstallé (vos fichiers locaux ne sont pas touchés)'
   'note.onedrive.still' = 'OneDrive est toujours installé (la désinstallation a échoué)'
   'note.onedrive.nosetup' = 'OneDriveSetup.exe est introuvable dans Windows : impossible de désinstaller OneDrive'
+  'note.requires' = 'Ignoré : {app} est absent'
+  'note.requires.removal' = 'Ignoré : la suppression de {app} est sélectionnée'
   'note.onedrive.skip' = 'OneDrive ignoré : Quntur ne tourne pas avec votre compte utilisateur (OneDrive est propre à chaque utilisateur)'
   'note.onedrive.undo' = 'OneDrive est en cours de réinstallation : connectez-vous si vous voulez synchroniser à nouveau'
   'note.hiber.on' = 'Mise en veille prolongée active'

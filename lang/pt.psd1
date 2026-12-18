@@ -278,6 +278,8 @@
   'note.onedrive.del' = 'OneDrive desinstalado (seus arquivos locais não são tocados)'
   'note.onedrive.still' = 'O OneDrive continua instalado (o desinstalador não o removeu)'
   'note.onedrive.nosetup' = 'O OneDriveSetup.exe não foi encontrado no Windows: não foi possível desinstalar o OneDrive'
+  'note.requires' = 'Ignorado: {app} não está instalado'
+  'note.requires.removal' = 'Ignorado: a remoção de {app} foi selecionada'
   'note.onedrive.skip' = 'OneDrive ignorado: o Quntur não está rodando com sua conta de usuário (o OneDrive é por usuário)'
   'note.onedrive.undo' = 'O OneDrive está sendo reinstalado: entre nele se quiser voltar a sincronizar'
   'note.hiber.on' = 'Hibernação ativa'

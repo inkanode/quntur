@@ -483,7 +483,7 @@
       Id = 'ia.paint'; Category = 'ia'
       Name = 'IA de Paint'
       Detail = 'Quita de Paint Cocreator, Image Creator, el relleno y el borrado generativos y el quitar fondo.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Paint'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint'; Name = 'DisableCocreator'; Value = 1; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint'; Name = 'DisableGenerativeFill'; Value = 1; Default = $null }
@@ -496,7 +496,7 @@
       Id = 'ia.notepad'; Category = 'ia'
       Name = 'IA del Bloc de notas'
       Detail = 'Quita del Bloc de notas las funciones de IA para resumir y reescribir texto.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Notepad'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\WindowsNotepad'; Name = 'DisableAIFeatures'; Value = 1; Default = $null }
       )
@@ -560,7 +560,7 @@
       Id = 'edge.ia'; Category = 'edge'
       Name = 'IA y barra lateral de Edge'
       Detail = 'Apaga Copilot, la barra lateral y las funciones de IA de Edge que leen tus páginas e historial.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, tiny11'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, tiny11'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'CopilotCDPPageContext'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'CopilotPageContext'; Value = 0; Default = $null }
@@ -577,7 +577,7 @@
       Id = 'edge.anuncios'; Category = 'edge'
       Name = 'Anuncios y sugerencias de Edge'
       Detail = 'Sin noticias en la pestaña nueva, asistente de compras, Rewards ni recomendaciones en Edge.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'NewTabPageContentEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'EdgeShoppingAssistantEnabled'; Value = 0; Default = $null }
@@ -591,7 +591,7 @@
       Id = 'edge.telemetria'; Category = 'edge'
       Name = 'Telemetría y primer inicio de Edge'
       Detail = 'Edge no envía datos de uso ni opiniones y se salta la pantalla de bienvenida.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'PersonalizationReportingEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'DiagnosticData'; Value = 0; Default = $null }
@@ -603,7 +603,7 @@
       Id = 'edge.predeterminado'; Category = 'edge'
       Name = 'Edge deja de pedir ser el predeterminado'
       Detail = 'Edge no insiste en convertirse en tu navegador predeterminado.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'DefaultBrowserSettingEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'DefaultBrowserSettingsCampaignEnabled'; Value = 0; Default = $null }
@@ -739,7 +739,7 @@
       Id = 'xbox.barra-avisos'; Category = 'xbox'
       Name = 'Avisos de la Game Bar'
       Detail = 'La Game Bar deja de mostrar su panel de bienvenida y sus consejos al abrir un juego.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, AtlasOS'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, AtlasOS'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'GameBar'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKCU:\Software\Microsoft\GameBar'; Name = 'ShowStartupPanel'; Value = 0; Default = 1 }
         @{ Type = 'Reg'; Path = 'HKCU:\Software\Microsoft\GameBar'; Name = 'GamePanelStartupTipIndex'; Value = 3; Default = $null }
@@ -901,7 +901,7 @@
       Id = 'edge.game-assist'; Category = 'edge'
       Name = 'Edge Game Assist'
       Detail = 'Quita el navegador superpuesto de Edge para juegos. No se puede reinstalar desde Quntur.'
-      Risk = 'Bajo'; Source = 'AtlasOS'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $false
+      Risk = 'Bajo'; Source = 'AtlasOS'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $false; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Appx'; Name = 'Microsoft.Edge.GameAssist'; State = 'Absent'; StoreId = $null }
       )
@@ -1249,7 +1249,7 @@
       Id = 'privacidad.tareas-office'; Category = 'privacidad'
       Name = 'Telemetría de Office (tareas)'
       Detail = 'Apaga las tareas programadas que envían datos de uso de Office a Microsoft. Office funciona igual.'
-      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'OfficeTelemetry'
       Actions = @(
         @{ Type = 'Task'; Path = '\Microsoft\Office\'; Name = 'OfficeTelemetryAgentFallBack'; State = 'Disabled' }
         @{ Type = 'Task'; Path = '\Microsoft\Office\'; Name = 'OfficeTelemetryAgentFallBack2016'; State = 'Disabled' }
@@ -1560,7 +1560,7 @@
       Id = 'publicidad.widgets-boton'; Category = 'publicidad'
       Name = 'Sin botón de Widgets'
       Detail = 'Quita el botón de Widgets de la barra de tareas. Los widgets siguen disponibles con Win+W.'
-      Risk = 'Bajo'; Source = 'Sophia Script, Optimizer, privacy.sexy'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'Explorer'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Sophia Script, Optimizer, privacy.sexy'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'Explorer'; Reversible = $true; Requires = 'Widgets'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'TaskbarDa'; Value = 0; Default = 1 }
       )
@@ -1569,7 +1569,7 @@
       Id = 'publicidad.widgets-politica'; Category = 'publicidad'
       Name = 'Widgets bloqueados por política'
       Detail = 'Bloquea el panel de Widgets y los widgets de la pantalla de bloqueo. No se pueden volver a activar desde Configuración.'
-      Risk = 'Bajo'; Source = 'AtlasOS'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'AtlasOS'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Widgets'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh'; Name = 'DisableWidgetsBoard'; Value = 1; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh'; Name = 'DisableWidgetsOnLockScreen'; Value = 1; Default = $null }
@@ -1656,7 +1656,7 @@
       Id = 'edge.errores-cartera'; Category = 'edge'
       Name = 'Edge sin páginas de error ni donaciones'
       Detail = 'Edge deja de proponer páginas alternativas cuando una web falla y apaga las donaciones de la Cartera. Menos servicios web en el navegador.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, winutil, privacy.sexy'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, winutil, privacy.sexy'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'AlternateErrorPagesEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'WalletDonationEnabled'; Value = 0; Default = $null }
@@ -1666,7 +1666,7 @@
       Id = 'edge.telemetria-extra'; Category = 'edge'
       Name = 'Telemetría adicional de Edge'
       Detail = 'Apaga más envíos de datos de Edge a Microsoft y activa No rastrear. Edge funciona igual, con menos datos compartidos.'
-      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy, winutil'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy, winutil'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'MetricsReportingEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'Edge3PSerpTelemetryEnabled'; Value = 0; Default = $null }
@@ -1680,7 +1680,7 @@
       Id = 'edge.barra-lateral-extra'; Category = 'edge'
       Name = 'Edge sin barra lateral extra ni Bing bar'
       Detail = 'Quita de Edge la barra lateral de apps, la barra de Bing, los juegos y el seguimiento de sitios. El navegador queda más limpio.'
-      Risk = 'Bajo'; Source = 'Optimizer, winutil, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Optimizer, winutil, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'WebWidgetAllowed'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'WebWidgetIsEnabledOnStartup'; Value = 0; Default = $null }
@@ -1696,7 +1696,7 @@
       Id = 'edge.colecciones-insider'; Category = 'edge'
       Name = 'Edge sin Colecciones ni promoción Insider'
       Detail = 'Apaga las Colecciones de Edge y los anuncios de las versiones Insider. Pierdes la función de guardar páginas en colecciones.'
-      Risk = 'Bajo'; Source = 'winutil, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'winutil, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'EdgeCollectionsEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'MicrosoftEdgeInsiderPromotionEnabled'; Value = 0; Default = $null }
@@ -1706,7 +1706,7 @@
       Id = 'edge.pagina-nueva-extra'; Category = 'edge'
       Name = 'Edge: pestaña nueva sin extras'
       Detail = 'Deja la pestaña nueva de Edge sin noticias, accesos rápidos, invitaciones a iniciar sesión ni pestañas promocionales. Queda solo el buscador.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'EdgeDiscoverEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'NewTabPageQuickLinksEnabled'; Value = 0; Default = $null }
@@ -1720,7 +1720,7 @@
       Id = 'edge.ia-extra'; Category = 'edge'
       Name = 'IA adicional de Edge apagada'
       Detail = 'Apaga funciones de IA de Edge como los temas generados, el contexto de Copilot en la página y los servicios de pestañas. Menos IA en el navegador.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @('Seguro', 'Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'AIGenThemesEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'EdgeEntraCopilotPageContext'; Value = 0; Default = $null }
@@ -1732,7 +1732,7 @@
       Id = 'edge.busqueda-bing'; Category = 'edge'
       Name = 'Edge sin sugerencias de búsqueda web'
       Detail = 'Apaga las sugerencias de búsqueda, Bing en la barra de direcciones y los servicios web de Edge. Escribir direcciones deja de sugerir resultados.'
-      Risk = 'Medio'; Source = 'privacy.sexy'; Profiles = @('Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Medio'; Source = 'privacy.sexy'; Profiles = @('Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Edge'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'SearchSuggestEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'AddressBarMicrosoftSearchInBingProviderEnabled'; Value = 0; Default = $null }
@@ -1754,7 +1754,7 @@
       Id = 'xbox.barra-nexus'; Category = 'xbox'
       Name = 'Game Bar sin integración Nexus'
       Detail = 'Desactiva la integración Nexus de la Game Bar. La barra funciona con su diseño clásico.'
-      Risk = 'Bajo'; Source = 'AtlasOS, Win11Debloat, Optimizer'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'AtlasOS, Win11Debloat, Optimizer'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'GameBar'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKCU:\Software\Microsoft\GameBar'; Name = 'UseNexusForGameBarEnabled'; Value = 0; Default = 1 }
       )
@@ -1778,7 +1778,7 @@
       Id = 'xbox.tareas-guardado'; Category = 'xbox'
       Name = 'Tareas de guardado en la nube de Xbox'
       Detail = 'Apaga las tareas que sincronizan tus partidas guardadas de Xbox. Los juegos de Xbox ya no suben ni bajan partidas solos.'
-      Risk = 'Bajo'; Source = 'Optimizer'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Optimizer'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'XboxGameSave'
       Actions = @(
         @{ Type = 'Task'; Path = '\Microsoft\XblGameSave\'; Name = 'XblGameSaveTask'; State = 'Disabled' }
         @{ Type = 'Task'; Path = '\Microsoft\XblGameSave\'; Name = 'XblGameSaveTaskLogon'; State = 'Disabled' }
@@ -1806,7 +1806,7 @@
       Id = 'hardware.nvidia-telemetria'; Category = 'hardware'
       Name = 'Telemetría de NVIDIA'
       Detail = 'Detiene el servicio y las tareas con que los controladores de NVIDIA envían datos de uso. Los controladores y los juegos siguen igual.'
-      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Optimizer, privacy.sexy'; Profiles = @('Equilibrado', 'Agresivo'); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'NvidiaTelemetry'
       Actions = @(
         @{ Type = 'Service'; Name = 'NvTelemetryContainer'; Start = 'Disabled'; Default = 'Automatic' }
         @{ Type = 'Task'; Path = '\'; Name = 'NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}'; State = 'Disabled' }
@@ -2004,7 +2004,7 @@
       Id = 'interfaz.nav-onedrive'; Category = 'interfaz'
       Name = 'Panel del Explorador sin OneDrive'
       Detail = 'Quita OneDrive del panel izquierdo del Explorador de archivos. OneDrive sigue funcionando y sus archivos siguen en su carpeta.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, privacy.sexy'; Profiles = @(); Group = $null; Restart = 'Explorer'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, privacy.sexy'; Profiles = @(); Group = $null; Restart = 'Explorer'; Reversible = $true; Requires = 'OneDrive'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKCU:\Software\Classes\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}'; Name = 'System.IsPinnedToNameSpaceTree'; Value = 0; Default = $null }
       )
@@ -2179,7 +2179,7 @@
       Id = 'navegadores.brave'; Category = 'navegadores'
       Name = 'Brave sin extras'
       Detail = 'Apaga en Brave el chat de IA, las noticias, las recompensas, Talk, la VPN y la cartera. Brave queda como un navegador sencillo.'
-      Risk = 'Bajo'; Source = 'Win11Debloat, winutil'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat, winutil'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Brave'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave'; Name = 'BraveAIChatEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave'; Name = 'BraveNewsDisabled'; Value = 1; Default = $null }
@@ -2193,7 +2193,7 @@
       Id = 'navegadores.chrome-ia'; Category = 'navegadores'
       Name = 'Chrome sin IA'
       Detail = 'Apaga en Chrome las funciones de IA: Gemini, modo IA, ayuda para escribir, temas generados y comparar pestañas. Chrome queda sin asistentes de IA.'
-      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Risk = 'Bajo'; Source = 'Win11Debloat'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true; Requires = 'Chrome'
       Actions = @(
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Google\Chrome'; Name = 'AIModeSettings'; Value = 1; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Google\Chrome'; Name = 'ChromeSuggestionsSettings'; Value = 1; Default = $null }

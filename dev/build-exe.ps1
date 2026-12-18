@@ -24,7 +24,7 @@ $files.Add('VERSION')
 $files.Add('brand\quntur.ico')
 Get-ChildItem (Join-Path $root 'brand') -File -Filter 'quntur-*.png' | ForEach-Object { $files.Add($_.FullName.Substring($root.Length + 1)) }
 $files = $files | Where-Object { $_ -notmatch '\.log$' } | Sort-Object -Unique
-foreach ($need in 'ui\setup.ps1', 'ui\setup.xaml', 'ui\theme.xaml', 'ui\common.ps1', 'ui\update.ps1', 'VERSION') { if ($files -notcontains $need) { throw "not in the package whitelist: $need" } }
+foreach ($need in 'ui\setup.ps1', 'ui\setup.xaml', 'ui\theme.xaml', 'ui\common.ps1', 'ui\requires.ps1', 'ui\update.ps1', 'VERSION') { if ($files -notcontains $need) { throw "not in the package whitelist: $need" } }
 foreach ($f in $files) { if (-not (Test-Path (Join-Path $root $f))) { throw "missing app file: $f" } }
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('quntur-build-' + [guid]::NewGuid().ToString('N'))
