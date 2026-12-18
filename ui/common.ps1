@@ -236,6 +236,59 @@ function Write-UiLog([string]$msg) {
   try { Add-Content -Path (Join-Path $env:TEMP 'quntur-ui-error.log') -Value ('{0} {1}' -f (Get-Date -f s), $msg) } catch { }
 }
 function Vis($b) { if ($b) { [Windows.Visibility]::Visible } else { [Windows.Visibility]::Collapsed } }
+
+# ---------- Free RAM (manual, never scheduled) ----------
+# Trims the working set of every process it can open (psapi EmptyWorkingSet), then purges the standby list
+# (NtSetSystemInformation: SystemMemoryListInformation = 80, MemoryPurgeStandbyList = 4, which needs SeProfileSingleProcessPrivilege).
+# Returns the MB of available physical memory gained (never negative). It does not relaunch anything: it throws when not elevated,
+# and the callers (window and tray, both already elevated by ui.ps1) show that as a notice. It also runs in a Start-Async runspace.
+function Invoke-FreeRam {
+  $me = [Security.Principal.WindowsIdentity]::GetCurrent()
+  if (-not (New-Object Security.Principal.WindowsPrincipal $me).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Free RAM needs administrator rights.' }
+  if (-not ('Quntur.Ram' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+namespace Quntur {
+  public static class Ram {
+    [StructLayout(LayoutKind.Sequential)] struct MemStatus { public uint len, load; public ulong totalPhys, availPhys, totalPage, availPage, totalVirt, availVirt, availExt; }
+    [StructLayout(LayoutKind.Sequential, Pack = 1)] struct TokPriv { public int count; public long luid; public int attr; }
+    [DllImport("psapi.dll")] static extern bool EmptyWorkingSet(IntPtr h);
+    [DllImport("ntdll.dll")] static extern int NtSetSystemInformation(int cls, ref int info, int len);
+    [DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx(ref MemStatus m);
+    [DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+    [DllImport("advapi32.dll", SetLastError = true)] static extern bool OpenProcessToken(IntPtr p, int access, out IntPtr tok);
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern bool LookupPrivilegeValue(string sys, string name, out long luid);
+    [DllImport("advapi32.dll", SetLastError = true)] static extern bool AdjustTokenPrivileges(IntPtr tok, bool disableAll, ref TokPriv n, int len, IntPtr prev, IntPtr retLen);
+    public static bool Trim(IntPtr h) { return EmptyWorkingSet(h); }
+    public static int PurgeStandby() { int cmd = 4; return NtSetSystemInformation(80, ref cmd, 4); }
+    public static ulong AvailBytes() { MemStatus m = new MemStatus(); m.len = 64; GlobalMemoryStatusEx(ref m); return m.availPhys; }
+    // TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY; true only when the privilege was really enabled (ERROR_NOT_ALL_ASSIGNED = 1300 means no).
+    public static bool EnablePrivilege(string name) {
+      IntPtr tok;
+      if (!OpenProcessToken(GetCurrentProcess(), 0x28, out tok)) return false;
+      try {
+        TokPriv tp = new TokPriv(); tp.count = 1; tp.attr = 2;
+        if (!LookupPrivilegeValue(null, name, out tp.luid)) return false;
+        return AdjustTokenPrivileges(tok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero) && Marshal.GetLastWin32Error() == 0;
+      }
+      finally { CloseHandle(tok); }
+    }
+  }
+}
+'@
+  }
+  if (-not [Quntur.Ram]::EnablePrivilege('SeProfileSingleProcessPrivilege')) { throw 'Could not enable SeProfileSingleProcessPrivilege.' }
+  $before = [Quntur.Ram]::AvailBytes()
+  foreach ($p in [Diagnostics.Process]::GetProcesses()) {
+    try { [void][Quntur.Ram]::Trim($p.Handle) } catch { } finally { $p.Dispose() }
+  }
+  [void][Quntur.Ram]::PurgeStandby()
+  $after = [Quntur.Ram]::AvailBytes()
+  if ($after -le $before) { return 0 }
+  [int][math]::Round(($after - $before) / 1MB)
+}
 function Glyph([int]$cp) { [string][char]$cp }
 # Loads a window from XAML; the marker <!--@THEME@--> is replaced by theme.xaml (same folder), the one shared resource set.
 function Import-QunturXaml([string]$file) {

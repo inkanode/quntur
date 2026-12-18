@@ -239,7 +239,7 @@ $ui = @{}
 foreach ($n in 'Root', 'Body', 'NavCol', 'Search', 'NavList', 'NavHost', 'NavInd', 'Content', 'DetailCol', 'PageScroll', 'CatList', 'RowList', 'XboxList',
   'LangBox', 'TogTask', 'TogTray', 'TogStart', 'BtnOpenDir', 'BtnOpenLog', 'BtnWeb', 'Detail', 'BtnFixOne', 'BtnDetClose', 'BtnDiscard', 'BtnReview',
   'BtnLog', 'LogBox', 'Toast', 'BtnToastClose', 'DlgOverlay', 'DlgScroll', 'DlgAdd', 'DlgDel', 'DlgHardBar', 'BtnDlgOk', 'BtnDlgCancel', 'BtnMin', 'BtnMax',
-  'AppList', 'DetailScroll', 'BtnClose', 'BtnCheck', 'BtnFix', 'HeroBg', 'HeroIc', 'SegHost', 'SegInd', 'SegSeguro', 'SegEquilibrado', 'SegAgresivo',
+  'AppList', 'DetailScroll', 'BtnClose', 'BtnCheck', 'BtnRam', 'BtnFix', 'HeroBg', 'HeroIc', 'SegHost', 'SegInd', 'SegSeguro', 'SegEquilibrado', 'SegAgresivo',
   'UpdSrcBox', 'TogUpdAuto', 'BtnUpdCheck', 'BtnUpdApply', 'BtnUpdFile', 'BtnUpdDir', 'BtnUpdBar', 'BtnUpdDismiss') {
   $ui[$n] = $win.FindName($n)
 }
@@ -444,6 +444,7 @@ function Update-Texts {
   $VM.Begin()
   foreach ($k in $es.Keys) { $VM["t.$k"] = T $k }
   $VM['CheckSizer'] = T 'pg.item' @{ name = (T 'home.checking'); i = '000'; n = '000' } # widest busy text: keeps BtnCheck from resizing with the count
+  Update-Ram
   $VM.End()
 }
 function Update-LangBox {
@@ -603,6 +604,26 @@ function Show-Toast([string]$title, [string]$text) {
   }
   $VM.Begin(); $VM['ToastTitle'] = $title; $VM['ToastText'] = $text; $VM['ToastVis'] = (Vis $true); $VM.End()
   $ToastTimer.Stop(); $ToastTimer.Start()
+}
+
+# ---------- Free RAM (manual only: window button and tray item) ----------
+$script:RamBusy = $false; $script:RamMsg = ''
+function Update-Ram {
+  $VM.Begin()
+  $VM['RamIdle'] = (-not $script:RamBusy)
+  $VM['RamBtnText'] = $(if ($script:RamBusy) { T 'ram.busy' } else { T 'ram.btn' })
+  $VM['RamResult'] = $script:RamMsg; $VM['RamResultVis'] = (Vis ([bool]$script:RamMsg))
+  $VM.End()
+}
+function Start-FreeRam {
+  if ($script:RamBusy) { return }
+  $script:RamBusy = $true; $script:RamMsg = ''; Update-Ram
+  Start-Async ${function:Invoke-FreeRam} @() {
+    param($res, $errs)
+    $script:RamBusy = $false
+    if ($errs -or -not $res.Count) { $script:RamMsg = T 'ram.fail'; Update-Ram; Show-Toast 'Quntur' $script:RamMsg; return }
+    $script:RamMsg = T 'ram.done' @{ n = [int]$res[0] }; Update-Ram; Show-Toast (T 'tray.ram') $script:RamMsg
+  }
 }
 
 # ---------- Engine and background tasks ----------
@@ -978,8 +999,8 @@ function Update-TrayText {
   $tip = if ($n -gt 0) { T 'tray.tip.out' @{ n = $n } } else { T 'tray.tip.ok' }
   $script:NI.Text = $tip.Substring(0, [math]::Min(63, $tip.Length))
   $m = $script:NIMenu
-  $m.Items[0].Text = T 'tray.open'; $m.Items[1].Text = T 'act.check'; $m.Items[2].Text = T 'tray.games'
-  $m.Items[4].Text = T 'tray.log'; $m.Items[5].Text = T 'tray.exit'
+  $m.Items[0].Text = T 'tray.open'; $m.Items[1].Text = T 'act.check'; $m.Items[2].Text = T 'tray.games'; $m.Items[3].Text = T 'tray.ram'; $m.Items[3].ToolTipText = T 'ram.tip'; $m.Items[3].Enabled = (-not $script:RamBusy)
+  $m.Items[5].Text = T 'tray.log'; $m.Items[6].Text = T 'tray.exit'
   $m.Items[2].Checked = $script:Applied.Contains('xbox.minimo')
 }
 function Show-Window {
@@ -1013,12 +1034,13 @@ function Initialize-Tray {
   }
   else { $ni.Icon = [Drawing.SystemIcons]::Application }
   $menu = New-Object Windows.Forms.ContextMenuStrip
-  foreach ($i in 0..5) { if ($i -eq 3) { [void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator)) } else { [void]$menu.Items.Add((New-Object Windows.Forms.ToolStripMenuItem)) } }
+  foreach ($i in 0..6) { if ($i -eq 4) { [void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator)) } else { [void]$menu.Items.Add((New-Object Windows.Forms.ToolStripMenuItem)) } }
   $menu.Items[0].add_Click({ Show-Window; Go-Page 'inicio' })
   $menu.Items[1].add_Click({ Start-Check })
   $menu.Items[2].add_Click({ Set-GamesMode (-not $script:Applied.Contains('xbox.minimo')) })
-  $menu.Items[4].add_Click({ Show-Window; $VM['LogVis'] = (Vis $true); $VM['LogChev'] = (Glyph 0xE70E); [void]$ui.LogBox.Focus() })
-  $menu.Items[5].add_Click({ Exit-App })
+  $menu.Items[3].add_Click({ Start-FreeRam })
+  $menu.Items[5].add_Click({ Show-Window; $VM['LogVis'] = (Vis $true); $VM['LogChev'] = (Glyph 0xE70E); [void]$ui.LogBox.Focus() })
+  $menu.Items[6].add_Click({ Exit-App })
   $menu.add_Opening({ Update-TrayText })
   $ni.ContextMenuStrip = $menu
   $ni.add_MouseClick({ param($s, $e) if ($e.Button -eq [Windows.Forms.MouseButtons]::Left) { Show-Window } })
@@ -1097,6 +1119,7 @@ $ui.Search.add_TextChanged({
     if ($script:Query) { $script:Page = 'buscar' } elseif ($script:Page -eq 'buscar') { $script:Page = 'inicio' }
     Update-AllRows; Update-Nav; Update-Page; Update-Detail; Request-Indicators })
 Wire 'BtnCheck' { Start-Check }
+Wire 'BtnRam' { Start-FreeRam }
 Wire 'BtnFix' { Open-Dialog 'fix' (Get-OutIds) }
 Wire 'BtnFixOne' { if ($script:Selected -and (Get-OutCount $script:Selected) -gt 0) { Open-Dialog 'fix' @($script:Selected) $true } }
 Wire 'BtnDetClose' { $script:Drawer = $false; Update-Detail }

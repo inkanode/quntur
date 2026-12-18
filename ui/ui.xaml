@@ -207,6 +207,18 @@
                   <TextBlock Text="{Binding [ProfNote]}" Style="{StaticResource TxtSmall}" Margin="16,0,16,16" LineHeight="16"/>
                 </StackPanel>
               </Border>
+              <Border Style="{StaticResource CardBox}" Margin="0,8,0,0">
+                <Grid Margin="16,12" MinHeight="44">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE895;"/>
+                  <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [t.ram.t]}"/>
+                    <TextBlock Text="{Binding [t.ram.tip]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" LineHeight="16"/>
+                    <TextBlock Text="{Binding [RamResult]}" Visibility="{Binding [RamResultVis]}" AutomationProperties.LiveSetting="Polite" Margin="0,6,0,0"/>
+                  </StackPanel>
+                  <Button x:Name="BtnRam" Grid.Column="2" Style="{StaticResource BtnStd}" VerticalAlignment="Center" Content="{Binding [RamBtnText]}" IsEnabled="{Binding [RamIdle]}" ToolTip="{Binding [t.ram.tip]}" AutomationProperties.Name="{Binding [t.ram.btn]}"/>
+                </Grid>
+              </Border>
               <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.home.cats]}"/>
               <ItemsControl x:Name="CatList" ItemTemplate="{StaticResource CatRow}" Focusable="False"/>
             </StackPanel>

@@ -74,7 +74,7 @@ The main window is WPF built from XAML (`ui.xaml`, `theme.xaml`) and driven by `
 - It **never changes the system itself**. It asks the engine to, as a child process, and follows its progress through `progreso.json`.
 - It shows state from `config.json`, `revision.json` and `registro.jsonl`, in the language you chose.
 - Changes are staged: you toggle tweaks, a bar shows how many are pending, and the confirmation dialog lists what will be applied and what will be undone before anything runs.
-- The tray icon, when on, shows how many tweaks are out of place and has a **Game mode** entry.
+- The tray icon, when on, shows how many tweaks are out of place and has a **Game mode** entry and a **Free RAM** entry (manual only, it never runs on its own).
 
 `ui/common.ps1` holds what the main window and the installer share: design tokens, the language loader, window helpers and the code that creates and removes tasks and shortcuts. For previews, `ui.ps1 -Shot <png>` renders the window offscreen to PNG files without starting the engine or writing any state; the screenshots in the README come from it.
 
