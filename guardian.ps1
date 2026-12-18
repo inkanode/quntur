@@ -113,9 +113,13 @@ function Read-Json($file) {
   if (Test-Path $file) { ConvertTo-Hash (Get-Content $file -Raw -Encoding UTF8 | ConvertFrom-Json) }
 }
 function Save-Json($file, $obj) {
-  $tmp = "$file.tmp"
-  [IO.File]::WriteAllText($tmp, (ConvertTo-Json -InputObject $obj -Depth 10), (New-Object Text.UTF8Encoding $false))
-  Move-Item $tmp $file -Force
+  $tmp = "$file.$([guid]::NewGuid().ToString('N')).tmp"
+  try {
+    [IO.File]::WriteAllText($tmp, (ConvertTo-Json -InputObject $obj -Depth 10), (New-Object Text.UTF8Encoding $false))
+    if ([IO.File]::Exists($file)) { [IO.File]::Replace($tmp, $file, [NullString]::Value) }
+    else { [IO.File]::Move($tmp, $file) }
+  }
+  finally { Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue }
 }
 
 # ---------- Language and texts (lang\<code>.psd1), same rules as the interface ----------
@@ -184,7 +188,7 @@ function Write-Report([string]$mode, [int]$n, $items) {
   foreach ($e in $items) { $lines.Add('   ' + $(if ($e.ind) { '  ' } else { '' }) + (Format-Msg $e.m)) }
   [IO.File]::AppendAllLines($Log, [string[]]$lines.ToArray(), $enc)
   $notes = @(foreach ($e in $items) { [ordered]@{ id = $e.id; k = $e.m.k; a = $e.m.a } })
-  $rec = [ordered]@{ at = (Get-Date -f s); mode = $mode; n = $n; notes = $notes }
+  $rec = [ordered]@{ at = (Get-Date -f s); pid = $PID; mode = $mode; n = $n; notes = $notes }
   [IO.File]::AppendAllLines($Journal, [string[]]@(ConvertTo-Json -InputObject $rec -Depth 10 -Compress), $enc)
   # Trimming: past 512 KB only the last 300 lines are kept
   if ((Get-Item $Journal).Length -gt 524288) {
@@ -202,7 +206,7 @@ function Get-Catalog { $sb = [scriptblock]::Create([IO.File]::ReadAllText($Catal
 
 function Get-Ordered($cat, $ids) { @($cat.Tweaks | Where-Object { $ids -contains $_.Id } | ForEach-Object { $_.Id }) }
 
-# Without config.json: the whole catalog except one of xbox.minimo / xbox.quitado (depending on juegos.on).
+# Without config.json: skip opt-in DISM actions and one of xbox.minimo / xbox.quitado (depending on juegos.on).
 function Get-Selection($cat) {
   $cfg = Read-Json $ConfigFile
   if ($cfg) {
@@ -212,7 +216,9 @@ function Get-Selection($cat) {
   }
   else {
     $skip = if ($modoJuegos) { 'xbox.quitado' } else { 'xbox.minimo' }
-    $want = @($cat.Tweaks | ForEach-Object { $_.Id } | Where-Object { $_ -ne $skip })
+    $want = @(foreach ($t in $cat.Tweaks) {
+        if ($t.Id -ne $skip -and -not @($t.Actions | Where-Object { $_.Type -in 'ReservedStorage', 'Capability' }).Count) { $t.Id }
+      })
   }
   # Tweaks of the same Group exclude each other: the first one in the catalog stays.
   $seen = @{}
@@ -288,6 +294,8 @@ function Get-ActionKey($a) {
     'Service' { "Service|$($a.Name)" }
     'Task' { "Task|$($a.Path)$($a.Name)" }
     'Appx' { "Appx|$($a.Name)" }
+    'ReservedStorage' { 'ReservedStorage' }
+    'Capability' { "Capability|$($a.Name)" }
     'Custom' { "Custom|$($a.Handler)" }
   }
 }
@@ -301,16 +309,23 @@ function Get-Phase($t, $a) {
 }
 # Saves the real previous state of the tweak's actions that have no record yet.
 function Save-Snapshot($t) {
+  $before = $State[$t.Id]
+  $next = if ($null -ne $before) { $before.Clone() } else { @{} }
   $dirty = $false
   foreach ($a in $t.Actions) {
     if ($a.Type -eq 'Custom') { continue }
     $k = Get-ActionKey $a
-    if ($null -ne (Get-Rec $t $k)) { continue }
-    if (-not $State.ContainsKey($t.Id)) { $State[$t.Id] = @{} }
-    $State[$t.Id][$k] = & "Get-$($a.Type)State" $a
+    if ($null -ne $next[$k]) { continue }
+    $next[$k] = & "Get-$($a.Type)State" $a
     $dirty = $true
   }
-  if ($dirty) { Save-Json $StateFile $State }
+  if (-not $dirty) { return }
+  $State[$t.Id] = $next
+  try { Save-Json $StateFile $State }
+  catch {
+    if ($null -eq $before) { $State.Remove($t.Id) } else { $State[$t.Id] = $before }
+    throw
+  }
 }
 
 # ---------- Reg handler ----------
@@ -678,12 +693,61 @@ function Undo-CompactOSAction($t, $a, $rec) {
   Msg 'note.compact.undo'
 }
 
+# ---------- Reserved storage handler ----------
+function Get-ReservedStorageState($a) {
+  $state = [string](Get-WindowsReservedStorageState -ErrorAction Stop).ReservedStorageState
+  if ($state -notin 'Enabled', 'Disabled') { throw "Unexpected reserved storage state: $state" }
+  @{ Enabled = ($state -eq 'Enabled') }
+}
+function Test-ReservedStorageAction($t, $a) {
+  if ((Get-ReservedStorageState $a).Enabled) { Msg 'note.reserved-storage.enabled' }
+}
+function Set-ReservedStorage([string]$state) {
+  $output = dism.exe /Online /Set-ReservedStorageState "/State:$state" 2>&1
+  if ($LASTEXITCODE -notin 0, 3010) { throw "DISM ($LASTEXITCODE): $($output -join ' ')" }
+}
+function Set-ReservedStorageAction($t, $a) { Set-ReservedStorage 'Disabled' }
+function Undo-ReservedStorageAction($t, $a, $rec) {
+  if ($rec.Enabled -and -not (Get-ReservedStorageState $a).Enabled) { Set-ReservedStorage 'Enabled' }
+}
+
+# ---------- Windows capability handler ----------
+# Match the complete unversioned name before the DISM identity separator (~~~~).
+function Get-CapabilityState($a) {
+  if ($null -eq $script:WindowsCapabilities) {
+    $script:WindowsCapabilities = @(Get-WindowsCapability -Online -ErrorAction Stop)
+  }
+  $prefix = "$($a.Name)~~~~"
+  $caps = @($script:WindowsCapabilities | Where-Object { $_.Name.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })
+  if ($caps.Count -gt 1) { throw "Ambiguous Windows capability: $($a.Name)" }
+  @{ Name = $caps.Name; Installed = ($caps.State -eq 'Installed') }
+}
+function Test-CapabilityAction($t, $a) {
+  if ((Get-CapabilityState $a).Installed) { Msg 'note.capability.installed' @{ id = $t.Id } }
+}
+function Set-CapabilityAction($t, $a) {
+  $cap = Get-CapabilityState $a
+  if (-not $cap.Installed) { return }
+  try { Remove-WindowsCapability -Online -Name $cap.Name -ErrorAction Stop | Out-Null }
+  finally { $script:WindowsCapabilities = $null }
+}
+function Undo-CapabilityAction($t, $a, $rec) {
+  if (-not $rec.Installed) { return }
+  $cap = Get-CapabilityState $a
+  if ($cap.Installed) { return }
+  $name = if ($cap.Name) { $cap.Name } else { $rec.Name }
+  try { Add-WindowsCapability -Online -Name $name -ErrorAction Stop | Out-Null }
+  catch { throw (T 'note.capability.restore-failed' @{ name = $name; err = $_.Exception.Message }) }
+  finally { $script:WindowsCapabilities = $null }
+}
+
 # ---------- Generic engine ----------
 # Test-Tweak: notes about what is out of place (empty = all good). Read only.
 function Test-Tweak($t, $phase) {
   foreach ($a in $t.Actions) {
     if ($phase -and (Get-Phase $t $a) -ne $phase) { continue }
-    & "Test-$(Get-Kind $a)Action" $t $a
+    try { & "Test-$(Get-Kind $a)Action" $t $a }
+    catch { Msg 'note.fail' @{ name = (Get-ActionKey $a); err = $_.Exception.Message } }
   }
 }
 # Invoke-Tweak: applies what is missing (saving the previous state first) and returns the notes.
@@ -704,13 +768,13 @@ function Invoke-Tweak($t, $phase) {
   }
 }
 # Get-Adoptable: catalog ids that are NOT in $have and already meet all their actions (Test-Tweak with no notes).
-# Skips those of a Group (mutually exclusive), those with Custom actions and those in "off". Only reads the system.
+# Skips groups, custom actions, opt-in DISM actions and ids in "off". Only reads the system.
 function Get-Adoptable($cat, $have) {
   $offIds = @(Get-OffIds)
   foreach ($t in $cat.Tweaks) {
     if ($have -contains $t.Id -or $offIds -contains $t.Id -or $t.Group) { continue }
     $acts = @($t.Actions)
-    if (-not $acts.Count -or @($acts | Where-Object { $_.Type -eq 'Custom' }).Count) { continue }
+    if (-not $acts.Count -or @($acts | Where-Object { $_.Type -in 'Custom', 'ReservedStorage', 'Capability' }).Count) { continue }
     $ok = $true
     try {
       foreach ($a in $acts) {
@@ -728,7 +792,12 @@ function Undo-Tweak($t) {
     if ($null -eq $rec -and (Test-Kept $t $a)) { continue }  # kept app that Quntur never touched: nothing to reinstall
     & "Undo-$(Get-Kind $a)Action" $t $a $rec
   }
-  if ($State.ContainsKey($t.Id)) { $State.Remove($t.Id); Save-Json $StateFile $State }
+  if ($State.ContainsKey($t.Id)) {
+    $previous = $State[$t.Id]
+    $State.Remove($t.Id)
+    try { Save-Json $StateFile $State }
+    catch { $State[$t.Id] = $previous; throw }
+  }
 }
 
 # ---------- Selection and flags ----------
@@ -792,17 +861,27 @@ if ($Adopt) { return }
 if ($Deshacer -and -not $Check) {
   $out = New-Object System.Collections.Generic.List[object]
   $pgI = 0; $pgN = @($Deshacer).Count
+  $undone = @()
   foreach ($id in $Deshacer) {
     Set-RunProgress 'undo' $pgI $pgN "$id" -Force; $pgI++
     if (-not $byId.ContainsKey($id)) { $out.Add(@{ id = $null; m = (Msg 'note.unknown' @{ id = "$id" }); c = $true; ind = $false }); continue }
-    $out.Add(@{ id = $id; m = (Msg 'note.undone' @{ id = "$id" }); c = $true; ind = $false })
-    foreach ($m in @(Undo-Tweak $byId[$id])) { if ($m) { $out.Add(@{ id = $id; m = $m; c = $true; ind = $true }) } }
+    try {
+      $notes = @(Undo-Tweak $byId[$id])
+      $undone += $id
+      $out.Add(@{ id = $id; m = (Msg 'note.undone' @{ id = "$id" }); c = $true; ind = $false })
+      foreach ($m in $notes) { if ($m) { $out.Add(@{ id = $id; m = $m; c = $true; ind = $true }) } }
+    }
+    catch {
+      $out.Add(@{ id = $id; m = (Msg 'note.fail' @{ name = "$id"; err = $_.Exception.Message }); c = $false; ind = $false })
+    }
   }
   Clear-RunProgress
-  $offNow = @(Get-OffIds) + @($Deshacer | Where-Object { $byId.ContainsKey($_) })
-  Save-Config (Get-Ordered $cat @($sel | Where-Object { $Deshacer -notcontains $_ })) $offNow
-  Write-Report 'undo' @($Deshacer).Count $out
+  $offNow = @(Get-OffIds) + $undone
+  $enabled = @($sel | Where-Object { $undone -notcontains $_ })
+  Save-Config (Get-Ordered $cat $enabled) $offNow
+  Write-Report 'undo' $undone.Count $out
   $out | ForEach-Object { $(if ($_.ind) { '  ' } else { '' }) + (Format-Msg $_.m) }
+  if (@($out | Where-Object { -not $_.c }).Count) { exit 1 }
   return
 }
 

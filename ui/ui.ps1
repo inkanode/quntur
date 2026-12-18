@@ -82,6 +82,8 @@ $TwIcon = @{
   'edge.game-assist' = 0xE7FC; 'privacidad.portapapeles' = 0xE77F; 'hardware.hibernacion' = 0xE708; 'interfaz.explorer-inicio' = 0xE80F; 'interfaz.inicio-nube' = 0xE753; 'interfaz.unidades-duplicadas' = 0xE88E; 'interfaz.mouse-precision' = 0xE962; 'interfaz.sticky-keys' = 0xE765
   'apps.servicios-sin-uso' = 0xE713; 'apps.fax' = 0xE749
   'apps.basicas' = 0xE8A9; 'apps.codecs' = 0xE8B2; 'apps.paint3d' = 0xE790; 'apps.patrocinadas-extra' = 0xE7BF
+  'sistema.almacenamiento-reservado' = 0xE8B7; 'apps.openssh-cliente' = 0xE756; 'apps.powershell-ise' = 0xE756; 'apps.vbscript' = 0xE756
+  'edge.modo-ie' = 0xE774; 'sistema.hello-face' = 0xE77B; 'apps.administracion-impresion' = 0xE749
   'privacidad.telemetria-cv' = 0xE9D9; 'privacidad.ubicacion-acceso' = 0xE707; 'privacidad.apps-segundo-plano' = 0xE71D; 'privacidad.mfu' = 0xE81C; 'privacidad.sincronizacion-extra' = 0xE895; 'privacidad.experiencias-compartidas' = 0xE8C8; 'privacidad.consejos-en-linea' = 0xE946; 'privacidad.mrt-informes' = 0xEA18; 'privacidad.compat-motor' = 0xE713; 'privacidad.licencia-ticket' = 0xE8D7; 'privacidad.dev-telemetria' = 0xE943; 'privacidad.insider' = 0xE7BA; 'privacidad.oobe' = 0xE73E; 'privacidad.explorer-web' = 0xE838; 'privacidad.asistencia-remota' = 0xE716; 'privacidad.tareas-ceip-extra' = 0xE9D9; 'privacidad.tareas-office' = 0xE8A7; 'privacidad.servicios-diag' = 0xE9D9; 'privacidad.errores-microsoft' = 0xE7BA; 'privacidad.portapapeles-historial' = 0xE77F; 'privacidad.voz-activacion' = 0xE720; 'privacidad.ubicacion-politicas' = 0xE707; 'privacidad.recientes-al-salir' = 0xE81C; 'privacidad.medios-metadatos' = 0xE8B2; 'privacidad.consentimiento-capacidades' = 0xE77B; 'privacidad.tareas-familia' = 0xE716; 'privacidad.ceip-sqm-ruta' = 0xE9D9; 'busqueda.bing-extra' = 0xE721; 'busqueda.nube' = 0xE753; 'busqueda.destacados' = 0xE721; 'busqueda.historial' = 0xE81C; 'busqueda.cortana' = 0xE720; 'busqueda.remoto' = 0xE774; 'ia.copilot-barra' = 0xE99A; 'ia.consentimiento-ia' = 0xE99A; 'publicidad.contenido-suscrito' = 0xE789; 'publicidad.inicio-recomendado-hklm' = 0xE80F; 'publicidad.notificaciones-off' = 0xE7ED; 'publicidad.centro-notificaciones' = 0xE7ED; 'publicidad.spotlight-equipo' = 0xE91B; 'publicidad.bloqueo-sugerencias' = 0xE72E; 'publicidad.experiencias-personalizadas' = 0xE789; 'publicidad.id-equipo' = 0xE8D7; 'publicidad.cdp-promo' = 0xE7BF; 'publicidad.widgets-boton' = 0xE7C4; 'publicidad.widgets-politica' = 0xE7C4; 'apps.recortes' = 0xE8C8; 'apps.groupme' = 0xE716; 'apps.promo-terceros' = 0xE7BF; 'apps.oem' = 0xE74C; 'edge.errores-cartera' = 0xE774; 'edge.telemetria-extra' = 0xE9D9; 'edge.barra-lateral-extra' = 0xE774; 'edge.colecciones-insider' = 0xE8F1; 'edge.pagina-nueva-extra' = 0xE80F; 'edge.ia-extra' = 0xE99A; 'edge.busqueda-bing' = 0xE721; 'xbox.barra-nexus' = 0xE7FC; 'xbox.pantalla-completa' = 0xE7F4; 'xbox.tareas-guardado' = 0xE753; 'hardware.hibernar-menu' = 0xE7E8; 'hardware.standby-moderno' = 0xE708; 'hardware.nvidia-telemetria' = 0xE9D9; 'hardware.indexado' = 0xE721; 'hardware.superfetch' = 0xE950; 'hardware.sensores' = 0xE706; 'hardware.archivos-sin-conexion' = 0xE8B7; 'interfaz.tema-oscuro' = 0xE790; 'interfaz.snap-layouts' = 0xE7C4; 'interfaz.menu-rapido' = 0xE713; 'interfaz.imprimir-pantalla' = 0xE91B; 'interfaz.retardo-inicio' = 0xE7E8; 'interfaz.ajustes-inicio' = 0xE713; 'interfaz.barra-agrupar' = 0xE7C4; 'interfaz.inicio-lista' = 0xE71D; 'interfaz.animaciones' = 0xE771; 'interfaz.autoplay' = 0xE8B2; 'interfaz.casillas' = 0xE73E; 'interfaz.nombre-acceso-directo' = 0xE8E5; 'interfaz.teclas-accesibilidad' = 0xE765; 'interfaz.teclado-tactil' = 0xE765; 'interfaz.explorer-vinculos' = 0xE838; 'interfaz.nav-onedrive' = 0xE753; 'interfaz.bloqueo-camara' = 0xE72E; 'interfaz.alt-tab' = 0xE7C4; 'interfaz.inicio-sin-todas-apps' = 0xE71D; 'interfaz.ultimo-activo' = 0xE7C4; 'interfaz.letras-unidad' = 0xE8B7; 'sistema.rutas-largas' = 0xE8B7; 'sistema.storage-sense' = 0xE74D; 'sistema.bsod-detallado' = 0xE7BA; 'sistema.logon-detallado' = 0xE946; 'sistema.cierre-rapido' = 0xE7E8; 'sistema.reloj-utc' = 0xE787; 'sistema.reinicio-sesion' = 0xE72E; 'sistema.rsop' = 0xE713; 'sistema.winsat' = 0xE9D9; 'sistema.svchost-agrupar' = 0xE770; 'sistema.compactos' = 0xE8B7; 'navegadores.brave' = 0xE909; 'navegadores.chrome-ia' = 0xE99A
 }
 $RevKey = @{
@@ -121,7 +123,11 @@ function Read-Config {
     if ($null -ne $o.tray) { $tray = [bool]$o.tray }
     if ($Profiles -contains [string]$o.profile) { $prof = [string]$o.profile }
   }
-  else { $want = @($Tweaks | ForEach-Object { $_.Id } | Where-Object { $_ -ne 'xbox.minimo' }) }
+  else {
+    $want = @(foreach ($t in $Tweaks) {
+        if ($t.Id -ne 'xbox.minimo' -and -not @($t.Actions | Where-Object { $_.Type -in 'ReservedStorage', 'Capability' }).Count) { $t.Id }
+      })
+  }
   $script:Cfg = @{ profile = $prof; lang = $lang; tray = $tray }
   if ($o -and $o.update) { $script:UpdCfg = ConvertTo-QunturUpdateCfg $o.update }
   # "off": ids turned off on purpose (the engine does not re-adopt them even if they are already in place on the system)
@@ -722,6 +728,7 @@ $ProgressFile = Join-Path $Root 'progreso.json'
 $script:UndoTotal = 0; $script:UndoDone = 0; $script:CurTok = @(); $script:PgShown = ''
 $script:Proc = $null; $script:StepI = 0; $script:StepN = 0; $script:OnDone = $null; $script:BusyKind = ''
 $script:Jobs = New-Object System.Collections.Generic.List[object]
+$script:UndoErrors = [ordered]@{}
 function Join-Args([string[]]$tok) {
   ($tok | ForEach-Object { if ($_ -match '^[A-Za-z0-9._\-]+$') { $_ } else { '"' + ($_ -replace '"', '\"') + '"' } }) -join ' '
 }
@@ -765,7 +772,14 @@ function Update-Progress {
 function Start-NextStep {
   if (@($script:CurTok).Count -and [string]@($script:CurTok)[0] -eq '-Deshacer') { $script:UndoDone += @($script:CurTok).Count - 1 }
   if ($script:Steps.Count -eq 0) { $script:CurTok = @(); Complete-Run; return }
-  $tok = $script:Steps.Dequeue(); $script:StepI++; $script:CurTok = @($tok); $script:PgShown = ''
+  $tok = $script:Steps.Dequeue(); $script:StepI++; $script:CurTok = @(); $script:PgShown = ''
+  if (-not @($tok).Count -and $script:UndoErrors.Count) {
+    $cfg = Read-JsonFile $ConfigFile
+    $ids = @($cfg.enabled | Where-Object { $_ -and -not $script:UndoErrors.Contains($_) })
+    if (-not $ids.Count) { Start-NextStep; return }
+    $tok = @('-Solo', ($ids -join ','))
+  }
+  $script:CurTok = @($tok)
   Remove-Item -LiteralPath $ProgressFile -Force -ErrorAction SilentlyContinue
   $name = Get-StepName $tok
   $VM.Begin()
@@ -784,11 +798,13 @@ function Complete-Run {
   Set-Busy $false ''
   Read-Config; Read-Revision
   if ($done) { & $done $ctx }
+  if ($script:UndoErrors.Count) { Show-Toast 'Quntur' (($script:UndoErrors.Values | ForEach-Object { $_ }) -join [Environment]::NewLine) }
   Refresh-All
   Start-AppInfo
 }
 function Start-Run($steps, [string]$kind, [scriptblock]$done = $null, $ctx = $null) {
   if ($script:Busy) { return }
+  $script:UndoErrors = [ordered]@{}
   $script:Steps.Clear(); foreach ($s in $steps) { $script:Steps.Enqueue(@($s)) }
   $script:UndoTotal = 0; $script:UndoDone = 0; $script:CurTok = @()
   foreach ($s in $script:Steps) { if (@($s).Count -and [string]@($s)[0] -eq '-Deshacer') { $script:UndoTotal += @($s).Count - 1 } }
@@ -800,7 +816,12 @@ function Start-Run($steps, [string]$kind, [scriptblock]$done = $null, $ctx = $nu
 function Start-Apply($newSet, [scriptblock]$done, $ctx = $null) {
   $old = $script:Applied
   $removed = @($Tweaks | Where-Object { $old.Contains($_.Id) -and -not $newSet.Contains($_.Id) } | ForEach-Object { $_.Id })
-  Save-Config $newSet
+  # Keep DISM tweaks selected until undo succeeds so a failed restore can be retried.
+  $staged = New-Object 'System.Collections.Generic.HashSet[string]' (, $newSet)
+  foreach ($id in $removed) {
+    if (@($ById[$id].Actions | Where-Object { $_.Type -in 'ReservedStorage', 'Capability' }).Count) { [void]$staged.Add($id) }
+  }
+  Save-Config $staged
   $steps = @(); foreach ($id in $removed) { if ($id -match '^[A-Za-z0-9._\-]+$') { $steps += , @('-Deshacer', $id) } }
   $steps += , @(); $steps += , @('-Check')
   Start-Run $steps 'apply' $done $ctx
@@ -1016,7 +1037,21 @@ function Set-UpdatePath([string]$p) {
 $PollTimer = New-Object Windows.Threading.DispatcherTimer
 $PollTimer.Interval = [TimeSpan]::FromMilliseconds(300)
 $PollTimer.add_Tick({
-    if ($script:Proc -and $script:Proc.HasExited) { $script:Proc.Dispose(); $script:Proc = $null; Start-NextStep }
+    if ($script:Proc -and $script:Proc.HasExited) {
+      if ($script:CurTok[0] -eq '-Deshacer' -and $script:Proc.ExitCode) {
+        $report = try {
+          Get-Content -LiteralPath $JournalFile -Tail 8 -Encoding UTF8 | ForEach-Object {
+            $row = $_ | ConvertFrom-Json
+            if ($row.pid -eq $script:Proc.Id -and $row.mode -eq 'undo') { $row }
+          } | Select-Object -Last 1
+        } catch { $null }
+        $id = $script:CurTok[1]
+        $errors = @($report.notes | Where-Object { $_.k -eq 'note.fail' } | ForEach-Object { Format-Note $_ })
+        if (-not $errors.Count) { $errors = @(T 'note.fail' @{ name = (T "tw.$id.name"); err = "PowerShell: $($script:Proc.ExitCode)" }) }
+        $script:UndoErrors[$id] = $errors
+      }
+      $script:Proc.Dispose(); $script:Proc = $null; Start-NextStep
+    }
     elseif ($script:Proc) { Update-Progress }
     for ($i = $script:Jobs.Count - 1; $i -ge 0; $i--) {
       $j = $script:Jobs[$i]

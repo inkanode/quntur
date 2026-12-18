@@ -1617,6 +1617,42 @@
       )
     }
     @{
+      Id = 'apps.openssh-cliente'; Category = 'apps'
+      Name = 'Cliente OpenSSH'
+      Detail = 'Quita el cliente de línea de comandos de OpenSSH. Para reinstalarlo al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'OpenSSH.Client' }
+      )
+    }
+    @{
+      Id = 'apps.powershell-ise'; Category = 'apps'
+      Name = 'PowerShell ISE'
+      Detail = 'Quita el editor de scripts de Windows PowerShell. Para reinstalarlo al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'Microsoft.Windows.PowerShell.ISE' }
+      )
+    }
+    @{
+      Id = 'apps.vbscript'; Category = 'apps'
+      Name = 'VBScript'
+      Detail = 'Quita la compatibilidad con scripts y aplicaciones que usan VBScript. Para reinstalarla al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'VBSCRIPT' }
+      )
+    }
+    @{
+      Id = 'apps.administracion-impresion'; Category = 'apps'
+      Name = 'Administración de impresión'
+      Detail = 'Quita la consola de administración de impresoras y colas de impresión. Para reinstalarla al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'Print.Management.Console' }
+      )
+    }
+    @{
       Id = 'edge.errores-cartera'; Category = 'edge'
       Name = 'Edge sin páginas de error ni donaciones'
       Detail = 'Edge deja de proponer páginas alternativas cuando una web falla y apaga las donaciones de la Cartera. Menos servicios web en el navegador.'
@@ -1703,6 +1739,15 @@
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'RelatedMatchesCloudServiceEnabled'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'ResolveNavigationErrorsUseWebService'; Value = 0; Default = $null }
         @{ Type = 'Reg'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'EdgeEnhanceImagesEnabled'; Value = 0; Default = $null }
+      )
+    }
+    @{
+      Id = 'edge.modo-ie'; Category = 'edge'
+      Name = 'Modo Internet Explorer'
+      Detail = 'Quita el componente de compatibilidad que usa el modo Internet Explorer de Microsoft Edge. Para reinstalarlo al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'Browser.InternetExplorer' }
       )
     }
     @{
@@ -2110,6 +2155,24 @@
       Risk = 'Medio'; Source = 'tinyOS, Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
       Actions = @(
         @{ Type = 'Custom'; Handler = 'CompactOS' }
+      )
+    }
+    @{
+      Id = 'sistema.almacenamiento-reservado'; Category = 'sistema'
+      Name = 'Almacenamiento reservado'
+      Detail = 'Desactiva el espacio que Windows reserva para actualizaciones y archivos temporales. Al deshacer, vuelve a activarlo.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'ReservedStorage' }
+      )
+    }
+    @{
+      Id = 'sistema.hello-face'; Category = 'sistema'
+      Name = 'Reconocimiento facial de Windows Hello'
+      Detail = 'Quita la opción de iniciar sesión con reconocimiento facial de Windows Hello. Para reinstalarla al deshacer se necesita Internet.'
+      Risk = 'Medio'; Source = 'Velotic'; Profiles = @(); Group = $null; Restart = 'None'; Reversible = $true
+      Actions = @(
+        @{ Type = 'Capability'; Name = 'Hello.Face.20134' }
       )
     }
     @{
