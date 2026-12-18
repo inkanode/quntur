@@ -165,7 +165,7 @@ $TokDark = @{
   Dialog = '#2B2B2B'; DialogFoot = '#202020'; Smoke = '0,0,0,.3'
   FocusOuter = '#FFFFFF'; FocusInner = '0,0,0,.7'; WindowStroke = '255,255,255,.08'; MicaSolid = '#202020'
   CloseBg = '#C42B1C'; ClosePress = '196,43,28,.9'; OnClose = '#FFFFFF'
-  BrandGold = '#E0A94A'; BrandNode = '#2FBFCC'
+  BrandGold = '#E0A94A'; BrandNode = '#2FBFCC'; BrandSub = '#A9A3C6'; BrandWord = '#F1EFF8'
   RControl = [Windows.CornerRadius]::new(4); ROverlay = [Windows.CornerRadius]::new(8); RPill = [Windows.CornerRadius]::new(8)
   RDetail = [Windows.CornerRadius]::new(8, 0, 0, 0)
   PadPage = [Windows.Thickness]::new(28, 0, 36, 24); PadDlg = [Windows.Thickness]::new(24)
@@ -184,7 +184,7 @@ $TokLight = @{
   Dialog = '#FFFFFF'; DialogFoot = '#F3F3F3'; Smoke = '0,0,0,.3'
   FocusOuter = '0,0,0,.896'; FocusInner = '#FFFFFF'; WindowStroke = '0,0,0,.1'; MicaSolid = '#F3F3F3'
   CloseBg = '#C42B1C'; ClosePress = '196,43,28,.9'; OnClose = '#FFFFFF'
-  BrandGold = '#E0A94A'; BrandNode = '#2FBFCC'
+  BrandGold = '#B8791B'; BrandNode = '#13808C'; BrandSub = '#5A5675'; BrandWord = '#14112F'
   RControl = [Windows.CornerRadius]::new(4); ROverlay = [Windows.CornerRadius]::new(8); RPill = [Windows.CornerRadius]::new(8)
   RDetail = [Windows.CornerRadius]::new(8, 0, 0, 0)
   PadPage = [Windows.Thickness]::new(28, 0, 36, 24); PadDlg = [Windows.Thickness]::new(24)

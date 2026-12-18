@@ -540,32 +540,65 @@
       </Style.Triggers>
     </Style>
 
-    <!-- Marca InkaNode (el color del trazo es Foreground; los nodos usan BrandNode) -->
+    <!-- InkaNode mark (Inti 2026-12-18): disc and rays use Foreground, the four nodes use BrandNode -->
     <Style x:Key="InkMark" TargetType="ContentControl">
-      <Setter Property="Foreground" Value="{DynamicResource Text3}"/>
+      <Setter Property="Foreground" Value="{DynamicResource BrandGold}"/>
       <Setter Property="IsTabStop" Value="False"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ContentControl">
             <Viewbox Stretch="Uniform">
-              <Canvas Width="120" Height="120">
-                <Path Stroke="{TemplateBinding Foreground}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                      Data="M60,36 V30 M60,27 V20.5 M84,60 H90 M93,60 H99.5 M60,84 V90 M60,93 V99.5 M36,60 H30 M27,60 H20.5"/>
-                <Path Stroke="{TemplateBinding Foreground}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                      Data="M78.385,32.423 L87.577,32.423 L87.577,41.615 M87.577,78.385 L87.577,87.577 L78.385,87.577 M41.615,87.577 L32.423,87.577 L32.423,78.385 M32.423,41.615 L32.423,32.423 L41.615,32.423"/>
-                <Path Stroke="{DynamicResource BrandNode}" StrokeThickness="3.8">
+              <Canvas Width="64" Height="64">
+                <Path Fill="{TemplateBinding Foreground}"
+                      Data="M29.5,7 H34.5 V57 H29.5 Z M7,29.5 H57 V34.5 H7 Z M38.364,18.565 L45.435,25.636 L49.678,14.322 Z M45.435,38.364 L38.364,45.435 L49.678,49.678 Z M25.636,45.435 L18.565,38.364 L14.322,49.678 Z M18.565,25.636 L25.636,18.565 L14.322,14.322 Z"/>
+                <Path Fill="{TemplateBinding Foreground}">
+                  <Path.Data><EllipseGeometry Center="32,32" RadiusX="10" RadiusY="10"/></Path.Data>
+                </Path>
+                <Path Fill="{DynamicResource BrandNode}">
                   <Path.Data>
                     <GeometryGroup>
-                      <EllipseGeometry Center="60,12.5" RadiusX="4.6" RadiusY="4.6"/>
-                      <EllipseGeometry Center="107.5,60" RadiusX="4.6" RadiusY="4.6"/>
-                      <EllipseGeometry Center="60,107.5" RadiusX="4.6" RadiusY="4.6"/>
-                      <EllipseGeometry Center="12.5,60" RadiusX="4.6" RadiusY="4.6"/>
+                      <EllipseGeometry Center="32,7" RadiusX="6" RadiusY="6"/>
+                      <EllipseGeometry Center="57,32" RadiusX="6" RadiusY="6"/>
+                      <EllipseGeometry Center="32,57" RadiusX="6" RadiusY="6"/>
+                      <EllipseGeometry Center="7,32" RadiusX="6" RadiusY="6"/>
                     </GeometryGroup>
                   </Path.Data>
                 </Path>
-                <Path Stroke="{TemplateBinding Foreground}" StrokeThickness="4.6" Data="M79.5,60 A19.5,19.5 0 1 1 40.5,60 A19.5,19.5 0 1 1 79.5,60 Z"/>
-                <Path Stroke="{TemplateBinding Foreground}" StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                      Data="M50.5,56.5 H56 M64,56.5 H69.5 M60,53 V63 M56.5,68 L58.5,70.8 L61.5,70.8 L63.5,68"/>
+              </Canvas>
+            </Viewbox>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- "Powered by InkaNode" seal (2026-12-18), drawn from brand/powered-by-*.svg (184x40); keep it at least 138 px wide -->
+    <Style x:Key="InkSeal" TargetType="ContentControl">
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ContentControl">
+            <Viewbox Stretch="Uniform">
+              <Canvas Width="184" Height="40" ClipToBounds="True">
+                <Canvas>
+                  <Canvas.RenderTransform><TranslateTransform Y="-12"/></Canvas.RenderTransform>
+                  <ContentControl Style="{StaticResource InkMark}" Width="36" Height="36" Canvas.Top="14"/>
+                  <Path Fill="{DynamicResource BrandSub}" Data="M44.788 23.0V14.36H48.443Q49.379 14.36 50.041 14.671Q50.703 14.983 51.057 15.559Q51.411 16.135 51.411 16.931Q51.411 17.727 51.055 18.311Q50.699 18.895 50.037 19.217Q49.375 19.539 48.443 19.539H45.755V18.492H48.387Q49.240 18.492 49.690 18.082Q50.140 17.672 50.140 16.935Q50.140 16.199 49.694 15.803Q49.248 15.407 48.387 15.407H46.059V23.0ZM55.675 23.12Q54.739 23.12 54.030 22.705Q53.320 22.291 52.926 21.565Q52.532 20.839 52.532 19.916Q52.532 18.984 52.930 18.276Q53.328 17.568 54.034 17.164Q54.739 16.759 55.675 16.759Q56.623 16.759 57.329 17.164Q58.035 17.568 58.427 18.276Q58.819 18.984 58.819 19.916Q58.819 20.839 58.425 21.565Q58.031 22.291 57.325 22.705Q56.619 23.12 55.675 23.12ZM55.675 22.104Q56.232 22.104 56.650 21.828Q57.068 21.552 57.304 21.058Q57.540 20.564 57.540 19.904Q57.540 18.923 57.022 18.349Q56.504 17.775 55.675 17.775Q54.855 17.775 54.333 18.351Q53.811 18.927 53.811 19.904Q53.811 20.564 54.047 21.058Q54.283 21.552 54.705 21.828Q55.127 22.104 55.675 22.104ZM61.660 23.0 59.788 16.88H61.067L62.339 21.800H62.163L63.708 16.88H64.787L66.343 21.800H66.167L67.428 16.88H68.659L66.787 23.0H65.692L64.139 18.163H64.323L62.755 23.0ZM72.731 23.12Q71.808 23.12 71.108 22.709Q70.408 22.299 70.014 21.579Q69.620 20.859 69.620 19.923Q69.620 18.983 70.010 18.269Q70.400 17.555 71.104 17.157Q71.808 16.759 72.727 16.759Q73.611 16.759 74.263 17.135Q74.915 17.511 75.271 18.187Q75.627 18.863 75.627 19.779Q75.627 19.923 75.619 20.049Q75.611 20.175 75.587 20.311H70.451V19.380H74.712L74.400 19.748Q74.400 18.764 73.958 18.249Q73.516 17.735 72.719 17.735Q71.875 17.735 71.373 18.315Q70.871 18.895 70.871 19.927Q70.871 20.968 71.373 21.556Q71.875 22.144 72.759 22.144Q73.296 22.144 73.696 21.924Q74.096 21.704 74.284 21.276H75.455Q75.155 22.132 74.445 22.626Q73.735 23.12 72.731 23.12ZM77.204 23.0V16.88H78.391V18.400H78.443V23.0ZM78.443 19.808 78.287 18.356Q78.503 17.576 79.035 17.168Q79.567 16.759 80.291 16.759Q80.567 16.759 80.675 16.808V17.983Q80.615 17.959 80.507 17.953Q80.399 17.947 80.243 17.947Q79.347 17.947 78.895 18.413Q78.443 18.879 78.443 19.808ZM84.731 23.12Q83.808 23.12 83.108 22.709Q82.408 22.299 82.014 21.579Q81.620 20.859 81.620 19.923Q81.620 18.983 82.010 18.269Q82.400 17.555 83.104 17.157Q83.808 16.759 84.727 16.759Q85.611 16.759 86.263 17.135Q86.915 17.511 87.271 18.187Q87.627 18.863 87.627 19.779Q87.627 19.923 87.619 20.049Q87.611 20.175 87.587 20.311H82.451V19.380H86.712L86.400 19.748Q86.400 18.764 85.958 18.249Q85.516 17.735 84.719 17.735Q83.875 17.735 83.373 18.315Q82.871 18.895 82.871 19.927Q82.871 20.968 83.373 21.556Q83.875 22.144 84.759 22.144Q85.296 22.144 85.696 21.924Q86.096 21.704 86.284 21.276H87.455Q87.155 22.132 86.445 22.626Q85.735 23.12 84.731 23.12ZM93.616 23.0V21.595L93.736 21.627Q93.544 22.311 92.942 22.715Q92.340 23.12 91.504 23.12Q90.672 23.12 90.054 22.725Q89.436 22.331 89.096 21.623Q88.756 20.915 88.756 19.964Q88.756 19.000 89.104 18.280Q89.452 17.560 90.078 17.164Q90.704 16.768 91.544 16.768Q92.412 16.768 92.986 17.184Q93.560 17.600 93.736 18.348L93.564 18.368V14.36H94.803V23.0ZM91.815 22.080Q92.644 22.080 93.124 21.510Q93.604 20.940 93.604 19.931Q93.604 18.939 93.118 18.373Q92.632 17.807 91.807 17.807Q90.991 17.807 90.513 18.375Q90.035 18.943 90.035 19.960Q90.035 20.960 90.513 21.520Q90.991 22.080 91.815 22.080ZM102.783 23.111Q101.915 23.111 101.341 22.695Q100.767 22.279 100.591 21.531L100.711 21.511V23.0H99.524V14.36H100.763V18.284L100.639 18.252Q100.835 17.556 101.429 17.158Q102.023 16.759 102.871 16.759Q103.691 16.759 104.297 17.154Q104.903 17.548 105.237 18.256Q105.571 18.964 105.571 19.916Q105.571 20.879 105.223 21.599Q104.875 22.319 104.251 22.715Q103.627 23.111 102.783 23.111ZM102.519 22.072Q103.340 22.072 103.816 21.500Q104.292 20.928 104.292 19.919Q104.292 18.919 103.814 18.359Q103.336 17.799 102.511 17.799Q101.695 17.799 101.209 18.369Q100.723 18.939 100.723 19.948Q100.723 20.940 101.209 21.506Q101.695 22.072 102.519 22.072ZM107.636 25.46 109.112 22.092 109.360 21.696 111.224 16.88H112.519L108.915 25.46ZM109.052 23.000 106.436 16.88H107.787L110.007 22.392Z"/>
+                  <Canvas>
+                    <Canvas.RenderTransform><MatrixTransform Matrix="0.5,0,0,0.5,46,35.75"/></Canvas.RenderTransform>
+                    <Canvas.Resources>
+                      <Style TargetType="Path"><Setter Property="Stroke" Value="{DynamicResource BrandWord}"/><Setter Property="StrokeThickness" Value="5"/><Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/><Setter Property="StrokeLineJoin" Value="Round"/></Style>
+                    </Canvas.Resources>
+                    <Path Canvas.Left="0" Data="M0 0V28"/>
+                    <Path Canvas.Left="13" Data="M0 0V28M0 14A14 14 0 0 1 28 14V28"/>
+                    <Path Canvas.Left="54" Data="M0 -11V28M25 1L0 19M9 12L26 28"/>
+                    <Path Canvas.Left="91" Data="M0 14a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M28 0V28"/>
+                    <Path Canvas.Left="132" Data="M0 0V28M0 14A14 14 0 0 1 28 14V28"/>
+                    <Path Canvas.Left="168" Data="M0 14a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"/>
+                    <Path Canvas.Left="203" Data="M0 14a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M28 -11V28"/>
+                    <Path Canvas.Left="244" Data="M0 14H28A14 14 0 1 0 23.9 23.9"/>
+                    <Ellipse Width="7.2" Height="7.2" Canvas.Left="-3.6" Canvas.Top="-12.6" Fill="{DynamicResource BrandNode}"/>
+                  </Canvas>
+                </Canvas>
               </Canvas>
             </Viewbox>
           </ControlTemplate>
