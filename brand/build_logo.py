@@ -20,9 +20,26 @@ ANG = (AXIS - SPREAD, AXIS, AXIS + SPREAD)
 ENDS = (R_END_SIDE, R_END_MID, R_END_SIDE)
 # Extent from the ring center, then the center that puts the mark in the middle of the 64 box (same on both axes).
 reach = max(max(ray(a, e)[0] for a, e in zip(ANG, ENDS)) + W / 2, RO)
-SIZE = RO + reach
-C = (64 - SIZE) / 2 + RO
-def P(p): return (C + p[0], C + p[1])
+def inside(x, y):
+    # True when (x, y), relative to the ring center, is on the filled mark (ring minus its cut, or a feather).
+    if RI <= math.hypot(x, y) <= RO:
+        s0 = math.cos(math.radians(ANG[0])) * y - math.sin(math.radians(ANG[0])) * x
+        s2 = math.cos(math.radians(ANG[2])) * y - math.sin(math.radians(ANG[2])) * x
+        if not (s0 > -D and s2 < D and x * math.cos(math.radians(AXIS)) + y * math.sin(math.radians(AXIS)) > 0): return True
+    for a, e in zip(ANG, ENDS):
+        u = ray(a, 1); t = min(max(x * u[0] + y * u[1], R_START), e)
+        if math.hypot(x - t * u[0], y - t * u[1]) <= W / 2: return True
+    return False
+# Optical center: the centroid of the filled area goes to the middle of the box (the ring alone would pull the mark up
+# and to the left), and the mark is scaled by K so the feather tips keep MARGIN to the edge.
+MARGIN, STEP = 2, .1
+grid = [k * STEP for k in range(int(-RO / STEP) - 1, int(reach / STEP) + 2)]
+hits = [(x, y) for x in grid for y in grid if inside(x, y)]
+DX, DY = sum(p[0] for p in hits) / len(hits), sum(p[1] for p in hits) / len(hits)
+assert abs(DX - DY) < 1e-6, 'the mark is not symmetric about its axis'
+K = min(1, (32 - MARGIN) / (reach - DX))
+C = 32 - K * DX
+def P(p): return (C + K * p[0], C + K * p[1])
 
 def cut(a, rho, side):
     # Point on the circle of radius rho on the line parallel to the ray at angle a, D to the side (-1: smaller angles).
@@ -32,10 +49,10 @@ def cut(a, rho, side):
 B_OUT, B_IN = cut(ANG[0], RO, -1), cut(ANG[0], RI, -1)
 A_OUT, A_IN = cut(ANG[2], RO, 1), cut(ANG[2], RI, 1)
 def pt(p): q = P(p); return '%s %s' % (f(q[0]), f(q[1]))
-RING = 'M%s A%s %s 0 1 1 %s L%s A%s %s 0 1 0 %s Z' % (pt(A_OUT), f(RO), f(RO), pt(B_OUT), pt(B_IN), f(RI), f(RI), pt(A_IN))
+RING = 'M%s A%s %s 0 1 1 %s L%s A%s %s 0 1 0 %s Z' % (pt(A_OUT), f(RO * K), f(RO * K), pt(B_OUT), pt(B_IN), f(RI * K), f(RI * K), pt(A_IN))
 def feather(a, e):
     p1, p2 = ray(a, R_START), ray(a, e); u = (math.cos(math.radians(a)), math.sin(math.radians(a))); n = (-u[1] * W / 2, u[0] * W / 2)
-    q = lambda p, s: (p[0] + s * n[0], p[1] + s * n[1]); r = f(W / 2)
+    q = lambda p, s: (p[0] + s * n[0], p[1] + s * n[1]); r = f(W / 2 * K)
     return 'M%s L%s A%s %s 0 0 0 %s L%s A%s %s 0 0 0 %s Z' % (pt(q(p1, 1)), pt(q(p2, 1)), r, r, pt(q(p2, -1)), pt(q(p1, -1)), r, r, pt(q(p1, 1)))
 FEATHERS = [feather(a, e) for a, e in zip(ANG, ENDS)]
 
@@ -53,8 +70,8 @@ tip_gap = 2 * R_END_SIDE * math.sin(math.radians(SPREAD / 2)) - W
 assert base_gap > 0, 'the feathers overlap at their base'
 assert tip_gap >= 4, 'the feather tips merge at 16 px'
 assert R_START - W / 2 > RI - W / 2 and R_START < RO, 'the feathers must start inside the ring band'
-margin = C - RO
-assert abs((C + reach) - (64 - margin)) < 1e-9 and margin >= 2, 'the mark is not centered with a 2 unit margin'
+margin = min(C - K * RO, 64 - (C + K * reach))
+assert margin >= MARGIN - 1e-9, 'the mark is closer than MARGIN to the edge'
 
 def mark(ring, feathers, defs=''):
     return '%s<path d="%s" fill="%s"/><path d="%s" fill="%s"/>' % (defs, RING, ring, ' '.join(FEATHERS), feathers)
@@ -78,7 +95,7 @@ for n, v in files.items(): open(os.path.join(OUT, n), 'w', encoding='utf-8').wri
 cc = '#E0685A'; g = []
 for i in range(0, 65, 4): g.append('<path d="M%d 0V64M0 %dH64" stroke="#2FBFCC" stroke-opacity=".16" stroke-width=".12"/>' % (i, i))
 for r, dash in ((RO, ''), (RI, ''), (RING_R, ' stroke-dasharray=".8 .6"'), (R_START, ' stroke-dasharray=".4 .6"'), (R_END_SIDE, ' stroke-dasharray=".4 .6"'), (R_END_MID, ' stroke-dasharray=".4 .6"')):
-    g.append('<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-opacity=".7" stroke-width=".15"%s/>' % (f(C), f(C), f(r), cc, dash))
+    g.append('<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-opacity=".7" stroke-width=".15"%s/>' % (f(C), f(C), f(r * K), cc, dash))
 for a in ANG:
     e = P(ray(a, 44)); g.append('<path d="M%s %s L%s %s" stroke="%s" stroke-width=".15"/>' % (f(C), f(C), f(e[0]), f(e[1]), cc))
 ax0, ax1 = P(ray(AXIS + 180, 30)), P(ray(AXIS, 44))
@@ -88,7 +105,7 @@ for a, side in ((ANG[0], -1), (ANG[2], 1)):
     g.append('<path d="M%s %s L%s %s" stroke="%s" stroke-width=".18" stroke-dasharray=".6 .4"/>' % (f(p[0]), f(p[1]), f(q[0]), f(q[1]), cc))
 g.append('<circle cx="%s" cy="%s" r=".6" fill="%s"/>' % (f(C), f(C), cc))
 lab = lambda x, y, t: '<text x="%s" y="%s" font-size="1.7" font-family="Segoe UI" fill="#F2F4F7">%s</text>' % (f(x), f(y), t)
-g += [lab(C + 3, C - RO - .6, 'R %s / %s' % (f(RO), f(RI))), lab(C - RI + .8, C + .6, 't %s' % f(RING_T)),
+g += [lab(C + 3, C - RO * K - .6, 'R %s / %s' % (f(RO), f(RI))), lab(C - RI * K + .8, C + .6, 't %s' % f(RING_T)),
       lab(C + 1, C + 2.5, 'C'), lab(*P(ray(AXIS - 4, R_END_MID + 2)), '%s deg' % AXIS),
       lab(*P(ray(ANG[0] - 7, 30)), '%s deg' % SPREAD), lab(*P(ray(ANG[2] + 9, R_END_SIDE + 2)), 'w %s' % f(W)),
       lab(*P(ray(ANG[2] + 13, RO + 1)), 'gap %s' % f(GAP)), lab(1, 63, 'unit 1 = 1/64; feathers %s to %s/%s' % (f(R_START), f(R_END_SIDE), f(R_END_MID)))]
@@ -122,7 +139,7 @@ open(os.path.join(OUT, 'samples.html'), 'w', encoding='utf-8').write(
     '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Quntur logo samples</title></head><body style="margin:0">'
     + row('#F3F3F3', 'quntur.svg', (256, 96, 48, 32, 24, 16)) + row('#202020', 'quntur-dark.svg', (256, 96, 48, 32, 24, 16))
     + row('#F3F3F3', 'quntur-tile.svg', (256, 96, 48, 32, 24, 16)) + row('#202020', 'quntur-tile.svg', (256, 96, 48, 32, 24, 16)) + '</body></html>\n')
-print('C=%s margin=%s base gap=%s tip gap=%s' % (f(C), f(margin), f(base_gap), f(tip_gap)))
+print('C=%s K=%s centroid=%s margin=%s base gap=%s tip gap=%s' % (f(C), f(K), f(C + K * DX), f(margin), f(base_gap), f(tip_gap)))
 
 def ico(frames):
     # ICO with PNG frames (Vista and later); 256 is stored as 0.
