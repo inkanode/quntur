@@ -239,7 +239,7 @@ $ui = @{}
 foreach ($n in 'Root', 'Body', 'NavCol', 'Search', 'NavList', 'NavHost', 'NavInd', 'Content', 'DetailCol', 'PageScroll', 'CatList', 'RowList', 'XboxList',
   'LangBox', 'TogTask', 'TogTray', 'TogStart', 'BtnOpenDir', 'BtnOpenLog', 'BtnWeb', 'Detail', 'BtnFixOne', 'BtnDetClose', 'BtnDiscard', 'BtnReview',
   'BtnLog', 'LogBox', 'Toast', 'BtnToastClose', 'DlgOverlay', 'DlgScroll', 'DlgAdd', 'DlgDel', 'DlgHardBar', 'BtnDlgOk', 'BtnDlgCancel', 'BtnMin', 'BtnMax',
-  'AppList', 'DetailScroll', 'BtnClose', 'BtnCheck', 'BtnRam', 'BtnFix', 'HeroBg', 'HeroIc', 'SegHost', 'SegInd', 'SegSeguro', 'SegEquilibrado', 'SegAgresivo',
+  'AppList', 'DetailScroll', 'BtnClose', 'BtnCheck', 'BtnRam', 'BtnMx', 'MxList', 'BtnFix', 'HeroBg', 'HeroIc', 'SegHost', 'SegInd', 'SegSeguro', 'SegEquilibrado', 'SegAgresivo',
   'UpdSrcBox', 'TogUpdAuto', 'BtnUpdCheck', 'BtnUpdApply', 'BtnUpdFile', 'BtnUpdDir', 'BtnUpdBar', 'BtnUpdDismiss') {
   $ui[$n] = $win.FindName($n)
 }
@@ -445,6 +445,7 @@ function Update-Texts {
   foreach ($k in $es.Keys) { $VM["t.$k"] = T $k }
   $VM['CheckSizer'] = T 'pg.item' @{ name = (T 'home.checking'); i = '000'; n = '000' } # widest busy text: keeps BtnCheck from resizing with the count
   Update-Ram
+  Update-Metrics
   $VM.End()
 }
 function Update-LangBox {
@@ -626,6 +627,95 @@ function Start-FreeRam {
   }
 }
 
+# ---------- Before and now (metrics.json: "first" is taken once, by itself; "last" only when you click Measure now) ----------
+$MetricsFile = Join-Path $Root 'metrics.json'
+$script:MxBusy = $false; $script:MxAuto = $false; $script:Mx = $null; $script:MxMsg = ''
+$MxSpec = @(
+  @{ k = 'RamMB'; l = 'mx.ram'; div = 1024; u = ' GB'; d = 1 }
+  @{ k = 'Procs'; l = 'mx.procs'; div = 1; u = ''; d = 0 }
+  @{ k = 'DiskGB'; l = 'mx.disk'; div = 1; u = ' GB'; d = 1 }
+  @{ k = 'BootS'; l = 'mx.boot'; div = 1; u = ' s'; d = 1 }
+)
+# A missing, corrupt or empty file counts as missing.
+# A snapshot is valid only with a parseable date and numeric values (BootS may be null); anything else counts as missing.
+function Test-MetricsSnap($s) {
+  if (-not ($s -is [pscustomobject])) { return $false }
+  $d = [datetime]::MinValue
+  if (-not [datetime]::TryParse([string]$s.Date, [ref]$d)) { return $false }
+  foreach ($k in 'RamMB', 'Procs', 'DiskGB', 'BootS') { $v = $s.$k; if ($null -eq $v) { if ($k -eq 'BootS') { continue } else { return $false } }; if (-not ($v -is [ValueType]) -or $v -is [bool]) { return $false } }
+  $true
+}
+function Read-Metrics {
+  $j = Read-JsonFile $MetricsFile
+  if (-not ($j -is [pscustomobject] -and (Test-MetricsSnap $j.first))) { return $null }
+  [pscustomobject]@{ first = $j.first; last = $(if (Test-MetricsSnap $j.last) { $j.last } else { $null }) }
+}
+# Never writes in -Shot.
+function Save-Metrics {
+  if ($script:IsShotRun -or -not $script:Mx) { return }
+  $h = [ordered]@{ first = $script:Mx.first }
+  if ($script:Mx.last) { $h['last'] = $script:Mx.last }
+  try { Write-JsonFile $MetricsFile $h } catch { Write-UiLog "metrics.json: $($_.Exception.Message)" }
+}
+function Format-Mx($s, $v) {
+  if ($null -eq $v) { return (T 'mx.na') }
+  ([double]$v / $s.div).ToString('N' + $s.d, [Globalization.CultureInfo]::CurrentCulture) + $s.u
+}
+function Update-Metrics {
+  $m = $script:Mx; $c = [Globalization.CultureInfo]::CurrentCulture
+  $bags = New-Object System.Collections.Generic.List[object]
+  if ($m) {
+    foreach ($s in $MxSpec) {
+      $a = $m.first.($s.k); $b = $(if ($m.last) { $m.last.($s.k) } else { $null })
+      $txt = Format-Mx $s $a; $delta = ''
+      if ($m.last) {
+        $txt += ' ' + [char]0x2192 + ' ' + (Format-Mx $s $b)
+        if ($null -ne $a -and $null -ne $b) {
+          $d = [math]::Round(([double]$b - [double]$a) / $s.div, $s.d)
+          $delta = $d.ToString($(if ($s.d) { '+0.0;-0.0;0.0' } else { '+0;-0;0' }), $c) + $s.u
+        }
+      }
+      $bag = [Quntur.Bag]::new(); $bag['Label'] = T $s.l; $bag['Value'] = $txt; $bag['Delta'] = $delta; $bag['DeltaVis'] = (Vis ([bool]$delta))
+      $bags.Add($bag)
+    }
+  }
+  $ui.MxList.ItemsSource = [object[]]$bags.ToArray()
+  $lead = $(if ($m) { T 'mx.lead' @{ date = ([datetime]$m.first.Date).ToString('d', $c) } } else { '' })
+  $VM.Begin()
+  $VM['MxIdle'] = (-not $script:MxBusy)
+  $VM['MxBtnText'] = $(if ($script:MxBusy) { T 'mx.busy' } else { T 'mx.btn' })
+  $VM['MxLead'] = $lead; $VM['MxLeadVis'] = (Vis ([bool]$lead))
+  $VM['MxResult'] = $script:MxMsg; $VM['MxResultVis'] = (Vis ([bool]$script:MxMsg))
+  $VM.End()
+}
+# Off the UI thread. With no valid file the measurement becomes "first"; otherwise it only replaces "last".
+function Start-Measure([bool]$auto = $false) {
+  if ($script:MxBusy) { return }
+  $script:MxBusy = $true; $script:MxAuto = $auto; $script:MxMsg = ''; Update-Metrics
+  Start-Async ${function:Get-QunturMetrics} @() {
+    param($res, $errs)
+    $script:MxBusy = $false
+    if ($errs -or -not $res.Count) {
+      if (-not $script:MxAuto) { $script:MxMsg = T 'mx.fail'; Show-Toast 'Quntur' $script:MxMsg }
+      Update-Metrics; return
+    }
+    $cur = Read-Metrics
+    $script:Mx = $(if ($cur) { [pscustomobject]@{ first = $cur.first; last = $res[0] } } else { [pscustomobject]@{ first = $res[0]; last = $null } })
+    Save-Metrics
+    if (-not $script:MxAuto) { $script:MxMsg = T 'mx.done' @{ date = (Get-Date).ToString('g', [Globalization.CultureInfo]::CurrentCulture) } }
+    Update-Metrics
+  }
+}
+# At start-up: show the saved values, or take "first" in the background. In -Shot made-up first values are compared with this PC's current ones, in memory only.
+function Start-Metrics {
+  if ($script:IsShotRun) {
+    $cur = Get-QunturMetrics
+    $old = [pscustomobject]@{ RamMB = $cur.RamMB + 900; Procs = $cur.Procs + 14; DiskGB = [math]::Round($cur.DiskGB + 3.2, 1); BootS = 31.4; Date = (Get-Date).AddDays(-12).ToString('yyyy-MM-ddTHH:mm:sszzz', [Globalization.CultureInfo]::InvariantCulture) }
+    $script:Mx = [pscustomobject]@{ first = $old; last = $cur }; Update-Metrics; return
+  }
+  $script:Mx = Read-Metrics
+  if ($script:Mx) { Update-Metrics } else { Start-Measure $true }
+}
 # ---------- Engine and background tasks ----------
 $script:Steps = New-Object 'System.Collections.Generic.Queue[object]'
 $ProgressFile = Join-Path $Root 'progreso.json'
@@ -1120,6 +1210,7 @@ $ui.Search.add_TextChanged({
     Update-AllRows; Update-Nav; Update-Page; Update-Detail; Request-Indicators })
 Wire 'BtnCheck' { Start-Check }
 Wire 'BtnRam' { Start-FreeRam }
+Wire 'BtnMx' { Start-Measure }
 Wire 'BtnFix' { Open-Dialog 'fix' (Get-OutIds) }
 Wire 'BtnFixOne' { if ($script:Selected -and (Get-OutCount $script:Selected) -gt 0) { Open-Dialog 'fix' @($script:Selected) $true } }
 Wire 'BtnDetClose' { $script:Drawer = $false; Update-Detail }
@@ -1259,6 +1350,7 @@ Set-Theme (Get-AppsDark)
 Update-Texts; Update-LangBox; Update-UpdSrcBox
 $VM['DevBuild'] = T 'dev.build' @{ b = $script:BuildStr }
 Start-Probe
+Start-Metrics
 Start-AppInfo
 Refresh-All
 

@@ -6,5 +6,6 @@ guardian.log
 registro.jsonl
 revision.json
 progreso.json
+metrics.json
 # local previews
 preview.html

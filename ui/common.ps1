@@ -289,6 +289,25 @@ namespace Quntur {
   if ($after -le $before) { return 0 }
   [int][math]::Round(($after - $before) / 1MB)
 }
+# ---------- Metrics for the "Before and now" card ----------
+# Self-contained on purpose: it runs in a Start-Async runspace. RamMB = RAM in use (total - available), DiskGB = used space of the system drive,
+# BootS = duration of the last boot in seconds from the Diagnostics-Performance log (event 100), or $null when that log cannot be read.
+function Get-QunturMetrics {
+  $os = Get-CimInstance -ClassName Win32_OperatingSystem
+  $ram = [int][math]::Round(([double]$os.TotalVisibleMemorySize - [double]$os.FreePhysicalMemory) / 1KB)
+  $procs = @(Get-Process).Count
+  $drv = $env:SystemDrive; if (-not $drv) { $drv = 'C:' }
+  $di = New-Object IO.DriveInfo ($drv.TrimEnd('\') + '\')
+  $disk = [math]::Round(($di.TotalSize - $di.TotalFreeSpace) / 1GB, 1)
+  $boot = $null
+  try {
+    $ev = Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = 100 } -MaxEvents 1 -ErrorAction Stop
+    $d = ([xml]$ev.ToXml()).Event.EventData.Data | Where-Object { $_.Name -eq 'BootTime' } | Select-Object -First 1
+    if ($d) { $boot = [math]::Round([double]$d.'#text' / 1000, 1) }
+  }
+  catch { $boot = $null }
+  [pscustomobject]@{ RamMB = $ram; Procs = $procs; DiskGB = $disk; BootS = $boot; Date = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz', [Globalization.CultureInfo]::InvariantCulture) }
+}
 function Glyph([int]$cp) { [string][char]$cp }
 # Loads a window from XAML; the marker <!--@THEME@--> is replaced by theme.xaml (same folder), the one shared resource set.
 function Import-QunturXaml([string]$file) {

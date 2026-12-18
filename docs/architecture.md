@@ -86,7 +86,7 @@ The main window is WPF built from XAML (`ui.xaml`, `theme.xaml`) and driven by `
 - **`Quntur-setup.exe`** (`edition.txt` = `installed`): extracts to a temporary folder and opens the installer window (`ui/setup.ps1`). After installing, `Quntur.exe` in the install folder starts the app directly, and `Quntur.exe /uninstall` runs the uninstaller from a temporary copy so the install folder is not locked.
 - Running from a source checkout has no `edition.txt`: all features are available.
 
-User data (`config.json`, `estado.json`, `revision.json`, `registro.jsonl`, `guardian.log`, `juegos.on`, `progreso.json`) is never overwritten or extracted from the zip, so updating keeps it.
+User data (`config.json`, `estado.json`, `revision.json`, `registro.jsonl`, `metrics.json`, `guardian.log`, `juegos.on`, `progreso.json`) is never overwritten or extracted from the zip, so updating keeps it.
 
 ## Installer
 
@@ -112,6 +112,7 @@ All of them are written next to `guardian.ps1`. Writes are atomic (a temporary f
 | `revision.json` | Engine | Date, mode and, per tweak, the notes from the last check or fix. Each note is data (`k` and `a`: a message key and its arguments), and the text is built in the current language when shown. |
 | `registro.jsonl` | Engine | The journal: one JSON line per check, fix or undo. The window shows it in your language. |
 | `progreso.json` | Engine | Live progress for the window: `pid`, `mode` (`fix`, `check` or `undo`), `i` (tweaks done), `n` (tweaks in this pass) and `id`. Deleted when the pass ends. |
+| `metrics.json` | Window | The "Before and now" card: `first` (taken once, by itself, the first time the window opens) and `last` (taken when you click **Measure now**), each with `RamMB`, `Procs`, `DiskGB`, `BootS` (seconds, or `null`) and `Date`. The window never overwrites `first`. |
 | `guardian.log` | Engine | The same runs as text. Past 512 KB only the last 300 lines are kept. |
 | `juegos.on` | Engine | An empty flag file: game mode is on (the minimum Xbox components are kept). |
 

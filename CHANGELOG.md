@@ -27,6 +27,7 @@ The first public release: a Windows 11 debloater where every change can be undon
 - A confirmation dialog lists what will be applied and what will be undone before anything runs.
 - A tray icon with a game mode that switches between removing all Xbox components and keeping the minimum that games need.
 - A manual **Free RAM** button on the Home page and in the tray menu: it trims the memory apps hold on to, clears the standby list and says how many MB were freed. It never runs on its own, and it rarely speeds anything up.
+- A **Before and now** card on the Home page: it measures RAM in use, processes, disk used and the last boot time once by itself and again when you click **Measure now**, then shows the difference.
 - Seven languages: English, Spanish, German, French, Italian, Portuguese and Quechua (beta).
 
 ### Editions

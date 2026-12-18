@@ -33,6 +33,7 @@
 - **It keeps watching:** a scheduled task checks at sign-in and a few minutes after each Windows update, and puts back only the settings Windows reset.
 - **Tray icon with game mode:** one click switches between removing every Xbox component and keeping the minimum that Halo, Minecraft and other Xbox-account games need.
 - **Free RAM, only when you ask:** a button on the Home page and a tray entry give back memory that apps hold on to and show how many MB were freed. It never runs on its own, and it rarely speeds anything up.
+- **Before and now:** a Home card measures RAM in use, processes, disk used and boot time the first time you open Quntur and again when you click **Measure now**, so you can see what changed.
 - **Keep what you use:** inside a tweak that removes several apps you can untick the ones you want to keep.
 - **Windows 11 look:** light and dark themes follow Windows.
 - **Seven languages:** English, Spanish, German, French, Italian, Portuguese and Quechua (beta). It starts in your Windows language.
