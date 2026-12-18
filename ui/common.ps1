@@ -159,7 +159,7 @@ $TokDark = @{
   ControlStroke = '255,255,255,.0698'; ControlStroke2 = '255,255,255,.093'
   Strong = '255,255,255,.544'; Divider = '255,255,255,.0837'
   Accent = '#60CDFF'; AccentHover = '96,205,255,.9'; AccentPress = '96,205,255,.8'; OnAccent = '#000000'; AccentText = '#99EBFF'
-  Success = '#6CCB5F'; SuccessBg = '#393D1B'; Caution = '#FCE100'; CautionBg = '#433519'; CautionLine = '252,225,0,.35'; OnCaution = '#000000'
+  Success = '#6CCB5F'; SuccessBg = '#1E3B26'; Caution = '#FCE100'; CautionBg = '#433519'; CautionLine = '252,225,0,.35'; OnCaution = '#000000'
   Critical = '#FF99A4'; CriticalBg = '#442726'; AttentionBg = '255,255,255,.0326'
   Layer = '58,58,58,.3'; Flyout = '44,44,44,.96'; FlyoutStroke = '0,0,0,.2'
   Dialog = '#2B2B2B'; DialogFoot = '#202020'; Smoke = '0,0,0,.3'

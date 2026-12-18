@@ -31,6 +31,7 @@
   'mx.btn' = 'Kunan tupuy'
   'mx.busy' = 'Tupukuchkan'
   'mx.na' = 'Mana kanchu'
+  'mx.same' = 'Mana hukyarqachu'
   'mx.done' = 'Tupusqa {date}'
   'mx.fail' = 'Mana kay PC tupukurqachu.'
   'tray.log' = 'Qillqasqata rikuy'

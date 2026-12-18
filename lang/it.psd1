@@ -31,6 +31,7 @@
   'mx.btn' = 'Misura ora'
   'mx.busy' = 'Misurazione'
   'mx.na' = 'Non disponibile'
+  'mx.same' = 'Nessuna modifica'
   'mx.done' = 'Misurato il {date}'
   'mx.fail' = 'Impossibile misurare questo PC.'
   'tray.log' = 'Mostra registro'

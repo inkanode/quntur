@@ -461,7 +461,6 @@ function Update-Texts {
   $es = Get-Dict 'es'
   $VM.Begin()
   foreach ($k in $es.Keys) { $VM["t.$k"] = T $k }
-  $VM['CheckSizer'] = T 'pg.item' @{ name = (T 'home.checking'); i = '000'; n = '000' } # widest busy text: keeps BtnCheck from resizing with the count
   Update-Ram
   Update-Metrics
   $VM.End()
@@ -579,7 +578,7 @@ function Set-Layout([double]$w = 0) {
   if ($compact -eq $script:Compact -and $script:LayoutDone) { return }
   $script:Compact = $compact; $script:LayoutDone = $true
   $ui.NavCol.Width = [Windows.GridLength]::new($(if ($compact) { 64 } else { 288 }))
-  $VM['NavFull'] = (Vis (-not $compact))
+  $VM['NavFull'] = (Vis (-not $compact)); $VM['MxCols'] = $(if ($compact) { 2 } else { 4 })
   if ($compact) {
     $ui.DetailCol.Width = [Windows.GridLength]::new(0)
     [Windows.Controls.Grid]::SetColumn($ui.Detail, 0); [Windows.Controls.Grid]::SetColumnSpan($ui.Detail, 2)
@@ -685,15 +684,17 @@ function Update-Metrics {
   if ($m) {
     foreach ($s in $MxSpec) {
       $a = $m.first.($s.k); $b = $(if ($m.last) { $m.last.($s.k) } else { $null })
-      $txt = Format-Mx $s $a; $delta = ''
+      $txt = Format-Mx $s $a; $delta = ''; $kind = ''
       if ($m.last) {
         $txt += ' ' + [char]0x2192 + ' ' + (Format-Mx $s $b)
         if ($null -ne $a -and $null -ne $b) {
           $d = [math]::Round(([double]$b - [double]$a) / $s.div, $s.d)
-          $delta = $d.ToString($(if ($s.d) { '+0.0;-0.0;0.0' } else { '+0;-0;0' }), $c) + $s.u
+          # Every metric improves when it goes down.
+          if ($d -eq 0) { $delta = T 'mx.same'; $kind = 'zero' }
+          else { $delta = $d.ToString($(if ($s.d) { '+0.0;-0.0' } else { '+0;-0' }), $c) + $s.u; $kind = $(if ($d -lt 0) { 'good' } else { 'bad' }) }
         }
       }
-      $bag = [Quntur.Bag]::new(); $bag['Label'] = T $s.l; $bag['Value'] = $txt; $bag['Delta'] = $delta; $bag['DeltaVis'] = (Vis ([bool]$delta))
+      $bag = [Quntur.Bag]::new(); $bag['Label'] = T $s.l; $bag['Value'] = $txt; $bag['Delta'] = $delta; $bag['DeltaKind'] = $kind; $bag['DeltaVis'] = (Vis ([bool]$delta))
       $bags.Add($bag)
     }
   }

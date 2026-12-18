@@ -31,6 +31,7 @@
   'mx.btn' = 'Measure now'
   'mx.busy' = 'Measuring'
   'mx.na' = 'Not available'
+  'mx.same' = 'No change'
   'mx.done' = 'Measured on {date}'
   'mx.fail' = 'Could not measure this PC.'
   'tray.log' = 'View log'

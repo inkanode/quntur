@@ -31,6 +31,7 @@
   'mx.btn' = 'Jetzt messen'
   'mx.busy' = 'Messe'
   'mx.na' = 'Nicht verfügbar'
+  'mx.same' = 'Keine Änderung'
   'mx.done' = 'Gemessen am {date}'
   'mx.fail' = 'Dieser PC konnte nicht gemessen werden.'
   'tray.log' = 'Protokoll anzeigen'

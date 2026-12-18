@@ -151,25 +151,21 @@
             <StackPanel x:Name="PageHome" Visibility="{Binding [VisHome]}">
               <TextBlock Style="{StaticResource TxtH1}" Text="{Binding [t.nav.home]}"/>
               <Border Style="{StaticResource CardBox}">
-                <DockPanel Margin="20">
-                  <Grid DockPanel.Dock="Left" Width="64" Height="64" Margin="0,0,20,0" VerticalAlignment="Center">
+                <DockPanel Margin="16,12">
+                  <Grid DockPanel.Dock="Left" Width="64" Height="64" Margin="0,0,16,0" VerticalAlignment="Center">
                     <Ellipse x:Name="HeroBg" Fill="{DynamicResource SuccessBg}"/>
                     <TextBlock x:Name="HeroIc" Style="{StaticResource Ico}" FontSize="30" Text="{Binding [HeroIcon]}" HorizontalAlignment="Center" Foreground="{DynamicResource Success}"/>
                   </Grid>
-                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
-                    <Button x:Name="BtnCheck" Style="{StaticResource BtnStd}" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [t.act.check]}">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Button x:Name="BtnCheck" Style="{StaticResource BtnStd}" MinWidth="112" IsEnabled="{Binding [Idle]}" AutomationProperties.Name="{Binding [t.act.check]}">
                       <Grid>
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding [CheckIdleVis]}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding [CheckIdleVis]}">
                           <TextBlock Style="{StaticResource Ico}" FontSize="14" Text="&#xE72C;" Margin="0,0,8,0"/>
                           <TextBlock Text="{Binding [t.act.check]}" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Visibility="Hidden">
-                          <Ellipse Style="{StaticResource Ring}" Margin="0,0,8,0"/>
-                          <TextBlock Text="{Binding [CheckSizer]}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding [CheckBusyVis]}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding [CheckBusyVis]}">
                           <Ellipse Style="{StaticResource Ring}" Stroke="{DynamicResource Text}" Margin="0,0,8,0"><Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform></Ellipse>
-                          <TextBlock Text="{Binding [CheckText]}" VerticalAlignment="Center"/>
+                          <TextBlock Text="{Binding [CheckText]}" VerticalAlignment="Center" MaxWidth="68" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                       </Grid>
                     </Button>
@@ -210,13 +206,13 @@
               <Border Style="{StaticResource CardBox}" Margin="0,8,0,0">
                 <Grid Margin="16,12" MinHeight="44">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE895;"/>
+                  <TextBlock Style="{StaticResource Ico}" FontSize="20" Text="&#xE895;" VerticalAlignment="Top" Margin="0,2,0,0"/>
                   <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
                     <TextBlock Text="{Binding [t.ram.t]}"/>
                     <TextBlock Text="{Binding [t.ram.tip]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" LineHeight="16"/>
                     <TextBlock Text="{Binding [RamResult]}" Visibility="{Binding [RamResultVis]}" AutomationProperties.LiveSetting="Polite" Margin="0,6,0,0"/>
                   </StackPanel>
-                  <Button x:Name="BtnRam" Grid.Column="2" Style="{StaticResource BtnStd}" VerticalAlignment="Center" Content="{Binding [RamBtnText]}" IsEnabled="{Binding [RamIdle]}" ToolTip="{Binding [t.ram.tip]}" AutomationProperties.Name="{Binding [t.ram.btn]}"/>
+                  <Button x:Name="BtnRam" Grid.Column="2" Style="{StaticResource BtnStd}" MinWidth="112" VerticalAlignment="Center" Content="{Binding [RamBtnText]}" IsEnabled="{Binding [RamIdle]}" ToolTip="{Binding [t.ram.tip]}" AutomationProperties.Name="{Binding [t.ram.btn]}"/>
                 </Grid>
               </Border>
               <Border Style="{StaticResource CardBox}" Margin="0,8,0,0">
@@ -227,20 +223,29 @@
                     <TextBlock Text="{Binding [t.mx.t]}"/>
                     <TextBlock Text="{Binding [MxLead]}" Visibility="{Binding [MxLeadVis]}" Style="{StaticResource TxtSmall}" Margin="0,2,0,0" LineHeight="16"/>
                     <ItemsControl x:Name="MxList" Focusable="False" Margin="0,10,0,0">
-                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="{Binding [MxCols]}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                          <StackPanel Width="168" Margin="0,0,12,10">
+                          <StackPanel Margin="0,0,8,10">
                             <TextBlock Text="{Binding [Label]}" Style="{StaticResource TxtSmall}"/>
-                            <TextBlock Text="{Binding [Value]}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                            <TextBlock Text="{Binding [Delta]}" Visibility="{Binding [DeltaVis]}" Style="{StaticResource TxtSmall}" Margin="0,1,0,0"/>
+                            <TextBlock Text="{Binding [Value]}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            <TextBlock Text="{Binding [Delta]}" Visibility="{Binding [DeltaVis]}" Margin="0,1,0,0">
+                              <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource TxtSmall}">
+                                  <Style.Triggers>
+                                    <DataTrigger Binding="{Binding [DeltaKind]}" Value="good"><Setter Property="Foreground" Value="{DynamicResource Success}"/></DataTrigger>
+                                    <DataTrigger Binding="{Binding [DeltaKind]}" Value="bad"><Setter Property="Foreground" Value="{DynamicResource Caution}"/></DataTrigger>
+                                  </Style.Triggers>
+                                </Style>
+                              </TextBlock.Style>
+                            </TextBlock>
                           </StackPanel>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
                     <TextBlock Text="{Binding [MxResult]}" Visibility="{Binding [MxResultVis]}" AutomationProperties.LiveSetting="Polite" Margin="0,2,0,0"/>
                   </StackPanel>
-                  <Button x:Name="BtnMx" Grid.Column="2" Style="{StaticResource BtnStd}" VerticalAlignment="Center" Content="{Binding [MxBtnText]}" IsEnabled="{Binding [MxIdle]}" AutomationProperties.Name="{Binding [t.mx.btn]}"/>
+                  <Button x:Name="BtnMx" Grid.Column="2" Style="{StaticResource BtnStd}" MinWidth="112" VerticalAlignment="Center" Content="{Binding [MxBtnText]}" IsEnabled="{Binding [MxIdle]}" AutomationProperties.Name="{Binding [t.mx.btn]}"/>
                 </Grid>
               </Border>
               <TextBlock Style="{StaticResource TxtH2}" Text="{Binding [t.home.cats]}"/>

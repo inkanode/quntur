@@ -31,6 +31,7 @@
   'mx.btn' = 'Medir ahora'
   'mx.busy' = 'Midiendo'
   'mx.na' = 'No disponible'
+  'mx.same' = 'Sin cambios'
   'mx.done' = 'Medido el {date}'
   'mx.fail' = 'No se pudo medir este equipo.'
   'tray.log' = 'Ver registro'
