@@ -44,7 +44,7 @@ Rules:
 |---|---|
 | `app.*`, `win.*`, `nav.*`, `home.*`, `search.*`, `opt.*` | The window: title bar, navigation, Home, search, Settings. |
 | `cat.<id>.name` and `.desc` | A category. |
-| `tw.<id>.name` and `.desc` | A tweak: its name and its description. 190 of each. |
+| `tw.<id>.name` and `.desc` | A tweak: its name and its description. 197 of each. |
 | `risk.*`, `rev.*`, `det.*`, `dlg.*` | Risk labels, how-to-undo notes, the detail pane and the confirmation dialog. |
 | `note.*` | The notes in the log (what a check or fix found or did). |
 | `tray.*` | The tray icon menu and tooltip. |

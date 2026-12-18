@@ -7,7 +7,7 @@
 
 <p align="center">
   A Windows 11 debloat and tuning app with a native-looking window,<br>
-  a catalog of 190 tweaks and an undo for every one of them.
+  a catalog of 197 tweaks and an undo for every one of them.
 </p>
 
 <p align="center">
@@ -26,8 +26,8 @@
 
 ## What it does
 
-- **190 tweaks in 10 categories:** telemetry, AI and Copilot, ads and suggestions, preinstalled apps, Microsoft Edge, Xbox, hardware, system, other browsers and interface. The full list is in the [catalog](docs/catalog.md).
-- **Three profiles:** Safe (34 tweaks), Balanced (87) and Aggressive (109). The other 81 tweaks are in no profile; you switch them on one by one.
+- **197 tweaks in 10 categories:** telemetry, AI and Copilot, ads and suggestions, preinstalled apps, Microsoft Edge, Xbox, hardware, system, other browsers and interface. The full list is in the [catalog](docs/catalog.md).
+- **Three profiles:** Safe (34 tweaks), Balanced (87) and Aggressive (109). The other 88 tweaks are in no profile; you switch them on one by one.
 - **Only reversible changes, with undo per tweak:** before it changes anything, Quntur saves what was there. Undo restores that, one tweak at a time.
 - **Nothing happens until you confirm:** the window lists what will be applied and what will be undone, with the risk of each tweak, before you press **Apply changes**.
 - **It keeps watching:** a scheduled task checks at sign-in and a few minutes after each Windows update, and puts back only the settings Windows reset.
@@ -114,7 +114,7 @@ Details, including what the *Medium* and *High* risk labels mean and which tweak
 
 Before a tweak changes anything, Quntur writes down the real previous state of every registry value, service, scheduled task and app it is about to touch (`estado.json`). Undo puts those values back; for values that did not exist before, it deletes them. You can undo any tweak on its own, or all of them when you uninstall.
 
-Some tweaks remove an app. Those are marked not reversible from saved state: the window tells you before you apply them and how to get the app back, usually from the Microsoft Store. 168 of the 190 tweaks are fully reversible and 22 are not; the [catalog](docs/catalog.md) marks which.
+Some tweaks remove an app. Those are marked not reversible from saved state: the window tells you before you apply them and how to get the app back, usually from the Microsoft Store. 175 of the 197 tweaks are fully reversible and 22 are not; the [catalog](docs/catalog.md) marks which.
 
 ## Updating
 

@@ -14,7 +14,7 @@ Quntur is a handful of PowerShell scripts, XAML files and data files, wrapped by
 | Path | What it is |
 |---|---|
 | `guardian.ps1` | The engine. Checks, fixes and undoes tweaks; installs the scheduled task. |
-| `tweaks.psd1` | The catalog: 190 tweaks as plain data. |
+| `tweaks.psd1` | The catalog: 197 tweaks as plain data. |
 | `lang/*.psd1` | All visible text, one file per language. |
 | `ui/ui.ps1`, `ui/ui.xaml`, `ui/theme.xaml`, `ui/common.ps1` | The main window (WPF) and what it shares with the installer window. |
 | `ui/setup.ps1`, `ui/setup.xaml` | The installer and uninstaller window. |

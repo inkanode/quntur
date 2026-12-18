@@ -33,14 +33,14 @@ Every tweak has a risk label, shown in the window next to it and in the confirma
 | **Medium** | Removes something you may use; it can be recovered. |
 | **High** | Hard to undo or may break something you use. |
 
-Of the 190 tweaks, 143 are Low, 45 are Medium and 2 are High. The two High ones are `edge.quitar` (uninstalls Microsoft Edge) and `sistema.cierre-rapido` (Windows closes hung apps, and apps still open at shutdown, without waiting, so unsaved work can be lost). The [catalog](catalog.md) lists the risk of each.
+Of the 197 tweaks, 143 are Low, 52 are Medium and 2 are High. The two High ones are `edge.quitar` (uninstalls Microsoft Edge) and `sistema.cierre-rapido` (Windows closes hung apps, and apps still open at shutdown, without waiting, so unsaved work can be lost). The [catalog](catalog.md) lists the risk of each.
 
 The profiles are a starting point, not a promise:
 
 - **Safe** (34 tweaks) is meant to be changes almost anyone can live with.
 - **Balanced** (87) adds more telemetry and ad tweaks and removes apps most people do not use.
 - **Aggressive** (109) adds the bigger removals, such as Edge.
-- 81 tweaks are in no profile because they are a matter of taste or have side effects. You switch them on one at a time.
+- 88 tweaks are in no profile because they are a matter of taste or have side effects. You switch them on one at a time.
 
 Read the confirmation dialog before you press **Apply changes**. It lists what will be applied and what will be undone, with the risk of each, and warns about the ones that cannot be undone from saved state.
 
@@ -55,7 +55,7 @@ You can undo one tweak, several, or all of them when you uninstall. Undo needs `
 
 ### Tweaks that cannot be undone from saved state
 
-22 of the 190 tweaks remove an app or a component. Quntur cannot restore a removed app from a saved registry value, so it marks them **not reversible** in the window and in the [catalog](catalog.md), and warns you before you apply them. The warning says how to get it back:
+22 of the 197 tweaks remove an app or a component. Quntur cannot restore a removed app from a saved registry value, so it marks them **not reversible** in the window and in the [catalog](catalog.md), and warns you before you apply them. The warning says how to get it back:
 
 - Most apps: reinstall from the Microsoft Store. Quntur knows the Store id of the apps in these tweaks and can reinstall them when you undo, but this needs an internet connection and the Store.
 - Copilot, Widgets and Web search in Start: the policy undoes itself; the app comes back from the Store.
